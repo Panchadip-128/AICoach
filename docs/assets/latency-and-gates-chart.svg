@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 380" width="1120" height="380" role="img" aria-label="Verified Latency and Verification Benchmark Chart">
+  <defs>
+    <style>
+      .h1 { font: 800 17px 'Segoe UI', system-ui, sans-serif; fill: #0D241C; }
+      .h2 { font: 700 13px 'Segoe UI', system-ui, sans-serif; fill: #0D241C; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #354B43; }
+      .val { font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0D241C; }
+      .sub { font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4A6158; letter-spacing: 0.06em; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="380" fill="#FAFBF8"/>
+  <rect x="12" y="12" width="1096" height="356" rx="4" fill="#FFFFFF" stroke="#0D241C" stroke-width="2"/>
+
+  <text x="32" y="44" class="h1">Empirical Benchmark Telemetry (Verified Automated Test Suite &amp; Production Runs)</text>
+  <text x="32" y="62" class="sub">SOURCE: npm test (7/7 PASS) + VERCEL PRODUCTION LIVE PROBE · MEASURED ON GEMINI-3.1-FLASH-LITE</text>
+  <line x1="32" y1="74" x2="1088" y2="74" stroke="#0D241C" stroke-width="1.5"/>
+
+  <!-- Left Panel: End-to-End Latency Comparison -->
+  <text x="32" y="102" class="h2">A · Live Inference &amp; Verification Latency (Lower is Better)</text>
+
+  <!-- Row 1 -->
+  <text x="32" y="135" class="mono">Before Proof (Live Gemini 3.1)</text>
+  <rect x="260" y="120" width="248" height="22" rx="2" fill="#0D241C"/>
+  <text x="516" y="135" class="val">2,753 ms</text>
+
+  <!-- Row 2 -->
+  <text x="32" y="172" class="mono">After Plain-English Proof</text>
+  <rect x="260" y="157" width="159" height="22" rx="2" fill="#C6F832" stroke="#0D241C" stroke-width="1.2"/>
+  <text x="427" y="172" class="val">1,768 ms</text>
+
+  <!-- Row 3 -->
+  <text x="32" y="209" class="mono">Negative Control ("plan to test")</text>
+  <rect x="260" y="194" width="152" height="22" rx="2" fill="#E2FA9B" stroke="#0D241C" stroke-width="1.2"/>
+  <text x="420" y="209" class="val">1,684 ms</text>
+
+  <!-- Row 4 -->
+  <text x="32" y="246" class="mono">Local Deterministic Fallback</text>
+  <rect x="260" y="231" width="14" height="22" rx="2" fill="#4A6158"/>
+  <text x="282" y="246" class="val">&lt; 10 ms</text>
+
+  <!-- Row 5 -->
+  <text x="32" y="283" class="mono">5-Gate Symbolic Validator</text>
+  <rect x="260" y="268" width="6" height="22" rx="2" fill="#15803D"/>
+  <text x="274" y="283" class="val">&lt; 2 ms</text>
+
+  <line x1="260" y1="304" x2="560" y2="304" stroke="#CBD7D0" stroke-width="1"/>
+  <text x="260" y="320" class="sub">0 ms</text>
+  <text x="395" y="320" class="sub">1,500 ms</text>
+  <text x="510" y="320" class="sub">3,000 ms</text>
+
+  <!-- Divider -->
+  <line x1="600" y1="92" x2="600" y2="348" stroke="#CBD7D0" stroke-width="1.5"/>
+
+  <!-- Right Panel: Verification & System Quality Matrix -->
+  <text x="624" y="102" class="h2">B · Verification Suite &amp; Production Integrity</text>
+
+  <!-- Metric Cards -->
+  <rect x="624" y="118" width="215" height="68" rx="3" fill="#EFF5EE" stroke="#0D241C" stroke-width="1.5"/>
+  <text x="638" y="140" class="sub">AUTOMATED TEST SUITE</text>
+  <text x="638" y="168" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="800" fill="#0D241C">7 / 7 PASS</text>
+
+  <rect x="855" y="118" width="215" height="68" rx="3" fill="#E2FA9B" stroke="#0D241C" stroke-width="1.5"/>
+  <text x="869" y="140" class="sub">NEXT.JS APP ROUTES</text>
+  <text x="869" y="168" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="800" fill="#0D241C">30 / 30 OK</text>
+
+  <rect x="624" y="200" width="215" height="68" rx="3" fill="#0A221A" stroke="#0D241C" stroke-width="1.5"/>
+  <text x="638" y="222" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#C6F832">HALLUCINATED QUOTES</text>
+  <text x="638" y="250" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">0 ALLOWED</text>
+
+  <rect x="855" y="200" width="215" height="68" rx="3" fill="#FFFFFF" stroke="#0D241C" stroke-width="1.5"/>
+  <text x="869" y="222" class="sub">TYPESCRIPT STRICT CHECK</text>
+  <text x="869" y="250" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="800" fill="#0D241C">0 ERRORS</text>
+
+  <rect x="624" y="282" width="446" height="58" rx="3" fill="#FAFBF8" stroke="#0D241C" stroke-width="1.2"/>
+  <text x="638" y="303" class="val">PRODUCTION FAILOVER PROVEN LIVE ON VERCEL</text>
+  <text x="638" y="322" class="mono">HF (402) → gemini-3.1-flash-lite → gemini-3.5-flash-lite (HTTP 200)</text>
+</svg>

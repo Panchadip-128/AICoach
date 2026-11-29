@@ -29,6 +29,10 @@ Contemporary AI-assisted career platforms suffer from three structural failure m
 
 ## 2. System Architecture
 
+![PathForge x CareerProof Architecture](./docs/assets/architecture-diagram.svg)
+
+*Full technical specification: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · Formal Verifier Spec: [`docs/VERIFIER_SPEC.md`](./docs/VERIFIER_SPEC.md)*
+
 ```mermaid
 flowchart LR
   subgraph S1["1. Signal Ingestion Layer"]
@@ -165,7 +169,11 @@ To guarantee low latency, high availability, and zero vendor lock-in, [`src/lib/
 
 ---
 
-## 8. Verification, Testing & Reproducible Setup
+## 8. Verification, Empirical Benchmarks & Reproducible Setup
+
+![Empirical Latency and Verification Benchmark Chart](./docs/assets/latency-and-gates-chart.svg)
+
+*Raw telemetry JSON: [`benchmarks/evaluation-results.json`](./benchmarks/evaluation-results.json) · Reproducible CLI benchmark: `node benchmarks/run-benchmark.mjs`*
 
 ### 8.1 Automated Test Suite (`npm test` — 7/7 Passing)
 Implemented in [`tests/careerproof.test.mjs`](./tests/careerproof.test.mjs):

@@ -1,0 +1,47 @@
+{
+  "project": "PathForge x CareerProof",
+  "recordedAt": "2026-11-29T17:48:00+05:30",
+  "productionUrl": "https://careerproof-pathforge.vercel.app",
+  "environment": {
+    "runtime": "Node.js + Next.js 15.5.29 App Router",
+    "primaryLiveModel": "gemini-3.1-flash-lite",
+    "failoverLiveModel": "gemini-3.5-flash-lite",
+    "optionalHfModels": [
+      "Qwen/Qwen2.5-72B-Instruct",
+      "facebook/bart-large-mnli"
+    ],
+    "hfStatusNote": "HF_TOKEN returned HTTP 402 (credits depleted); automatic failover to Live Gemini verified."
+  },
+  "automatedChecks": {
+    "unitAndLiveIntegrationTests": {
+      "command": "npm test",
+      "passed": 7,
+      "total": 7,
+      "status": "PASS"
+    },
+    "typecheck": {
+      "command": "npm run typecheck",
+      "errors": 0,
+      "status": "PASS"
+    },
+    "productionBuild": {
+      "command": "npm run build",
+      "compiledRoutes": 30,
+      "status": "PASS"
+    }
+  },
+  "liveInferenceLatencyMs": {
+    "beforeProofBackendSample": 2753,
+    "afterPlainEnglishTestingProof": 1768,
+    "negativeControlFuturePlan": 1684,
+    "symbolicFiveGateValidator": "<2",
+    "localDeterministicFallback": "<10"
+  },
+  "liveEndpointProbes": {
+    "vercelEvidencePage": { "status": 200 },
+    "vercelEvidenceStatus": { "status": 200, "isLiveAi": true },
+    "vercelEvidenceAnalyze": { "status": 200, "isLiveAi": true, "evidencedSkills": 2, "failoverModelVerified": "gemini-3.5-flash-lite" },
+    "githubInspectorFlask": { "status": 200, "repo": "pallets/flask", "hasTestsInTree": true },
+    "starterProofKitDeployment": { "status": 200, "isLiveAi": true, "generatedFile": "Dockerfile" }
+  }
+}

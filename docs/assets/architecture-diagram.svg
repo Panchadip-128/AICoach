@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" role="img" aria-label="PathForge x CareerProof Neuro-Symbolic Architecture Diagram">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#C4D4C9"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D241C"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/>
+    </marker>
+    <style>
+      .title { font: 800 18px 'Segoe UI', system-ui, sans-serif; fill: #0D241C; }
+      .sub { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4A6158; letter-spacing: 0.08em; }
+      .boxTitle { font: 700 13px 'Segoe UI', system-ui, sans-serif; fill: #0D241C; }
+      .boxTitleLight { font: 700 13px 'Segoe UI', system-ui, sans-serif; fill: #FFFFFF; }
+      .body { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #354B43; }
+      .bodyLight { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #D4E2DC; }
+      .pill { font: 700 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0D241C; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1120" height="430" fill="#EFF5EE"/>
+  <rect width="1120" height="430" fill="url(#dots)"/>
+  <rect x="12" y="12" width="1096" height="406" rx="4" fill="none" stroke="#0D241C" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="44" class="title">PathForge × CareerProof — Neuro-Symbolic Verification &amp; Career OS Pipeline</text>
+  <text x="32" y="63" class="sub">END-TO-END SIGNAL FLOW: INGESTION → 4-TIER AI ROUTER → 5 DETERMINISTIC GATES → 12-MODULE WORKSPACE SYNC</text>
+  <line x1="32" y1="74" x2="1088" y2="74" stroke="#0D241C" stroke-width="1.5"/>
+
+  <!-- Stage 1: Ingestion -->
+  <rect x="32" y="96" width="215" height="296" rx="3" fill="#FFFFFF" stroke="#0D241C" stroke-width="1.5"/>
+  <rect x="32" y="96" width="215" height="28" fill="#0D241C"/>
+  <text x="44" y="114" class="boxTitleLight">1 · SIGNAL INGESTION</text>
+
+  <rect x="46" y="140" width="187" height="62" rx="2" fill="#FAFBF8" stroke="#0D241C" stroke-width="1.2"/>
+  <text x="56" y="160" class="boxTitle">Numbered Project Notes</text>
+  <text x="56" y="177" class="body">L1..Ln line-indexed text</text>
+  <text x="56" y="192" class="body">Zero stdout logging</text>
+
+  <rect x="46" y="216" width="187" height="72" rx="2" fill="#E2FA9B" stroke="#0D241C" stroke-width="1.2"/>
+  <text x="56" y="236" class="boxTitle">GitHub Repo Inspector</text>
+  <text x="56" y="253" class="body">SSRF-hardened REST tree</text>
+  <text x="56" y="268" class="body">tests/ · Dockerfile · CI</text>
+  <text x="56" y="282" class="body">Tree vs. README split</text>
+
+  <rect x="46" y="302" width="187" height="74" rx="2" fill="#FAFBF8" stroke="#CBD7D0" stroke-width="1.2"/>
+  <text x="56" y="322" class="boxTitle">Role-Based Studio Entry</text>
+  <text x="56" y="339" class="body">Student Workspace</text>
+  <text x="56" y="354" class="body">Mentor / Reviewer Audit</text>
+  <text x="56" y="369" class="body">1-click sample profiles</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="247" y1="220" x2="281" y2="220" stroke="#0D241C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: 4-Tier AI Router -->
+  <rect x="285" y="96" width="225" height="296" rx="3" fill="#0A221A" stroke="#0D241C" stroke-width="1.5"/>
+  <rect x="285" y="96" width="225" height="28" fill="#C6F832"/>
+  <text x="297" y="114" class="boxTitle">2 · 4-TIER AI ROUTER</text>
+
+  <rect x="299" y="140" width="197" height="54" rx="2" fill="#133428" stroke="#C6F832" stroke-width="1"/>
+  <text x="309" y="159" class="boxTitleLight">T1 · Gemini 3.1 Flash-Lite</text>
+  <text x="309" y="176" class="bodyLight">Primary live (~1.7–2.8s)</text>
+
+  <rect x="299" y="204" width="197" height="50" rx="2" fill="#133428" stroke="#4A6158" stroke-width="1"/>
+  <text x="309" y="223" class="boxTitleLight">T2 · Gemini 3.5 Flash-Lite</text>
+  <text x="309" y="240" class="bodyLight">Auto failover (503/504/429)</text>
+
+  <rect x="299" y="264" width="197" height="54" rx="2" fill="#133428" stroke="#4A6158" stroke-width="1"/>
+  <text x="309" y="283" class="boxTitleLight">T3 · Optional HF Router</text>
+  <text x="309" y="300" class="bodyLight">Qwen2.5-72B + bart-mnli</text>
+
+  <rect x="299" y="328" width="197" height="48" rx="2" fill="#133428" stroke="#4A6158" stroke-width="1"/>
+  <text x="309" y="347" class="boxTitleLight">T4 · Deterministic Local</text>
+  <text x="309" y="364" class="bodyLight">Offline fallback (&lt;10ms)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="510" y1="220" x2="544" y2="220" stroke="#0D241C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: 5-Gate Verifier -->
+  <rect x="548" y="96" width="250" height="296" rx="3" fill="#FFFFFF" stroke="#0D241C" stroke-width="2"/>
+  <rect x="548" y="96" width="250" height="28" fill="#0D241C"/>
+  <text x="560" y="114" class="boxTitleLight">3 · 5-GATE SYMBOLIC VERIFIER</text>
+
+  <rect x="562" y="138" width="222" height="32" rx="2" fill="#EFF5EE" stroke="#0D241C" stroke-width="1"/>
+  <text x="572" y="158" class="pill">G1 · taxonomy_id (Canonical Skill)</text>
+
+  <rect x="562" y="177" width="222" height="32" rx="2" fill="#EFF5EE" stroke="#0D241C" stroke-width="1"/>
+  <text x="572" y="197" class="pill">G2 · line_bounds (1 ≤ i ≤ |L|)</text>
+
+  <rect x="562" y="216" width="222" height="32" rx="2" fill="#C6F832" stroke="#0D241C" stroke-width="1.2"/>
+  <text x="572" y="236" class="pill">G3 · verbatim_substring (Exact)</text>
+
+  <rect x="562" y="255" width="222" height="32" rx="2" fill="#C6F832" stroke="#0D241C" stroke-width="1.2"/>
+  <text x="572" y="275" class="pill">G4 · non_negated (No Future Plan)</text>
+
+  <rect x="562" y="294" width="222" height="32" rx="2" fill="#EFF5EE" stroke="#0D241C" stroke-width="1"/>
+  <text x="572" y="314" class="pill">G5 · action_aligned + Depth Tier</text>
+
+  <rect x="562" y="338" width="222" height="40" rx="2" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.2"/>
+  <text x="572" y="355" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#991B1B">FAIL ANY GATE → GUARDRAIL AUDIT</text>
+  <text x="572" y="370" font-family="ui-monospace, monospace" font-size="10" fill="#7F1D1D">Excluded from role &amp; roadmap</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="798" y1="220" x2="832" y2="220" stroke="#0D241C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: 12-Module Platform -->
+  <rect x="836" y="96" width="252" height="296" rx="3" fill="#FFFFFF" stroke="#0D241C" stroke-width="1.5"/>
+  <rect x="836" y="96" width="252" height="28" fill="#0D241C"/>
+  <text x="848" y="114" class="boxTitleLight">4 · 12-MODULE CAREER OS</text>
+
+  <rect x="850" y="138" width="224" height="58" rx="2" fill="#E2FA9B" stroke="#0D241C" stroke-width="1.2"/>
+  <text x="860" y="157" class="boxTitle">Proof Loop &amp; Starter Code</text>
+  <text x="860" y="173" class="body">What Changed diff + Next Task</text>
+  <text x="860" y="188" class="body">Tailored Dockerfile / pytest</text>
+
+  <rect x="850" y="206" width="224" height="56" rx="2" fill="#FAFBF8" stroke="#0D241C" stroke-width="1"/>
+  <text x="860" y="225" class="boxTitle">Overview &amp; Skill Radar</text>
+  <text x="860" y="241" class="body">Formula R = .5S+.25M+.15P+.1I</text>
+  <text x="860" y="255" class="body">5-Q Live Micro-Assessments</text>
+
+  <rect x="850" y="272" width="224" height="52" rx="2" fill="#FAFBF8" stroke="#0D241C" stroke-width="1"/>
+  <text x="860" y="291" class="boxTitle">Roadmap · Interviews · ATS</text>
+  <text x="860" y="307" class="body">Closed-loop gap injection</text>
+
+  <rect x="850" y="334" width="224" height="44" rx="2" fill="#0A221A" stroke="#0D241C" stroke-width="1"/>
+  <text x="860" y="353" class="boxTitleLight">Proof-Backed PDF Resume</text>
+  <text x="860" y="368" class="bodyLight">Verbatim quotes · Print/MD</text>
+</svg>
