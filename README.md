@@ -1,4 +1,4 @@
-# PathForge × CareerProof
+# PathForge 
 
 **Neuro-Symbolic Skill Verification, Consequential Proof-of-Work Planning, and Full-Stack Career Readiness Operating System**
 
