@@ -212,10 +212,111 @@ Goal: ${targetRoleText}, Budget: ${profile.hoursPerWeek}h/wk x ${profile.targetW
             { name: "Databases & SQL", category: "Data", selfLevel: 0, verifiedLevel: null, targetLevel: 4, status: "gap" as const, priority: "high" as const, rationale: "Schema & joins." },
             { name: "Git & Deployment", category: "Workflow", selfLevel: 1, verifiedLevel: null, targetLevel: 3, status: "gap" as const, priority: "medium" as const, rationale: "PRs & Vercel hosting." },
           ];
+      const adjacentCatalog = [
+        {
+          role: "AI/ML Engineer",
+          tagline: "Production machine learning systems, model serving, and inference pipelines.",
+          matchScore: 89,
+          demandSignal: "High Growth" as const,
+          avgEntryRange: "₹10–18 LPA",
+          whyItFits: "Strong Python, math, and model-engineering overlap.",
+          dayInLife: "Train, evaluate, containerize, and monitor ML services in production.",
+          skillsToDevelop: ["Deep Learning (PyTorch)", "ML Deployment & APIs", "Docker & CI/CD", "Model Evaluation"],
+          starterProjectIdea: "Containerized FastAPI ML Inference Service",
+          estimatedWeeks: 12,
+        },
+        {
+          role: "Data Scientist",
+          tagline: "Statistical modeling, experimentation, and decision analytics.",
+          matchScore: 87,
+          demandSignal: "Very High" as const,
+          avgEntryRange: "₹9–16 LPA",
+          whyItFits: "75%+ transferable Python and analytical foundation.",
+          dayInLife: "Design experiments, build predictive models, and communicate insights.",
+          skillsToDevelop: ["SQL & Window Functions", "Applied Statistics", "A/B Experimentation", "Data Storytelling"],
+          starterProjectIdea: "End-to-End Churn & Experimentation Notebook",
+          estimatedWeeks: 10,
+        },
+        {
+          role: "Backend Engineer",
+          tagline: "Resilient APIs, relational data modeling, automated testing, and cloud ops.",
+          matchScore: 84,
+          demandSignal: "Very High" as const,
+          avgEntryRange: "₹8–16 LPA",
+          whyItFits: "Transfers directly into scalable service architecture and databases.",
+          dayInLife: "Design REST APIs, optimize SQL queries, write tests, and ship containers.",
+          skillsToDevelop: ["REST API Architecture", "SQL & Indexing", "Automated Testing", "Docker & Cloud Ops"],
+          starterProjectIdea: "Tested & Containerized REST Service with /health",
+          estimatedWeeks: 10,
+        },
+        {
+          role: "Full Stack Developer",
+          tagline: "End-to-end product engineering across React, TypeScript, APIs, and databases.",
+          matchScore: 85,
+          demandSignal: "Very High" as const,
+          avgEntryRange: "₹8–15 LPA",
+          whyItFits: "High product leverage combining UI craft with backend ownership.",
+          dayInLife: "Ship full-stack features from UI components to database migrations.",
+          skillsToDevelop: ["React & Next.js", "TypeScript", "Backend APIs", "Databases & SQL"],
+          starterProjectIdea: "Full-Stack SaaS Workspace with Auth & Persistence",
+          estimatedWeeks: 11,
+        },
+        {
+          role: "Frontend Engineer",
+          tagline: "High-craft interactive interfaces, accessibility, and web performance.",
+          matchScore: 82,
+          demandSignal: "High Growth" as const,
+          avgEntryRange: "₹7–14 LPA",
+          whyItFits: "Direct path for visual product builders focused on UX speed.",
+          dayInLife: "Architect reusable design systems, state flows, and fast web apps.",
+          skillsToDevelop: ["React & State Architecture", "TypeScript", "Accessibility & Testing", "Web Performance"],
+          starterProjectIdea: "Accessible Design System & Interactive Analytics UI",
+          estimatedWeeks: 9,
+        },
+      ];
+
+      const primaryLower = role.trim().toLowerCase();
+      const orderedAdjacent = (isMl
+        ? adjacentCatalog
+        : [...adjacentCatalog.slice(2), ...adjacentCatalog.slice(0, 2)]
+      )
+        .filter((item) => item.role.toLowerCase() !== primaryLower)
+        .slice(0, 2);
+
       return {
         careerPaths: [
-          { id: "p1", role, tagline: `High-impact ${role} track.`, matchScore: 94, demandSignal: "High Growth" as const, avgEntryRange: "₹10–18 LPA", whyItFits: "Aligned with your skills and interests.", dayInLife: "Build, test, and ship production software.", transferableSkills: profile.currentSkills.map((s) => s.name).slice(0, 3), skillsToDevelop: skills.filter((s) => s.status === "gap").map((s) => s.name), coreCompetencies: skills.map((s) => ({ name: s.name, targetLevel: s.targetLevel })), firstAction: "Verify your strongest skill and launch Week 1.", starterProjectIdea: `${role} Portfolio Capstone`, estimatedWeeks: profile.targetWeeks || 12 },
-          { id: "p2", role: isMl ? "Data Scientist" : "Frontend Engineer", tagline: "Strong adjacent path with high overlap.", matchScore: 87, demandSignal: "Very High" as const, avgEntryRange: "₹9–16 LPA", whyItFits: "75%+ transferable foundation.", dayInLife: "Analyze problems and build high-craft solutions.", transferableSkills: profile.currentSkills.map((s) => s.name).slice(0, 2), skillsToDevelop: ["SQL", "Statistics", "Storytelling"], coreCompetencies: skills.map((s) => ({ name: s.name, targetLevel: s.targetLevel })), firstAction: "Compare side-by-side before locking in.", starterProjectIdea: "Interactive Analytics Capstone", estimatedWeeks: 10 },
+          {
+            id: "p1",
+            role,
+            tagline: `High-impact ${role} track.`,
+            matchScore: 94,
+            demandSignal: "High Growth" as const,
+            avgEntryRange: "₹10–18 LPA",
+            whyItFits: "Aligned with your skills and interests.",
+            dayInLife: "Build, test, and ship production software.",
+            transferableSkills: profile.currentSkills.map((s) => s.name).slice(0, 3),
+            skillsToDevelop: skills.filter((s) => s.status === "gap").map((s) => s.name),
+            coreCompetencies: skills.map((s) => ({ name: s.name, targetLevel: s.targetLevel })),
+            firstAction: "Verify your strongest skill and launch Week 1.",
+            starterProjectIdea: `${role} Portfolio Capstone`,
+            estimatedWeeks: profile.targetWeeks || 12,
+          },
+          ...orderedAdjacent.map((adj, idx) => ({
+            id: `p${idx + 2}`,
+            role: adj.role,
+            tagline: adj.tagline,
+            matchScore: adj.matchScore,
+            demandSignal: adj.demandSignal,
+            avgEntryRange: adj.avgEntryRange,
+            whyItFits: adj.whyItFits,
+            dayInLife: adj.dayInLife,
+            transferableSkills: profile.currentSkills.map((s) => s.name).slice(0, 2),
+            skillsToDevelop: adj.skillsToDevelop,
+            coreCompetencies: adj.skillsToDevelop.map((name) => ({ name, targetLevel: 4 })),
+            firstAction: "Compare side-by-side before locking in.",
+            starterProjectIdea: adj.starterProjectIdea,
+            estimatedWeeks: adj.estimatedWeeks,
+          })),
         ],
         skillGap: {
           targetRole: role,

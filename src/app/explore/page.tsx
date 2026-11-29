@@ -1,23 +1,106 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeftRight, ArrowRight, CheckCircle2, Clock, Loader2, RefreshCw, Sparkles, TrendingUp } from "lucide-react";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import type { CareerPathOption, LearningRoadmap, ProjectBlueprint, SkillGapReport } from "@/types/career";
 import { cn } from "@/lib/cn";
 
+const DEFAULT_PIVOT_PATHS: CareerPathOption[] = [
+  {
+    id: "fallback-aiml",
+    role: "AI/ML Engineer",
+    tagline: "Production machine learning systems, model serving, and inference pipelines.",
+    matchScore: 89,
+    demandSignal: "High Growth",
+    avgEntryRange: "₹10–18 LPA",
+    whyItFits: "High transferability from Python, math, and software engineering.",
+    dayInLife: "Train, evaluate, containerize, and deploy ML APIs.",
+    transferableSkills: ["Python", "Basic Mathematics", "Git"],
+    skillsToDevelop: ["Machine Learning", "Deep Learning (PyTorch)", "ML Deployment & APIs", "Docker"],
+    coreCompetencies: [{ name: "Machine Learning", targetLevel: 4 }, { name: "ML Deployment & APIs", targetLevel: 4 }],
+    firstAction: "Verify Python & build a containerized inference endpoint.",
+    starterProjectIdea: "FastAPI + Docker Model Serving Service",
+    estimatedWeeks: 12,
+  },
+  {
+    id: "fallback-backend",
+    role: "Backend Engineer",
+    tagline: "Resilient APIs, relational databases, automated testing, and cloud ops.",
+    matchScore: 85,
+    demandSignal: "Very High",
+    avgEntryRange: "₹8–16 LPA",
+    whyItFits: "Strong engineering fundamentals with immediate hiring demand.",
+    dayInLife: "Design REST APIs, optimize SQL queries, and ship tested containers.",
+    transferableSkills: ["Python", "SQL", "Git"],
+    skillsToDevelop: ["REST API Architecture", "SQL & Indexing", "Automated Testing", "Docker & Healthchecks"],
+    coreCompetencies: [{ name: "REST API Architecture", targetLevel: 4 }, { name: "Automated Testing", targetLevel: 4 }],
+    firstAction: "Ship a tested REST API with a /health endpoint.",
+    starterProjectIdea: "Tested & Containerized Task Service",
+    estimatedWeeks: 10,
+  },
+  {
+    id: "fallback-fullstack",
+    role: "Full Stack Developer",
+    tagline: "End-to-end product engineering across React, TypeScript, APIs, and SQL.",
+    matchScore: 83,
+    demandSignal: "Very High",
+    avgEntryRange: "₹8–15 LPA",
+    whyItFits: "Combines UI craft with backend API and database ownership.",
+    dayInLife: "Build interactive web apps backed by typed APIs and databases.",
+    transferableSkills: ["JavaScript", "Git", "SQL"],
+    skillsToDevelop: ["React & Next.js", "TypeScript", "Backend APIs", "Databases & SQL"],
+    coreCompetencies: [{ name: "React & Next.js", targetLevel: 4 }, { name: "TypeScript", targetLevel: 4 }],
+    firstAction: "Build a typed full-stack CRUD workspace.",
+    starterProjectIdea: "Full-Stack Career Proof Studio",
+    estimatedWeeks: 11,
+  },
+];
+
 export default function ExplorePage() {
   const router = useRouter();
   const { state, aiFetch, selectTargetRole, setCareerAndSkillGap, setRoadmap, setProjects, toast } = useWorkspace();
-  const paths = state.careerPaths;
+
+  // Deduplicate roles by normalized name and guarantee at least 3 distinct tracks for comparison
+  const paths = useMemo(() => {
+    const seen = new Set<string>();
+    const unique: CareerPathOption[] = [];
+    for (const p of state.careerPaths) {
+      const key = p.role.trim().toLowerCase();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      unique.push(p);
+    }
+    for (const fallbackPath of DEFAULT_PIVOT_PATHS) {
+      if (unique.length >= 3) break;
+      const key = fallbackPath.role.trim().toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        unique.push(fallbackPath);
+      }
+    }
+    return unique;
+  }, [state.careerPaths]);
+
   const [compareA, setCompareA] = useState(paths[0]?.id || "");
   const [compareB, setCompareB] = useState(paths[1]?.id || paths[0]?.id || "");
   const [refreshing, setRefreshing] = useState(false);
   const [lockingRole, setLockingRole] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!paths.length) return;
+    if (!paths.some((p) => p.id === compareA)) {
+      setCompareA(paths[0].id);
+    }
+    if (!paths.some((p) => p.id === compareB) || (paths.length >= 2 && compareA === compareB)) {
+      const other = paths.find((p) => p.id !== (paths.some((x) => x.id === compareA) ? compareA : paths[0].id));
+      setCompareB(other ? other.id : paths[0].id);
+    }
+  }, [paths, compareA, compareB]);
+
   const pathA = paths.find((p) => p.id === compareA) || paths[0];
-  const pathB = paths.find((p) => p.id === compareB) || paths[1] || paths[0];
+  const pathB = paths.find((p) => p.id === compareB && p.id !== pathA?.id) || paths.find((p) => p.id !== pathA?.id) || paths[0];
 
   const comparison = useMemo(() => {
     if (!pathA || !pathB) return null;
