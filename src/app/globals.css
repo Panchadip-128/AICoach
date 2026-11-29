@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --canvas: #eff5ee;
+  --rail: #fafbf8;
+  --surface: #ffffff;
+  --ink: #0d241c;
+  --ink-muted: #4a6158;
+  --ink-dark-band: #0a221a;
+  --rule: #cbd7d0;
+  --lime: #c6f832;
+  --lime-soft: #e2fa9b;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Faint dot grid reserved strictly for outer canvas — never inside text/forms */
+.bg-dot-grid {
+  background-color: var(--canvas);
+  background-image: radial-gradient(rgba(13, 36, 28, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Hard-edged 2-4px surfaces matching reference architecture */
+.card-surface {
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+}
+
+.card-interactive {
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.card-interactive:hover {
+  box-shadow: 2px 3px 0 var(--ink);
+}
+
+/* Primary acid-lime CTA with single subtle hard-offset shadow */
+.btn-lime {
+  background-color: var(--lime);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 2px 3px 0 var(--ink);
+  font-weight: 700;
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 120ms ease;
+}
+
+.btn-lime:hover:not(:disabled) {
+  background-color: #bbf221;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+
+.btn-lime:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn-lime:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Visible high-contrast keyboard focus */
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Subtle before/after highlight, respecting reduced motion */
+@keyframes evidenceFlash {
+  0% {
+    background-color: #c6f832;
+  }
+  100% {
+    background-color: #eefbd0;
+  }
+}
+
+.evidence-newly-added {
+  background-color: #eefbd0;
+  animation: evidenceFlash 800ms ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  .lg\:pl-56 {
+    padding-left: 0 !important;
+  }
+  body,
+  html {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+}

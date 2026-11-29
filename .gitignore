@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+.test-dist/
+out/
+build/
+
+# Local DB & Env
+.env
+.env*.local
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Misc
+.DS_Store
+*.log
+npm-debug.log*
+.vercel
+6b0572b9a9e51_hx_problem_statement.pdf
+
+.vercel
+.env*
