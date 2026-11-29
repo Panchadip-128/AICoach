@@ -11,8 +11,8 @@
 > **"Don't collect courses. Build proof."**  
 > **Live Production Deployment:** https://careerproof-pathforge.vercel.app  
 > **Direct Neuro-Symbolic Evidence Lab:** https://careerproof-pathforge.vercel.app/evidence  
-> **System Walkthrough & Demonstration Video:** https://drive.google.com/file/d/11rEq2tfeqYs8gAdRZ_tziwpcSrNm7H3n/view?usp=drive_link
-> **System Walkthrough & Demonstration Video(Short Video):**  https://drive.google.com/file/d/1c74t1VtKnGRtoCBBKXqzoH_h5Hg1Zd1V/view?usp=sharing
+> **System Walkthrough & Demonstration Video (Full):** https://drive.google.com/file/d/11rEq2tfeqYs8gAdRZ_tziwpcSrNm7H3n/view?usp=drive_link  
+> **System Walkthrough & Demonstration Video (Short Cut):** https://drive.google.com/file/d/1c74t1VtKnGRtoCBBKXqzoH_h5Hg1Zd1V/view?usp=sharing
 
 ---
 
@@ -25,6 +25,80 @@ Contemporary AI-assisted career platforms suffer from three structural failure m
 3. **Static Advice Loops:** Generic roadmaps prescribe passive course consumption rather than identifying the single highest-leverage missing artifact and updating dynamically the moment real engineering proof is added.
 
 **CareerProof** resolves these failure modes through a **hybrid neuro-symbolic verification architecture**. Neural models (`gemini-3.1-flash-lite` primary, automatic failover to `gemini-3.5-flash-lite`, and optional Hugging Face `Qwen/Qwen2.5-72B-Instruct` + `facebook/bart-large-mnli` NLI) perform **semantic action extraction**—understanding plain-English engineering work without brittle keyword matching—while **five deterministic TypeScript verification gates** enforce verbatim citation integrity, negation immunity, and domain alignment before any claim can influence role recommendations, skill proficiency, or roadmap prioritization.
+
+---
+
+## Visual Product Showcase (Live Production App)
+
+### 1. CareerProof Evidence Lab — Split-Screen Studio
+> *"An app that understands your real projects — not resume buzzwords."*
+
+![CareerProof Evidence Lab Studio](./docs/screenshots/01-evidence-lab-studio.jpg)
+
+### 2. 5-Gate Neuro-Symbolic Verification (Live Gemini in 0.9s)
+> *"An engine that cites exact verbatim lines and verifies every claim through 5 deterministic gates in under a second."*
+
+![5-Gate Verified Evidence Map](./docs/screenshots/02-evidence-lab-5gate-verified.jpg)
+
+### 3. Tailored Starter Proof Kit Generator
+> *"A mentor that doesn't stop at advice — it writes your stack-matched starter code and exact CLI verify command."*
+
+![Tailored Starter Proof Kit](./docs/screenshots/03-starter-proof-kit.jpg)
+
+### 4. AI Skill Diagnostics & Competency Radar
+> *"A diagnostic radar that maps verified proof against target role benchmarks with zero guesswork."*
+
+![Skill Diagnostics and Competency Radar](./docs/screenshots/04-skill-diagnostics-radar.jpg)
+
+### 5. Living Adaptive Roadmap & Deep Focus Timer
+> *"A living roadmap that injects your #1 unproved gap into Phase 1 and adapts to your weekly study pace."*
+
+![Personalised Adaptive Roadmap](./docs/screenshots/05-adaptive-roadmap.jpg)
+
+### 6. Portfolio Project Studio & Copy-Ready STAR Bullets
+> *"A portfolio architect that turns missing skills into system diagrams, build milestones, and copy-ready STAR resume bullets."*
+
+![Portfolio Project Studio](./docs/screenshots/06-portfolio-project-studio.jpg)
+
+### 7. AI Mock Interview Coach (4-Dimension Rubric Grading)
+> *"An interview coach that grades your engineering trade-offs, surfaces what's missing, and shows the production-grade model answer."*
+
+![AI Mock Interview Coach](./docs/screenshots/07-mock-interview-coach.jpg)
+
+### 8. Closed-Loop Interview Gap Injection
+> *"A closed-loop feedback engine where every missed interview concept flows straight back into your active roadmap in one click."*
+
+![Closed-Loop Gap Injection](./docs/screenshots/08-interview-gap-injection.jpg)
+
+### 9. Real-World Job Match & ATS Analyzer
+> *"An honest ATS analyzer that separates required vs. preferred JD skills and turns missing requirements into build tasks."*
+
+![Job Match and ATS Analyzer](./docs/screenshots/09-job-match-ats.jpg)
+
+### 10. Career Path Explorer & What-If Pivot Simulator
+> *"A What-If Career Pivot Simulator that calculates real skill overlap and timeline deltas before you switch tracks."*
+
+![Career Path Explorer and Pivot Simulator](./docs/screenshots/10-career-explorer-pivot.jpg)
+
+### 11. Grounded AI Career Copilot
+> *"A grounded AI Career Copilot that already knows your live readiness score, verified quotes, and open gaps."*
+
+![AI Career Copilot](./docs/screenshots/11-ai-career-copilot.jpg)
+
+### 12. Actionable Deep-Linked Next Steps
+> *"A coach that never leaves you wondering what to do next — deep-linking every answer straight into Evidence Lab or your Roadmap."*
+
+![AI Career Copilot Actionable Deep Links](./docs/screenshots/12-copilot-actionable-next-step.jpg)
+
+### 13. Momentum Engine — Progress, XP & Proof Achievements
+> *"A momentum engine that rewards shipping real proof and passing diagnostics — not passively watching tutorials."*
+
+![Progress XP and Achievements](./docs/screenshots/13-xp-achievements-momentum.jpg)
+
+### 14. Proof-Backed Resume Builder (Print / PDF & Markdown)
+> *"A resume builder that backs every single skill with a line-verified evidence trail — ready for Print / PDF and Markdown export."*
+
+![Proof-Backed Resume Builder](./docs/screenshots/14-proof-backed-resume-export.jpg)
 
 ---
 
