@@ -12,7 +12,7 @@
 > **Live Production Deployment:** https://careerproof-pathforge.vercel.app  
 > **Direct Neuro-Symbolic Evidence Lab:** https://careerproof-pathforge.vercel.app/evidence  
 > **System Walkthrough & Demonstration Video:** https://drive.google.com/file/d/11rEq2tfeqYs8gAdRZ_tziwpcSrNm7H3n/view?usp=drive_link
-> **System Walkthrough & Demonstration Video(Short Video):** 
+> **System Walkthrough & Demonstration Video(Short Video):**  https://drive.google.com/file/d/1c74t1VtKnGRtoCBBKXqzoH_h5Hg1Zd1V/view?usp=sharing
 
 ---
 
