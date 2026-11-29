@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-label="5-Gate Neuro-Symbolic Evidence Verifier Pipeline">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D241C"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/>
+    </marker>
+    <style>
+      .h1 { font: 800 18px 'Segoe UI', system-ui, sans-serif; fill: #0D241C; }
+      .sub { font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4A6158; letter-spacing: 0.06em; }
+      .gt { font: 800 14px 'Segoe UI', system-ui, sans-serif; fill: #0D241C; }
+      .gtW { font: 800 14px 'Segoe UI', system-ui, sans-serif; fill: #FFFFFF; }
+      .body { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #354B43; }
+      .bodyW { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #E6EFEA; }
+      .red { font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #991B1B; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="420" fill="#EFF5EE"/>
+  <rect x="12" y="12" width="1096" height="396" rx="4" fill="#FFFFFF" stroke="#0D241C" stroke-width="2"/>
+
+  <text x="32" y="44" class="h1">5-Gate Neuro-Symbolic Verification Pipeline (validator.ts)</text>
+  <text x="32" y="63" class="sub">EVERY LLM-EXTRACTED CLAIM c = (skillId, lineNumber, quote) MUST PASS ALL 5 DETERMINISTIC GATES</text>
+  <line x1="32" y1="74" x2="1088" y2="74" stroke="#0D241C" stroke-width="1.5"/>
+
+  <!-- 5 Gates horizontal cards with huge readable text -->
+  <!-- G1 -->
+  <rect x="32" y="96" width="188" height="156" rx="3" fill="#FAFBF8" stroke="#0D241C" stroke-width="1.5"/>
+  <rect x="32" y="96" width="188" height="30" fill="#0D241C"/>
+  <text x="44" y="116" class="gtW">GATE 1 · TAXONOMY</text>
+  <text x="44" y="150" class="gt">skillId ∈ T</text>
+  <text x="44" y="174" class="body">Canonical skill ID</text>
+  <text x="44" y="192" class="body">check against</text>
+  <text x="44" y="210" class="body">taxonomy.ts</text>
+  <text x="44" y="236" class="red">FAIL → TAXONOMY_ID</text>
+
+  <line x1="220" y1="174" x2="246" y2="174" stroke="#0D241C" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- G2 -->
+  <rect x="250" y="96" width="188" height="156" rx="3" fill="#FAFBF8" stroke="#0D241C" stroke-width="1.5"/>
+  <rect x="250" y="96" width="188" height="30" fill="#0D241C"/>
+  <text x="262" y="116" class="gtW">GATE 2 · BOUNDS</text>
+  <text x="262" y="150" class="gt">1 ≤ line ≤ |L|</text>
+  <text x="262" y="174" class="body">Source line index</text>
+  <text x="262" y="192" class="body">must exist in</text>
+  <text x="262" y="210" class="body">student notes</text>
+  <text x="262" y="236" class="red">FAIL → LINE_BOUNDS</text>
+
+  <line x1="438" y1="174" x2="464" y2="174" stroke="#0D241C" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- G3 -->
+  <rect x="468" y="96" width="192" height="156" rx="3" fill="#E2FA9B" stroke="#0D241C" stroke-width="2"/>
+  <rect x="468" y="96" width="192" height="30" fill="#0D241C"/>
+  <text x="480" y="116" class="gtW">GATE 3 · SUBSTRING</text>
+  <text x="480" y="150" class="gt">quote ⊆ L[i]</text>
+  <text x="480" y="174" class="body">Exact char-for-char</text>
+  <text x="480" y="192" class="body">verbatim match.</text>
+  <text x="480" y="210" class="body">Zero hallucination.</text>
+  <text x="480" y="236" class="red">FAIL → SUBSTRING</text>
+
+  <line x1="660" y1="174" x2="686" y2="174" stroke="#0D241C" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- G4 -->
+  <rect x="690" y="96" width="192" height="156" rx="3" fill="#E2FA9B" stroke="#0D241C" stroke-width="2"/>
+  <rect x="690" y="96" width="192" height="30" fill="#0D241C"/>
+  <text x="702" y="116" class="gtW">GATE 4 · NEGATION</text>
+  <text x="702" y="150" class="gt">Non-Negated</text>
+  <text x="702" y="174" class="body">Blocks "plan to",</text>
+  <text x="702" y="192" class="body">"will add", "not</text>
+  <text x="702" y="210" class="body">yet", aspirations.</text>
+  <text x="702" y="236" class="red">FAIL → NON_NEGATED</text>
+
+  <line x1="882" y1="174" x2="908" y2="174" stroke="#0D241C" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- G5 -->
+  <rect x="912" y="96" width="176" height="156" rx="3" fill="#FAFBF8" stroke="#0D241C" stroke-width="1.5"/>
+  <rect x="912" y="96" width="176" height="30" fill="#0D241C"/>
+  <text x="924" y="116" class="gtW">GATE 5 · ACTION</text>
+  <text x="924" y="150" class="gt">Domain Match</text>
+  <text x="924" y="174" class="body">Completed action</text>
+  <text x="924" y="192" class="body">+ Depth Tier:</text>
+  <text x="924" y="210" class="body">Found/App/Prod</text>
+  <text x="924" y="236" class="red">FAIL → ACTION_ALIGN</text>
+
+  <!-- Bottom Outcomes -->
+  <!-- Rejected Box -->
+  <line x1="560" y1="252" x2="560" y2="292" stroke="#991B1B" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+  <rect x="32" y="296" width="540" height="92" rx="3" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+  <text x="50" y="324" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800" fill="#991B1B">REJECTED → GUARDRAIL AUDIT LOG</text>
+  <text x="50" y="348" class="red">Excluded from role scores, readiness formula, and roadmap ordering.</text>
+  <text x="50" y="370" class="red">Surfaced transparently in UI: BLOCKED AT GATE [NON_NEGATED] · Line 4</text>
+
+  <!-- Accepted Box -->
+  <line x1="1000" y1="252" x2="1000" y2="292" stroke="#0D241C" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="596" y="296" width="492" height="92" rx="3" fill="#0A221A" stroke="#0D241C" stroke-width="2"/>
+  <text x="614" y="324" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800" fill="#C6F832">5 / 5 GATES PASSED → VERIFIED EVIDENCE</text>
+  <text x="614" y="348" class="bodyW">Promotes skill to "Demonstrated in profile" with exact line quote.</text>
+  <text x="614" y="370" class="bodyW">Updates #1 Next Proof Task &amp; syncs to Overview, Radar, and PDF Resume.</text>
+</svg>

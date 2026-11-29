@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="1120" height="400" role="img" aria-label="Consequential Proof Loop State Transitions">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D241C"/>
+    </marker>
+    <style>
+      .h1 { font: 800 18px 'Segoe UI', system-ui, sans-serif; fill: #0D241C; }
+      .sub { font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4A6158; letter-spacing: 0.06em; }
+      .t { font: 800 14px 'Segoe UI', system-ui, sans-serif; fill: #0D241C; }
+      .tW { font: 800 14px 'Segoe UI', system-ui, sans-serif; fill: #FFFFFF; }
+      .m { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #354B43; }
+      .mW { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #D4E2DC; }
+      .tag { font: 800 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0D241C; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="400" fill="#FAFBF8"/>
+  <rect x="12" y="12" width="1096" height="376" rx="4" fill="#FFFFFF" stroke="#0D241C" stroke-width="2"/>
+
+  <text x="32" y="44" class="h1">Consequential Proof Loop — Same-Role Differential State Machine</text>
+  <text x="32" y="63" class="sub">REAL BEFORE/AFTER VERIFICATION: NEGATIVE CONTROLS STAY BLOCKED · REAL EVIDENCE SHIFTS THE #1 PROOF TASK</text>
+  <line x1="32" y1="74" x2="1088" y2="74" stroke="#0D241C" stroke-width="1.5"/>
+
+  <!-- Step 1 -->
+  <rect x="32" y="102" width="235" height="165" rx="3" fill="#FAFBF8" stroke="#0D241C" stroke-width="1.5"/>
+  <rect x="44" y="114" width="90" height="20" rx="2" fill="#EFF5EE" stroke="#0D241C"/>
+  <text x="52" y="128" class="tag">RUN 1 · BEFORE</text>
+  <text x="44" y="156" class="t">Initial Evidence Map</text>
+  <text x="44" y="180" class="m">✓ REST APIs (Line 1)</text>
+  <text x="44" y="200" class="m">✓ SQL Joins (Line 2)</text>
+  <text x="44" y="220" class="m">○ Testing: Missing</text>
+  <text x="44" y="248" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0D241C">#1 Task: Automated Testing</text>
+
+  <line x1="267" y1="184" x2="301" y2="184" stroke="#0D241C" stroke-width="2" marker-end="url(#a2)"/>
+
+  <!-- Step 2: Negative Control -->
+  <rect x="305" y="102" width="240" height="165" rx="3" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.8"/>
+  <rect x="317" y="114" width="145" height="20" rx="2" fill="#FEE2E2" stroke="#991B1B"/>
+  <text x="324" y="128" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="#991B1B">RUN 2 · NEGATIVE CTRL</text>
+  <text x="317" y="156" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="800" fill="#991B1B">"I plan to add tests"</text>
+  <text x="317" y="180" font-family="ui-monospace, monospace" font-size="12" fill="#7F1D1D">Blocked at Gate 4:</text>
+  <text x="317" y="198" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#991B1B">[NON_NEGATED]</text>
+  <text x="317" y="222" font-family="ui-monospace, monospace" font-size="12" fill="#7F1D1D">What Changed: NONE</text>
+  <text x="317" y="248" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#991B1B">#1 Task stays Testing</text>
+
+  <line x1="545" y1="184" x2="579" y2="184" stroke="#0D241C" stroke-width="2" marker-end="url(#a2)"/>
+
+  <!-- Step 3: Real Evidence -->
+  <rect x="583" y="102" width="245" height="165" rx="3" fill="#E2FA9B" stroke="#0D241C" stroke-width="2"/>
+  <rect x="595" y="114" width="142" height="20" rx="2" fill="#C6F832" stroke="#0D241C"/>
+  <text x="603" y="128" class="tag">RUN 3 · REAL PROOF</text>
+  <text x="595" y="156" class="t">Plain-English Checks</text>
+  <text x="595" y="180" class="m">✓ Testing → Evidenced</text>
+  <text x="595" y="200" class="m">Exact quote (5/5 Gates)</text>
+  <text x="595" y="220" class="m">Old Task: Testing (✕)</text>
+  <text x="595" y="248" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#0D241C">NEW #1: Deployment &amp; Ops</text>
+
+  <line x1="828" y1="184" x2="862" y2="184" stroke="#0D241C" stroke-width="2" marker-end="url(#a2)"/>
+
+  <!-- Step 4: Starter Kit + Sync -->
+  <rect x="866" y="102" width="222" height="165" rx="3" fill="#0A221A" stroke="#0D241C" stroke-width="2"/>
+  <rect x="878" y="114" width="145" height="20" rx="2" fill="#C6F832"/>
+  <text x="886" y="128" class="tag">CLOSE THE PROOF LOOP</text>
+  <text x="878" y="156" class="tW">Starter Kit + Sync</text>
+  <text x="878" y="180" class="mW">1. Stack-matched code</text>
+  <text x="878" y="200" class="mW">   (Dockerfile / app.py)</text>
+  <text x="878" y="220" class="mW">2. CLI VERIFY CMD</text>
+  <text x="878" y="248" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#C6F832">3. Sync to 12 Modules →</text>
+
+  <!-- Bottom Guarantee Bar -->
+  <rect x="32" y="294" width="1056" height="72" rx="3" fill="#EFF5EE" stroke="#0D241C" stroke-width="1.5"/>
+  <text x="52" y="322" class="t">Semantic Understanding Without Keyword Cheating</text>
+  <text x="52" y="346" class="m">Verified test line: "I wrote automated checks that tried valid input, malformed input, and a missing record against the Flask endpoint."</text>
+</svg>

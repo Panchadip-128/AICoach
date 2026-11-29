@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="1120" height="400" role="img" aria-label="12-Module Closed-Loop Workspace Data Flow and Readiness Formula">
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D241C"/>
+    </marker>
+    <style>
+      .h1 { font: 800 18px 'Segoe UI', system-ui, sans-serif; fill: #0D241C; }
+      .sub { font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4A6158; letter-spacing: 0.06em; }
+      .t { font: 800 14px 'Segoe UI', system-ui, sans-serif; fill: #0D241C; }
+      .tW { font: 800 14px 'Segoe UI', system-ui, sans-serif; fill: #FFFFFF; }
+      .m { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #354B43; }
+      .mW { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #D4E2DC; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="400" fill="#EFF5EE"/>
+  <rect x="12" y="12" width="1096" height="376" rx="4" fill="#FFFFFF" stroke="#0D241C" stroke-width="2"/>
+
+  <text x="32" y="44" class="h1">Unified 12-Module Workspace &amp; Deterministic Readiness Data Model</text>
+  <text x="32" y="63" class="sub">CLOSED-LOOP SYNCHRONIZATION ACROSS WORKSPACECONTEXT + DRIZZLE ORM / LIBSQL PERSISTENCE</text>
+  <line x1="32" y1="74" x2="1088" y2="74" stroke="#0D241C" stroke-width="1.5"/>
+
+  <!-- Left: Evidence Sources -->
+  <rect x="32" y="98" width="290" height="266" rx="3" fill="#0A221A" stroke="#0D241C" stroke-width="2"/>
+  <text x="50" y="128" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="800" fill="#C6F832">EVIDENCE &amp; GAP FEEDERS</text>
+
+  <rect x="48" y="146" width="258" height="60" rx="2" fill="#133428" stroke="#C6F832"/>
+  <text x="60" y="170" class="tW">Evidence Lab (/evidence)</text>
+  <text x="60" y="190" class="mW">5/5 Verified quotes + #1 Task</text>
+
+  <rect x="48" y="218" width="258" height="60" rx="2" fill="#133428" stroke="#4A6158"/>
+  <text x="60" y="242" class="tW">Interviews (/interview)</text>
+  <text x="60" y="262" class="mW">4-Dim Rubric → Push Weak Topic</text>
+
+  <rect x="48" y="290" width="258" height="60" rx="2" fill="#133428" stroke="#4A6158"/>
+  <text x="60" y="314" class="tW">Job Match &amp; ATS (/jobs)</text>
+  <text x="60" y="334" class="mW">Required JD Gaps → Roadmap</text>
+
+  <line x1="322" y1="230" x2="362" y2="230" stroke="#0D241C" stroke-width="2.5" marker-end="url(#a3)"/>
+
+  <!-- Center: Unified State + Formula -->
+  <rect x="366" y="98" width="340" height="266" rx="3" fill="#E2FA9B" stroke="#0D241C" stroke-width="2"/>
+  <text x="384" y="128" class="t">CENTRAL WORKSPACE STATE</text>
+  <text x="384" y="148" class="m">WorkspaceContext + Drizzle/LibSQL</text>
+
+  <rect x="384" y="164" width="304" height="96" rx="2" fill="#FFFFFF" stroke="#0D241C" stroke-width="1.5"/>
+  <text x="396" y="186" class="t">Deterministic Readiness Formula</text>
+  <text x="396" y="212" font-family="ui-monospace, monospace" font-size="13" font-weight="800" fill="#0D241C">R = 0.50·S + 0.25·M</text>
+  <text x="396" y="232" font-family="ui-monospace, monospace" font-size="13" font-weight="800" fill="#0D241C">  + 0.15·P + 0.10·I</text>
+  <text x="396" y="250" class="sub">ZERO BLACK-BOX AI NUMBERS</text>
+
+  <rect x="384" y="274" width="304" height="74" rx="2" fill="#FAFBF8" stroke="#0D241C"/>
+  <text x="396" y="296" class="t">Persisted Schema (workspaces)</text>
+  <text x="396" y="316" class="m">id · persona_id · student_name</text>
+  <text x="396" y="334" class="m">target_role · state_json · ts</text>
+
+  <line x1="706" y1="230" x2="746" y2="230" stroke="#0D241C" stroke-width="2.5" marker-end="url(#a3)"/>
+
+  <!-- Right: Synced Outputs -->
+  <rect x="750" y="98" width="338" height="266" rx="3" fill="#FAFBF8" stroke="#0D241C" stroke-width="1.5"/>
+  <text x="768" y="128" class="t">SYNCED CAREER OUTPUTS</text>
+
+  <rect x="766" y="146" width="306" height="46" rx="2" fill="#FFFFFF" stroke="#0D241C"/>
+  <text x="778" y="166" class="t">Overview (/) &amp; Proof Trail</text>
+  <text x="778" y="183" class="m">Transparent score + verified quotes</text>
+
+  <rect x="766" y="200" width="306" height="46" rx="2" fill="#FFFFFF" stroke="#0D241C"/>
+  <text x="778" y="220" class="t">Skill Radar &amp; 5-Q Diagnostics</text>
+  <text x="778" y="237" class="m">Calibrated vs. target benchmarks</text>
+
+  <rect x="766" y="254" width="306" height="46" rx="2" fill="#FFFFFF" stroke="#0D241C"/>
+  <text x="778" y="274" class="t">Roadmap · Explorer · Copilot</text>
+  <text x="778" y="291" class="m">Phase 1 proof task + 3-role pivot sim</text>
+
+  <rect x="766" y="308" width="306" height="46" rx="2" fill="#0A221A" stroke="#0D241C"/>
+  <text x="778" y="328" class="tW">Resume Export (/resume)</text>
+  <text x="778" y="345" class="mW">Verified quotes · Print PDF &amp; MD</text>
+</svg>

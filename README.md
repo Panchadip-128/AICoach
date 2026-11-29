@@ -36,59 +36,11 @@ Contemporary AI-assisted career platforms suffer from three structural failure m
 
 ---
 
-## 3. Diagram 2 — Live Verification, Guardrail Audit & Starter Kit Sequence Protocol
+## 3. Diagram 2 — 5-Gate Neuro-Symbolic Verification Pipeline
 
-The end-to-end execution protocol separating neural extraction from deterministic verification, fault-tolerant model failover, and executable Starter Proof Kit synthesis:
-
-```mermaid
-sequenceDiagram
-  autonumber
-  actor User as "Student / Reviewer"
-  participant UI as "Evidence Lab UI (/evidence)"
-  participant API as "Next.js API (/api/evidence/*)"
-  participant Router as "4-Tier AI Router (providers.ts)"
-  participant Gates as "5-Gate Verifier (validator.ts)"
-  participant Planner as "Proof Planner & Kit (planner.ts)"
-
-  User->>UI: Submit numbered notes or public owner/repo
-  UI->>API: POST /api/evidence/analyze (server-side keys only)
-  API->>Router: Extract candidate claims (skillId, lineNumber, quote)
-  alt Primary Live AI Available
-    Router-->>API: Structured JSON (gemini-3.1-flash-lite, ~1.7-2.8s)
-  else Transient 503/504/429 or HF 402
-    Router-->>API: Automatic failover (gemini-3.5-flash-lite / local_fallback)
-  end
-  API->>Gates: Validate every claim against Gates G1..G5
-  Gates-->>API: AcceptedClaims (5/5 + Depth Tier) & RejectedClaims (FailedGate)
-  API->>Planner: Rank roles, check lowConfidence, order Proof Tasks
-  Planner-->>UI: Analysis payload + exact model metadata
-  UI->>UI: Compute same-role "What Changed" diff & render Guardrail Audit
-  User->>UI: Click "Generate Tailored Starter Code"
-  UI->>API: POST /api/evidence/proof-kit (skillId + notes)
-  API-->>UI: Stack-matched Dockerfile/pytest + CLI VERIFY CMD
-```
-
----
-
-## 4. Diagram 3 — 5-Gate Neuro-Symbolic Verification Decision Tree
+![5-Gate Neuro-Symbolic Verification Pipeline](./docs/assets/five-gate-verifier.svg)
 
 Let a student's submission be an ordered sequence of 1-indexed lines $L = \langle \ell_1, \ell_2, \dots, \ell_n \rangle$, and let $\mathcal{T}$ denote the canonical skill taxonomy ([`src/lib/careerproof/taxonomy.ts`](./src/lib/careerproof/taxonomy.ts)). For every model-proposed claim $c = (s, i, q)$, the symbolic verifier ([`src/lib/careerproof/validator.ts`](./src/lib/careerproof/validator.ts)) evaluates five short-circuiting predicates:
-
-```mermaid
-flowchart TD
-  Claim["Candidate Claim c = (skillId, lineNumber, quote)"] --> G1{"G1: taxonomy_id\ns in Canonical Taxonomy?"}
-  G1 -->|No| R1["Reject -> Guardrail Audit\nBLOCKED AT GATE TAXONOMY_ID"]
-  G1 -->|Yes| G2{"G2: line_bounds\n1 <= lineNumber <= |L|?"}
-  G2 -->|No| R2["Reject -> Guardrail Audit\nBLOCKED AT GATE LINE_BOUNDS"]
-  G2 -->|Yes| G3{"G3: verbatim_substring\n|q| >= 8 AND q in L[i]?"}
-  G3 -->|No| R3["Reject -> Guardrail Audit\nBLOCKED AT GATE VERBATIM_SUBSTRING"]
-  G3 -->|Yes| G4{"G4: non_negated\nNo future plan or negation?"}
-  G4 -->|No| R4["Reject -> Guardrail Audit\nBLOCKED AT GATE NON_NEGATED"]
-  G4 -->|Yes| G5{"G5: action_aligned\nCompleted action + domain match?"}
-  G5 -->|No| R5["Reject -> Guardrail Audit\nBLOCKED AT GATE ACTION_ALIGNED"]
-  G5 -->|Yes| Accept["5/5 GATES PASSED\nAssign Depth Tier: Foundational / Applied / Production"]
-  Accept --> Plan["Promote to Verified Evidence Map\nUpdate Role Score & Next Proof Task"]
-```
 
 ### Formal Predicate Specification
 
@@ -104,20 +56,11 @@ $$\text{Accepted}(c) \iff G_1(c) \land G_2(c) \land G_3(c) \land G_4(c) \land G_
 
 ---
 
-## 5. Diagram 4 — Consequential Proof Loop & State Transitions
+## 4. Diagram 3 — Consequential Proof Loop & State Transitions
 
-CareerProof models every skill and priority proof task as a deterministic state machine driven strictly by verified evidence deltas ($\Delta E = E(A_t) \setminus E(A_{t-1})$) for the **same target role**:
+![Consequential Proof Loop State Transitions](./docs/assets/proof-loop-state-machine.svg)
 
-```mermaid
-stateDiagram-v2
-  [*] --> NotYetDemonstrated: Initial Gap Analysis
-  NotYetDemonstrated --> GuardrailBlocked: Future plan / negated line submitted
-  GuardrailBlocked --> NotYetDemonstrated: "What Changed: NO MATERIAL CHANGE"
-  NotYetDemonstrated --> DemonstratedInProfile: Real completed work passes 5/5 Gates
-  DemonstratedInProfile --> NextTaskPromoted: Old #1 Task struck through -> Next bottleneck promoted
-  NextTaskPromoted --> StarterKitGenerated: Generate stack-matched Dockerfile / pytest + CLI verify cmd
-  StarterKitGenerated --> SyncedToWorkspace: 1-Click Sync to Overview, Radar, Roadmap & PDF Resume
-```
+CareerProof models every skill and priority proof task as a deterministic state machine driven strictly by verified evidence deltas ($\Delta E = E(A_t) \setminus E(A_{t-1})$) for the **same target role**.
 
 ### Deterministic Platform Readiness Formula
 Platform-wide readiness on Overview ([`src/lib/readiness.ts`](./src/lib/readiness.ts)) is computed deterministically—never fabricated by an LLM:
@@ -126,66 +69,15 @@ $$R = 0.50 \cdot S_{\text{skills}} + 0.25 \cdot M_{\text{roadmap}} + 0.15 \cdot 
 
 ---
 
-## 6. Diagram 5 — Closed-Loop Workspace & Persistence Data Model
+## 5. Diagram 4 — Closed-Loop 12-Module Workspace & Data Architecture
 
-All 12 CareerProof modules share a strongly typed state graph hydrated via [`WorkspaceContext.tsx`](./src/context/WorkspaceContext.tsx) and persisted through Drizzle ORM + LibSQL ([`src/db/schema.ts`](./src/db/schema.ts)):
+![Unified 12-Module Workspace and Readiness Data Model](./docs/assets/workspace-data-model.svg)
 
-```mermaid
-erDiagram
-  WORKSPACE ||--o{ EVIDENCE_CLAIM : "verifies (5/5 gates)"
-  WORKSPACE ||--o{ SKILL_DIAGNOSTIC : "calibrates (5-Q quiz)"
-  WORKSPACE ||--o{ ROADMAP_TASK : "schedules & injects"
-  WORKSPACE ||--o{ INTERVIEW_TURN : "grades (4-dim rubric)"
-  WORKSPACE ||--o{ CAREER_PATH : "compares (pivot sim)"
-  EVIDENCE_CLAIM }o--|| RESUME_EXPORT : "cites verbatim quotes"
-
-  WORKSPACE {
-    string id PK
-    string persona_id
-    string student_name
-    string target_role
-    json state_json
-    string updated_at
-  }
-  EVIDENCE_CLAIM {
-    string skill_id
-    int line_number
-    string verbatim_quote
-    string depth_tier
-    boolean passed_all_5_gates
-  }
-  SKILL_DIAGNOSTIC {
-    string skill_name
-    int self_level
-    int verified_level
-    int target_level
-  }
-  ROADMAP_TASK {
-    string phase_id
-    string deliverable_title
-    string proof_artifact
-    string done_criterion
-    boolean completed
-  }
-  INTERVIEW_TURN {
-    string mode
-    int rubric_score
-    string weak_topic_injected
-  }
-  CAREER_PATH {
-    string role
-    int match_score
-    int estimated_weeks
-  }
-  RESUME_EXPORT {
-    string format
-    boolean ats_verified
-  }
-```
+All 12 CareerProof modules share a strongly typed state graph hydrated via [`WorkspaceContext.tsx`](./src/context/WorkspaceContext.tsx) and persisted through Drizzle ORM + LibSQL ([`src/db/schema.ts`](./src/db/schema.ts)).
 
 ---
 
-## 7. Multi-Provider AI Inference & Fault-Tolerant Failover
+## 6. Multi-Provider AI Inference & Fault-Tolerant Failover
 
 [`src/lib/careerproof/providers.ts`](./src/lib/careerproof/providers.ts) and [`src/lib/gemini.ts`](./src/lib/gemini.ts) implement a **4-tier resilient inference router**:
 
@@ -198,7 +90,7 @@ erDiagram
 
 ---
 
-## 8. Diagram 6 — Empirical Latency & Verification Benchmarks
+## 7. Diagram 5 — Empirical Latency & Verification Benchmarks
 
 ![Empirical Latency and Verification Benchmark Chart](./docs/assets/latency-and-gates-chart.svg)
 
