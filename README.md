@@ -7,7 +7,7 @@
 
 ## Working Demonstration Video (Mandatory)
 
-- **Google Drive Demo Recording:** `[INSERT PUBLIC GOOGLE DRIVE VIDEO LINK HERE — VERIFY IN INCOGNITO BEFORE SUBMITTING]`
+- **Google Drive Demo Recording:** `https://drive.google.com/file/d/11rEq2tfeqYs8gAdRZ_tziwpcSrNm7H3n/view?usp=drive_link`
 - **Hosted Live URL:** https://careerproof-pathforge.vercel.app (Signature Evidence Lab: https://careerproof-pathforge.vercel.app/evidence)
 
 ---
