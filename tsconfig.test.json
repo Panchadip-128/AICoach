@@ -9,5 +9,5 @@
     "outDir": ".test-dist",
     "rootDir": "src"
   },
-  "include": ["src/lib/careerproof/**/*.ts"]
+  "include": ["src/lib/careerproof/**/*.ts", "src/lib/jobmatch.ts"]
 }

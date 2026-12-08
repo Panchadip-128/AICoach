@@ -50,6 +50,72 @@ function buildFallbackKit(skillId: SkillId, notes: string): Omit<StarterProofKit
     };
   }
 
+  if (skillId === "ml_evaluation_science") {
+    return {
+      skillId,
+      filename: "evals/run_rag_eval.py",
+      starterCode: `import json, random, statistics\n\nGOLDEN = [\n    {"q": "return policy window", "gold_id": "doc_12", "retrieved": ["doc_12", "doc_4"], "grounded": True},\n    {"q": "warranty exclusions", "gold_id": "doc_31", "retrieved": ["doc_9", "doc_31"], "grounded": True},\n    {"q": "international shipping", "gold_id": "doc_7", "retrieved": ["doc_3", "doc_8"], "grounded": False},\n]\n\ndef recall_at_k(items, k=5):\n    return sum(1 for x in items if x["gold_id"] in x["retrieved"][:k]) / len(items)\n\ndef bootstrap_ci(values, n=500, seed=42):\n    rng = random.Random(seed)\n    means = sorted(statistics.mean(rng.choices(values, k=len(values))) for _ in range(n))\n    return round(means[int(0.025 * n)], 3), round(means[int(0.975 * n)], 3)\n\nfaithfulness = [1.0 if x["grounded"] else 0.0 for x in GOLDEN]\nreport = {\n    "recall_at_5": round(recall_at_k(GOLDEN, 5), 3),\n    "faithfulness": round(statistics.mean(faithfulness), 3),\n    "faithfulness_95_ci": bootstrap_ci(faithfulness),\n}\nprint(json.dumps(report, indent=2))`,
+      verifyCommand: "python evals/run_rag_eval.py",
+      evidenceLineToAdd:
+        "Built an automated evaluation harness measuring Recall@5, citation faithfulness, and 95% bootstrap confidence intervals across golden queries.",
+    };
+  }
+
+  if (skillId === "llm_rag_agents") {
+    return {
+      skillId,
+      filename: "src/rag_pipeline.py",
+      starterCode: `from dataclasses import dataclass\nimport math\n\n@dataclass\nclass Chunk:\n    doc_id: str\n    text: str\n    embedding: list[float]\n\ndef cosine(a: list[float], b: list[float]) -> float:\n    dot = sum(x * y for x, y in zip(a, b))\n    return dot / (math.sqrt(sum(x*x for x in a)) * math.sqrt(sum(y*y for y in b)) + 1e-9)\n\ndef hybrid_retrieve(query: str, q_emb: list[float], chunks: list[Chunk], k: int = 3):\n    q_terms = set(query.lower().split())\n    scored = []\n    for c in chunks:\n        lexical = len(q_terms & set(c.text.lower().split())) / max(1, len(q_terms))\n        dense = cosine(q_emb, c.embedding)\n        scored.append((0.4 * lexical + 0.6 * dense, c))\n    return [c for _, c in sorted(scored, key=lambda x: x[0], reverse=True)[:k]]`,
+      verifyCommand: "python -c \"import src.rag_pipeline as r; print('RAG module ready:', hasattr(r, 'hybrid_retrieve'))\"",
+      evidenceLineToAdd:
+        "Built a hybrid lexical and dense embedding RAG retriever returning top-k grounded source chunks with citation IDs.",
+    };
+  }
+
+  if (skillId === "finetuning_alignment") {
+    return {
+      skillId,
+      filename: "scripts/train_lora_sft.py",
+      starterCode: `from peft import LoraConfig, get_peft_model\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nimport torch\n\nMODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"\ntokenizer = AutoTokenizer.from_pretrained(MODEL_ID)\nbase_model = AutoModelForCausalLM.from_pretrained(MODEL_ID, torch_dtype=torch.bfloat16)\n\nlora_cfg = LoraConfig(\n    r=16, lora_alpha=32, lora_dropout=0.05,\n    target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],\n    task_type="CAUSAL_LM",\n)\nmodel = get_peft_model(base_model, lora_cfg)\nmodel.print_trainable_parameters()\n# Next: pass into TRL SFTTrainer / DPOTrainer and log held-out eval loss`,
+      verifyCommand: "python scripts/train_lora_sft.py",
+      evidenceLineToAdd:
+        "Fine-tuned an open-weights LLM using PyTorch PEFT LoRA adapters and evaluated validation loss against the base checkpoint.",
+    };
+  }
+
+  if (skillId === "deep_learning_research") {
+    return {
+      skillId,
+      filename: "experiments/ablation_runner.py",
+      starterCode: `import json, torch, torch.nn as nn\n\ndef run_ablation(use_layernorm: bool, seed: int = 42) -> float:\n    torch.manual_seed(seed)\n    x = torch.randn(128, 32)\n    y = (x[:, :4].sum(dim=1) > 0).float().unsqueeze(1)\n    layers = [nn.Linear(32, 64), nn.LayerNorm(64) if use_layernorm else nn.Identity(), nn.GELU(), nn.Linear(64, 1)]\n    model = nn.Sequential(*layers)\n    opt = torch.optim.AdamW(model.parameters(), lr=1e-2)\n    loss_fn = nn.BCEWithLogitsLoss()\n    for _ in range(80):\n        opt.zero_grad(); loss = loss_fn(model(x), y); loss.backward(); opt.step()\n    return round(float(loss.item()), 4)\n\nresults = {cfg: [run_ablation(cfg == "with_ln", s) for s in (7, 42, 99)] for cfg in ("baseline", "with_ln")}\nprint(json.dumps(results, indent=2))`,
+      verifyCommand: "python experiments/ablation_runner.py",
+      evidenceLineToAdd:
+        "Implemented a seeded PyTorch ablation study comparing baseline vs LayerNorm variants across 3 random seeds with loss diagnostics.",
+    };
+  }
+
+  if (skillId === "ml_systems_serving") {
+    return {
+      skillId,
+      filename: "serving/benchmark_inference.py",
+      starterCode: `import asyncio, time, statistics, urllib.request\n\nURL = "http://localhost:8000/health"\n\nasync def probe():\n    t0 = time.perf_counter()\n    await asyncio.to_thread(urllib.request.urlopen, URL, None, 5)\n    return (time.perf_counter() - t0) * 1000\n\nasync def main(n=40):\n    latencies = sorted(await asyncio.gather(*[probe() for _ in range(n)]))\n    p50 = latencies[int(0.50 * n)]\n    p95 = latencies[int(0.95 * n) - 1]\n    p99 = latencies[min(n - 1, int(0.99 * n))]\n    print(f"n={n} p50={p50:.1f}ms p95={p95:.1f}ms p99={p99:.1f}ms mean={statistics.mean(latencies):.1f}ms")\n\nasyncio.run(main())`,
+      verifyCommand: "python serving/benchmark_inference.py",
+      evidenceLineToAdd:
+        "Benchmarked concurrent ML inference serving throughput and measured p50, p95, and p99 latency under load.",
+    };
+  }
+
+  if (skillId === "algorithms_coding") {
+    return {
+      skillId,
+      filename: "src/top_k_retriever.py",
+      starterCode: `import heapq\nfrom typing import Iterable\n\ndef top_k_streaming(scored_docs: Iterable[tuple[float, str]], k: int) -> list[tuple[float, str]]:\n    """O(N log k) time, O(k) space min-heap top-k retrieval."""\n    if k <= 0:\n        return []\n    heap: list[tuple[float, str]] = []\n    for score, doc_id in scored_docs:\n        if len(heap) < k:\n            heapq.heappush(heap, (score, doc_id))\n        elif score > heap[0][0]:\n            heapq.heapreplace(heap, (score, doc_id))\n    return sorted(heap, key=lambda x: x[0], reverse=True)\n\nif __name__ == "__main__":\n    assert top_k_streaming([(0.2, "a"), (0.9, "b"), (0.7, "c")], 2) == [(0.9, "b"), (0.7, "c")]\n    print("All O(N log k) top-k checks passed.")`,
+      verifyCommand: "python src/top_k_retriever.py",
+      evidenceLineToAdd:
+        "Implemented an O(N log k) min-heap top-k streaming retrieval algorithm in Python with complexity analysis and edge-case checks.",
+    };
+  }
+
   const def = SKILL_TAXONOMY[skillId];
   return {
     skillId,

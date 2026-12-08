@@ -6,7 +6,8 @@
 [![Evidence Lab](https://img.shields.io/badge/Signature%20Engine-Evidence%20Lab-C6F832?style=flat-square&logoColor=0D241C)](https://careerproof-pathforge.vercel.app/evidence)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15.5%20App%20Router-0D241C?style=flat-square)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict%200%20Errors-0D241C?style=flat-square)](https://www.typescriptlang.org)
-[![Verification Suite](https://img.shields.io/badge/Verification%20Suite-7%2F7%20Passing-15803D?style=flat-square)](./tests/careerproof.test.mjs)
+[![Verification Suite](https://img.shields.io/badge/Verification%20Suite-10%2F10%20Passing-15803D?style=flat-square)](./tests/careerproof.test.mjs)
+[![Amazon Applied Scientist & GenAI Ready](https://img.shields.io/badge/Track-GenAI%20%26%20Amazon%20Applied%20Scientist-0D241C?style=flat-square&logoColor=C6F832)](https://careerproof-pathforge.vercel.app/evidence)
 
 > **"Don't collect courses. Build proof."**
 
@@ -123,15 +124,18 @@ All 12 modules synchronize over a unified state graph ([`src/context/WorkspaceCo
 
 *Raw telemetry JSON: [`benchmarks/evaluation-results.json`](./benchmarks/evaluation-results.json) · Reproducible CLI benchmark: `node benchmarks/run-benchmark.mjs`*
 
-### Automated Verification Suite (`npm test` — 7/7 Passing)
+### Automated Verification Suite (`npm test` — 10/10 Passing)
 Implemented in [`tests/careerproof.test.mjs`](./tests/careerproof.test.mjs):
 1. **Live Semantic Proof Loop (Non-Keyword):** Verifies plain-English testing evidence unlocks `testing` and shifts `#1 Next Proof Task` to `deployment_ops`, while `"I plan to add tests next weekend."` is rejected.
-2. **5-Gate Trace & Depth-Tier Validation:** Verifies exact substring matching, line bounds, negation blocking, and domain alignment.
+2. **5-Gate Trace & Depth-Tier Validation:** Verifies exact substring matching, line bounds, negation blocking, and domain alignment across all 16 skills (including GenAI & Applied Scientist tracks).
 3. **Low-Confidence Refusal Guard:** Confirms sparse/aspirational input triggers `lowConfidence` without fabricating rankings.
 4. **SSRF-Safe GitHub Slug Parser:** Validates `^[A-Za-z0-9_.-]{1,100}$` slug parsing and rejects arbitrary URLs.
-5. **Tailored Starter Proof Kit:** Verifies stack-matched starter scaffold and CLI verification command generation.
+5. **Tailored Starter Proof Kit:** Verifies stack-matched starter scaffold and CLI verification command generation (including `evals/run_rag_eval.py`, `src/rag_pipeline.py`, `scripts/train_lora_sft.py`, `experiments/ablation_runner.py`, `serving/benchmark_inference.py`, and `src/top_k_retriever.py`).
 6. **Provider Failure Resilience:** Confirms graceful error handling and previous-result preservation.
 7. **Secret Hygiene Audit:** Verifies `.env.example` contains zero real credentials.
+8. **Amazon Applied Scientist (GenAI) Proof Loop & Negative Control:** Verifies PyTorch/RAG/QLoRA proof recommends `amazon_applied_scientist`, blocks `"I plan to build an LLM evaluation harness next month."`, and promotes completed eval harness proof at `production` depth while advancing `#1 Next Proof Task` to `ml_systems_serving`.
+9. **GenAI & Applied Scientist Starter Proof Kits + ML Repo Tree Signals:** Verifies deterministic runnable GenAI/DSA starter kits and ML repo tree detection (`evals/`, `train.py`).
+10. **Amazon Applied Scientist (GenAI) Job Match & ATS Separation:** Verifies Required vs. Preferred qualification parsing across PyTorch, LLMs & RAG, Fine-Tuning/DPO, LLM Evals, Algorithms & DSA, Distributed Training, vLLM, and AWS Bedrock/SageMaker.
 
 ---
 
@@ -146,8 +150,8 @@ Implemented in [`tests/careerproof.test.mjs`](./tests/careerproof.test.mjs):
 | `/skills` | **Skill Diagnostics & Radar** | Interactive SVG Competency Radar vs. role benchmarks + live 5-question AI micro-assessments |
 | `/roadmap` | **Adaptive Learning Roadmap** | Phased milestones with `#1 Proof Task` injection, 25-min Focus Timer, AI Study Guide drawer, schedule recalibrator |
 | `/projects` | **Portfolio Project Studio** | System architecture outlines, milestones, and copy-ready STAR resume bullets |
-| `/interview` | **AI Mock Interview Coach** | Technical, System Design & Behavioral Q&A, 4-dimension rubric grading, 1-click **Push Gap to Roadmap** |
-| `/jobs` | **Job Match & ATS Analyzer** | Section-aware JD parser separating **Required vs. Preferred** skills + 1-click gap injection |
+| `/interview` | **AI Mock Interview Coach** | 5-round **Amazon Applied Scientist & GenAI Loop** (`ML Science & GenAI`, `System Design`, `Coding & Algorithms`, `Amazon LP (STAR)` with LP selector, `Technical`), 4-dimension Bar-Raiser rubric grading, 1-click **Push Gap to Roadmap** |
+| `/jobs` | **Job Match & ATS Analyzer** | Section-aware JD parser (incl. **Amazon Applied Scientist (GenAI)** & **GenAI Engineer** templates) separating **Required vs. Preferred** skills + 1-click gap injection |
 | `/explore` | **Career Path Explorer** | Deduplicated 3-track comparison + **What-If Career Pivot Simulator** (overlap %, timeline delta) |
 | `/onboarding` | **Profile Setup** | Structured student profile & goal configuration |
 | `/copilot` | **AI Career Copilot** | Grounded career coach aware of live readiness score, verified quotes, and open gaps |

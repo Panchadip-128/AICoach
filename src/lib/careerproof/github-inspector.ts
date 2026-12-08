@@ -56,6 +56,13 @@ export function composeNotesFromRepoFacts(params: {
   const hasFrontend = lowerFiles.some((f) =>
     /^(next\.config|vite\.config|tailwind\.config|index\.html)/.test(f)
   );
+  const hasEvalsOrBenchmarks = lowerFiles.some((f) =>
+    /^(evals?|benchmarks?|evaluation|eval_.*\.py)/.test(f)
+  );
+  const hasMlResearch = lowerFiles.some((f) =>
+    /^(notebooks?|experiments?|models?|train\.py|finetune\.py|ablation|rag|prompts?)/.test(f) ||
+    f.endsWith(".ipynb")
+  );
 
   const hasDeployConfigInTree = hasDocker || hasDeployPlatform || hasCi;
 
@@ -71,6 +78,12 @@ export function composeNotesFromRepoFacts(params: {
   }
   if (hasTestsInTree) {
     treeSignals.push(`Added automated test suite directory/configuration in ${params.repoSlug}.`);
+  }
+  if (hasEvalsOrBenchmarks) {
+    treeSignals.push(`Built an automated benchmark and evaluation harness directory in ${params.repoSlug}.`);
+  }
+  if (hasMlResearch) {
+    treeSignals.push(`Implemented deep learning and ML experiment modules in ${params.repoSlug}.`);
   }
   if (hasDocker) {
     treeSignals.push(`Containerized ${params.repoSlug} with a Dockerfile in the repository root.`);

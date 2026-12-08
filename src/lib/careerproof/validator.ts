@@ -101,13 +101,13 @@ export function quoteSupportsSkill(skillId: SkillId, quote: string, sourceLine: 
 
 export function inferDepthTier(quote: string): DepthTier {
   if (
-    /\b(invalid\s+input|missing\s+record|edge\s+case|validation|cross-validation|docker|deploy|ci\/cd|cohort|retention|schema|join|group\s+by|three\s+pytest|integration)\b/i.test(
+    /\b(invalid\s+input|missing\s+record|edge\s+case|validation|cross-validation|docker|deploy|ci\/cd|cohort|retention|schema|join|group\s+by|three\s+pytest|integration|ablation|dpo|rlhf|qlora|lora|recall@\d+|ndcg|mrr|p95|p99|vllm|sagemaker|bedrock|a\/b\s*test|cuped|bootstrap|eval(?:uation)?\s*harness|faithfulness|groundedness|hallucination|fsdp|deepspeed|o\([^)]+\)|latency|throughput)\b/i.test(
       quote
     )
   ) {
     return "production";
   }
-  if (/\b(built|wrote|implemented|cleaned|trained|designed|created|developed)\b/i.test(quote)) {
+  if (/\b(built|wrote|implemented|cleaned|trained|fine[- ]tuned|designed|created|developed|benchmarked|evaluated|served)\b/i.test(quote)) {
     return "applied";
   }
   return "foundational";

@@ -109,6 +109,13 @@ export async function parseResumeOrBio(rawText: string, apiKey: string | null) {
       const skills: { name: string; level: number }[] = [];
       for (const [k, label, lvl] of [
         ["python", "Python", 3],
+        ["pytorch", "PyTorch", 4],
+        ["llm", "LLMs & RAG", 4],
+        ["rag", "LLMs & RAG", 4],
+        ["lora", "Fine-Tuning & Alignment", 3],
+        ["dpo", "Fine-Tuning & Alignment", 3],
+        ["bedrock", "AWS Bedrock & SageMaker", 3],
+        ["sagemaker", "AWS Bedrock & SageMaker", 3],
         ["javascript", "JavaScript", 3],
         ["react", "React", 3],
         ["html", "HTML", 4],
@@ -117,17 +124,22 @@ export async function parseResumeOrBio(rawText: string, apiKey: string | null) {
         ["math", "Basic Mathematics", 3],
         ["git", "Git", 3],
       ] as [string, string, number][]) {
-        if (lower.includes(k)) skills.push({ name: label, level: lvl });
+        if (lower.includes(k) && !skills.some((s) => s.name === label)) skills.push({ name: label, level: lvl });
       }
       if (!skills.length) skills.push({ name: "Python", level: 2 }, { name: "Problem Solving", level: 3 });
-      const isAi = /\b(ai|ml|data)\b|artificial|intelligence|python/i.test(lower);
+      const isGenAiAs = /\b(applied scientist|amazon|llm|rag|lora|dpo|rlhf|genai|generative ai|transformer|bedrock|sagemaker|vllm)\b/i.test(lower);
+      const isAi = isGenAiAs || /\b(ai|ml|data)\b|artificial|intelligence|python/i.test(lower);
       return {
-        education: "B.Tech Computer Science",
-        yearOfStudy: "3rd Year",
+        education: isGenAiAs ? "M.Tech / MS Computer Science" : "B.Tech Computer Science",
+        yearOfStudy: isGenAiAs ? "Final Year" : "3rd Year",
         experienceLevel: skills.length >= 4 ? "Intermediate" : "Beginner",
-        interests: isAi ? ["Artificial Intelligence", "Problem Solving"] : ["Web Products", "Software Engineering"],
+        interests: isGenAiAs
+          ? ["Generative AI & LLMs", "Applied Science & Research", "ML Systems & Scale"]
+          : isAi
+          ? ["Artificial Intelligence", "Problem Solving"]
+          : ["Web Products", "Software Engineering"],
         currentSkills: skills,
-        suggestedGoal: isAi ? "AI/ML Engineer" : "Full Stack Developer",
+        suggestedGoal: isGenAiAs ? "Amazon Applied Scientist (GenAI)" : isAi ? "AI/ML Engineer" : "Full Stack Developer",
         summary: `Extracted ${skills.length} technical skills from your background.`,
       };
     },
@@ -191,11 +203,31 @@ Skills: ${profile.currentSkills.map((s) => `${s.name} (${s.level}/5)`).join(", "
 Verified: ${JSON.stringify(existingVerified)}
 Goal: ${targetRoleText}, Budget: ${profile.hoursPerWeek}h/wk x ${profile.targetWeeks}w.`,
     fallback: () => {
-      const isMl = profile.isUndecided
-        ? profile.interests.some((i) => /\b(ai|ml|data|math)\b|artificial|intelligence/i.test(i))
-        : /\b(ai|ml|data)\b|artificial|machine/i.test(profile.careerGoal);
-      const role = profile.isUndecided ? (isMl ? "AI/ML Engineer" : "Full Stack Developer") : profile.careerGoal || "Full Stack Developer";
-      const skills = isMl
+      const isGenAiAs = /\b(applied scientist|amazon|genai|generative ai|llm|rag)\b/i.test(
+        profile.isUndecided ? profile.interests.join(" ") : profile.careerGoal
+      );
+      const isMl =
+        isGenAiAs ||
+        (profile.isUndecided
+          ? profile.interests.some((i) => /\b(ai|ml|data|math)\b|artificial|intelligence/i.test(i))
+          : /\b(ai|ml|data)\b|artificial|machine/i.test(profile.careerGoal));
+      const role = profile.isUndecided
+        ? isGenAiAs
+          ? "Amazon Applied Scientist (GenAI)"
+          : isMl
+          ? "AI/ML Engineer"
+          : "Full Stack Developer"
+        : profile.careerGoal || "Full Stack Developer";
+      const skills = isGenAiAs
+        ? [
+            { name: "PyTorch & DL Research", category: "Science Core", selfLevel: 3, verifiedLevel: existingVerified["PyTorch & DL Research"] ?? null, targetLevel: 5, status: "needs_verification" as const, priority: "high" as const, rationale: "Transformer architectures, loss design, and controlled ablations." },
+            { name: "LLMs, RAG & Agentic Systems", category: "GenAI Core", selfLevel: 3, verifiedLevel: null, targetLevel: 5, status: "gap" as const, priority: "high" as const, rationale: "Hybrid retrieval, reranking, and citation-grounded generation." },
+            { name: "Fine-Tuning & Alignment (LoRA/DPO)", category: "GenAI Core", selfLevel: 2, verifiedLevel: null, targetLevel: 4, status: "gap" as const, priority: "high" as const, rationale: "QLoRA SFT, DPO/RLHF preference alignment, and quantization." },
+            { name: "Offline Evals & A/B Science", category: "Evaluation", selfLevel: 1, verifiedLevel: null, targetLevel: 5, status: "gap" as const, priority: "high" as const, rationale: "Golden eval harnesses, faithfulness metrics, and online A/B statistics." },
+            { name: "ML Systems & Low-Latency Serving", category: "ML Systems", selfLevel: 1, verifiedLevel: null, targetLevel: 4, status: "gap" as const, priority: "high" as const, rationale: "vLLM, AWS Bedrock/SageMaker, and p95/p99 latency SLOs." },
+            { name: "Algorithms & DSA (SDE Bar)", category: "Coding Bar", selfLevel: 2, verifiedLevel: null, targetLevel: 4, status: "gap" as const, priority: "high" as const, rationale: "Amazon Applied Scientists must clear a full SDE-bar coding round." },
+          ]
+        : isMl
         ? [
             { name: "Python", category: "Programming", selfLevel: 3, verifiedLevel: existingVerified["Python"] ?? null, targetLevel: 5, status: "needs_verification" as const, priority: "medium" as const, rationale: "Core ML language." },
             { name: "Math & Statistics", category: "Foundations", selfLevel: 2, verifiedLevel: null, targetLevel: 4, status: "gap" as const, priority: "high" as const, rationale: "Loss functions & metrics." },
@@ -213,6 +245,30 @@ Goal: ${targetRoleText}, Budget: ${profile.hoursPerWeek}h/wk x ${profile.targetW
             { name: "Git & Deployment", category: "Workflow", selfLevel: 1, verifiedLevel: null, targetLevel: 3, status: "gap" as const, priority: "medium" as const, rationale: "PRs & Vercel hosting." },
           ];
       const adjacentCatalog = [
+        {
+          role: "Amazon Applied Scientist (GenAI)",
+          tagline: "Deep learning research, LLM post-training, eval science, and Amazon-scale ML systems.",
+          matchScore: 93,
+          demandSignal: "High Growth" as const,
+          avgEntryRange: "₹35–65 LPA / $175–260k",
+          whyItFits: "Combines rigorous research ablations, GenAI/RAG depth, and SDE-bar production engineering.",
+          dayInLife: "Align LLMs with QLoRA/DPO, run faithfulness & A/B experiments, and ship low-latency Bedrock/vLLM services.",
+          skillsToDevelop: ["Offline Evals & A/B Science", "Fine-Tuning (LoRA/DPO)", "vLLM & Low-Latency Serving", "Algorithms & DSA (SDE Bar)"],
+          starterProjectIdea: "Rufus-Scale Grounded Shopping RAG + Automated Hallucination Eval Harness",
+          estimatedWeeks: 12,
+        },
+        {
+          role: "GenAI & LLM Engineer",
+          tagline: "Production RAG pipelines, agentic tool-calling workflows, guardrails, and fast inference.",
+          matchScore: 91,
+          demandSignal: "High Growth" as const,
+          avgEntryRange: "₹24–45 LPA / $155–220k",
+          whyItFits: "High leverage turning foundation models into citation-grounded, evaluated production systems.",
+          dayInLife: "Build hybrid BM25+vector retrievers, structured agents, CI eval harnesses, and FastAPI/vLLM servers.",
+          skillsToDevelop: ["LLMs & Hybrid RAG", "Automated LLM Evals", "Agentic Tool Calling", "vLLM & Docker Serving"],
+          starterProjectIdea: "Citation-Verified Multi-Tool RAG Copilot with Recall@5 CI Evals",
+          estimatedWeeks: 10,
+        },
         {
           role: "AI/ML Engineer",
           tagline: "Production machine learning systems, model serving, and inference pipelines.",
@@ -557,27 +613,93 @@ const InterviewEvaluationSchema = z.object({
   weakTopics: z.array(z.string()).max(3),
 });
 
-export async function generateInterviewQuestion(params: { targetRole: string; mode: InterviewMode; gapSkills: string[]; previousQuestions: string[]; apiKey: string | null }) {
+export async function generateInterviewQuestion(params: {
+  targetRole: string;
+  mode: InterviewMode;
+  leadershipPrinciple?: string;
+  gapSkills: string[];
+  previousQuestions: string[];
+  apiKey: string | null;
+}) {
+  const lpNote =
+    params.mode === "Amazon LP (STAR)" && params.leadershipPrinciple
+      ? ` Focus specifically on the Amazon Leadership Principle: "${params.leadershipPrinciple}".`
+      : "";
+  const modeGuidance =
+    params.mode === "ML Science & GenAI"
+      ? "Ask a deep Amazon Applied Scientist / GenAI question covering LLM post-training (LoRA/DPO/RLHF), RAG retrieval/reranking, hallucination mitigation, offline-to-online A/B evaluation, or transformer math."
+      : params.mode === "Coding & Algorithms"
+      ? "Ask an Amazon SDE-bar / Applied Scientist coding & algorithms question (data structures, complexity optimization, or implementing an ML/retrieval algorithm like top-k heap, scaled dot-product attention, beam search, or LRU cache)."
+      : params.mode === "System Design"
+      ? "Ask an Amazon-scale ML or GenAI system design question (e.g., Rufus grounded shopping assistant, low-latency Bedrock/vLLM serving, hybrid search ranking, guardrails, p99 latency & online A/B experimentation)."
+      : params.mode === "Amazon LP (STAR)" || params.mode === "Behavioral"
+      ? `Ask an Amazon Bar-Raiser behavioral question requiring a concrete STAR story with measurable impact.${lpNote}`
+      : "Ask a rigorous ML breadth, math, or engineering debugging question tailored to the role.";
+
   return generateStructured({
     apiKey: params.apiKey,
     schema: InterviewQuestionSchema,
-    systemPrompt: "You are a calibrated hiring-bar technical interviewer.",
-    userPrompt: `Return JSON {question, skillTested, hint} for a ${params.mode} interview (${params.targetRole}, focus: ${params.gapSkills.join(", ")}). Avoid repeating: ${params.previousQuestions.slice(-4).join(" | ")}.`,
-    fallback: () => ({
-      question: params.mode === "Behavioral"
-        ? "Tell me about a time a technical project failed close to a deadline. How did you diagnose the root cause and recover?"
-        : `Design and debug a production bottleneck in ${params.gapSkills[0] || params.targetRole}. What metrics do you inspect first and what trade-offs do you weigh?`,
-      skillTested: params.gapSkills[0] || params.targetRole,
-      hint: "Clarify constraints first, then structure diagnosis, trade-offs, and verification.",
-    }),
+    systemPrompt: `You are a calibrated Amazon Applied Scientist Bar-Raiser & senior technical interviewer. ${modeGuidance}`,
+    userPrompt: `Return JSON {question, skillTested, hint} for a ${params.mode} interview (${params.targetRole}, focus gaps: ${params.gapSkills.join(", ") || "core competencies"}).${lpNote} Avoid repeating: ${params.previousQuestions.slice(-4).join(" | ")}.`,
+    fallback: () => {
+      if (params.mode === "Amazon LP (STAR)" || params.mode === "Behavioral") {
+        const lp = params.leadershipPrinciple || "Dive Deep";
+        return {
+          question: `(${lp}) Tell me about a time your offline ML/LLM metrics looked strong, but real users or downstream systems experienced failures. How did you dive deep to diagnose the root cause and what measurable outcome did you deliver?`,
+          skillTested: `Amazon LP · ${lp}`,
+          hint: "Structure strictly with STAR (Situation, Task, Action, Result): quantify the defect, show your personal scientific investigation, and state the final metric delta.",
+        };
+      }
+      if (params.mode === "ML Science & GenAI") {
+        return {
+          question: "Your grounded RAG shopping assistant achieves 92% Recall@5 offline, yet online users report 14% hallucinated product specs. How do you decompose the failure modes, build an automated faithfulness eval harness, and decide between reranking vs. DPO alignment?",
+          skillTested: "GenAI Evals & Hallucination Science",
+          hint: "Separate retrieval recall vs. context utilization vs. unsupported generation; specify LLM-as-a-Judge calibration, abstention thresholds, and paired online A/B guardrails.",
+        };
+      }
+      if (params.mode === "Coding & Algorithms") {
+        return {
+          question: "Design and analyze an algorithm to maintain the top-k highest-scoring candidate documents from a distributed stream of N embeddings in O(N log k) time and O(k) memory, while deduplicating near-identical items. What edge cases break naive sorting?",
+          skillTested: "Algorithms & DSA (SDE Bar)",
+          hint: "Use a size-k min-heap for streaming top-k, analyze time/space complexity explicitly, and address ties, empty streams, and hash/cosine deduplication.",
+        };
+      }
+      if (params.mode === "System Design") {
+        return {
+          question: "Design an Amazon-scale grounded GenAI Q&A service serving 5,000 QPS under a strict 350ms p99 latency SLO. Walk through hybrid retrieval (BM25 + ANN), reranking, vLLM/Bedrock serving, semantic caching, guardrails, and online A/B experimentation.",
+          skillTested: "ML / GenAI System Design",
+          hint: "Budget latency across every hop (retrieval, rerank, TTFT, decode), specify KV-cache/continuous batching, fallback tiers, and guardrail metrics.",
+        };
+      }
+      return {
+        question: `Design and debug a production bottleneck in ${params.gapSkills[0] || params.targetRole}. What metrics do you inspect first and what mathematical or architectural trade-offs do you weigh?`,
+        skillTested: params.gapSkills[0] || params.targetRole,
+        hint: "Clarify constraints first, then structure diagnosis, trade-offs, and verification.",
+      };
+    },
   });
 }
 
-export async function evaluateInterviewAnswer(params: { targetRole: string; mode: InterviewMode; question: string; skillTested: string; userAnswer: string; apiKey: string | null }) {
+export async function evaluateInterviewAnswer(params: {
+  targetRole: string;
+  mode: InterviewMode;
+  leadershipPrinciple?: string;
+  question: string;
+  skillTested: string;
+  userAnswer: string;
+  apiKey: string | null;
+}) {
+  const rubricHint =
+    params.mode === "Amazon LP (STAR)" || params.mode === "Behavioral"
+      ? `Grade strictly on Amazon Bar-Raiser STAR criteria (${params.leadershipPrinciple || "Leadership Principles"}): clear Situation/Task, personal Action ('I' not just 'we'), scientific/technical Dive Deep, and quantified Result.`
+      : params.mode === "Coding & Algorithms"
+      ? "Grade on Amazon SDE-bar criteria: algorithmic correctness, explicit Time/Space Big-O complexity, edge cases, and clean production implementation."
+      : "Grade on Amazon Applied Scientist / GenAI bar: scientific & mathematical rigor, explicit offline/online evaluation metrics, failure-mode decomposition, and latency/cost/quality trade-offs.";
+
   const result = await generateStructured({
     apiKey: params.apiKey,
     schema: InterviewEvaluationSchema,
-    systemPrompt: "You are an honest senior engineering interviewer grading a mock interview answer.",
+    systemPrompt: `You are an honest Amazon Applied Scientist Bar-Raiser interviewer grading a mock interview answer. ${rubricHint}`,
     userPrompt: `Grade this ${params.mode} answer for ${params.targetRole}.\nQuestion: ${params.question}\nAnswer: ${params.userAnswer.slice(0, 3000)}\nReturn JSON {scores:{technical,clarity,depth,overall}, whatWorked, whatWasMissing, modelAnswer, weakTopics}.`,
     fallback: () => {
       const words = params.userAnswer.trim().split(/\s+/).filter(Boolean).length;
@@ -588,9 +710,12 @@ export async function evaluateInterviewAnswer(params: { targetRole: string; mode
       return {
         scores: { technical, clarity, depth, overall },
         whatWorked: "Addressed the core scenario directly with structured reasoning.",
-        whatWasMissing: "Add explicit metrics, failure modes, and a trade-off comparison.",
-        modelAnswer: `Clarify constraints for ${params.skillTested}, measure before optimizing, compare two concrete approaches, and state how you verify the fix in production.`,
-        weakTopics: overall < 85 ? [`${params.skillTested}: Trade-offs & Edge Cases`] : [],
+        whatWasMissing:
+          params.mode === "Amazon LP (STAR)" || params.mode === "Behavioral"
+            ? "Quantify the customer/business impact in the Result and isolate your personal ownership ('I') in the Action."
+            : "Add explicit offline/online metrics (e.g., Recall@k, faithfulness, p95 latency, or Big-O), failure modes, and a quantitative trade-off comparison.",
+        modelAnswer: `Clarify constraints for ${params.skillTested}, decompose the bottleneck quantitatively, compare two concrete modeling/system trade-offs, and define the exact offline eval + online A/B verification bar.`,
+        weakTopics: overall < 85 ? [`${params.skillTested}: Trade-offs & Verification Metrics`] : [],
       };
     },
   });

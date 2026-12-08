@@ -361,7 +361,7 @@ export default function EvidenceLabPage() {
               </span>
               <span className="font-mono text-[10px] text-[#4A6158]">ILLUSTRATIVE</span>
             </div>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
               {SAMPLE_PROFILES.map((s) => {
                 const active = activeSampleId === s.id;
                 return (
@@ -377,6 +377,14 @@ export default function EvidenceLabPage() {
                     )}
                   >
                     <div className="truncate">{s.label.replace(" Student", "")}</div>
+                    <div
+                      className={cn(
+                        "text-[9px] font-mono uppercase truncate mt-0.5",
+                        active ? "text-[#C6F832]/80" : "text-[#4A6158]"
+                      )}
+                    >
+                      {s.badge}
+                    </div>
                   </button>
                 );
               })}
@@ -559,7 +567,11 @@ export default function EvidenceLabPage() {
                   >
                     <span className="flex items-center gap-1.5 min-w-0">
                       <Plus className="h-3.5 w-3.5 shrink-0" />
-                      <span className="truncate">Add completed testing evidence &amp; re-run</span>
+                      <span className="truncate">
+                        {activeSample.id === "amazon-as-before"
+                          ? "Add completed eval harness proof & re-run"
+                          : "Add completed testing evidence & re-run"}
+                      </span>
                     </span>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                   </button>
@@ -580,8 +592,8 @@ export default function EvidenceLabPage() {
                 2 CLICKS TO FIRST RESULT
               </span>
               <h2 className="text-lg font-bold text-[#0D241C]">
-                Load the Backend sample on the left (or fetch a public GitHub repo), then click
-                Analyze Evidence.
+                Load the Amazon Applied Scientist, GenAI, or Backend sample on the left (or fetch a
+                public GitHub repo), then click Analyze Evidence.
               </h2>
               <p className="text-xs text-[#4A6158] leading-relaxed max-w-md">
                 Every model claim must pass 5 deterministic code gates (Taxonomy ID, Line Bounds,

@@ -8,9 +8,20 @@ export type SkillId =
   | "data_analysis"
   | "data_viz_bi"
   | "stats_ml"
-  | "frontend_ui";
+  | "frontend_ui"
+  | "llm_rag_agents"
+  | "finetuning_alignment"
+  | "ml_evaluation_science"
+  | "deep_learning_research"
+  | "ml_systems_serving"
+  | "algorithms_coding";
 
-export type RoleId = "backend_engineer" | "data_analytics" | "fullstack_engineer";
+export type RoleId =
+  | "backend_engineer"
+  | "data_analytics"
+  | "fullstack_engineer"
+  | "genai_engineer"
+  | "amazon_applied_scientist";
 
 export interface SkillDefinition {
   id: SkillId;
@@ -208,6 +219,108 @@ export const SKILL_TAXONOMY: Record<SkillId, SkillDefinition> = {
     ],
     actionPatterns: [/\b(built|created|designed|developed|implemented|styled|shipped|rendered)\b/i],
   },
+  llm_rag_agents: {
+    id: "llm_rag_agents",
+    label: "LLMs, RAG & Agentic Systems",
+    shortLabel: "LLMs & RAG",
+    nliHypothesis: "The student built or implemented an LLM application, RAG pipeline, hybrid retrieval system, or tool-calling AI agent.",
+    deliverableTitle: "Build a hybrid BM25 + dense RAG pipeline with grounded citations",
+    deliverableDetail:
+      "Implement chunking, hybrid retrieval (BM25 + vector embeddings with FAISS or OpenSearch), cross-encoder reranking, and structured JSON output citing exact source chunks.",
+    estimatedHours: 10,
+    proofArtifact: "Reproducible Python RAG module with hybrid retriever, reranker, and verbatim citation verification.",
+    doneCriterion: "Retriever returns top-k grounded chunks, rejects unanswerable queries cleanly, and cites exact chunk IDs.",
+    sampleEvidenceLine: "Built a hybrid BM25 and FAISS RAG pipeline with cross-encoder reranking and verbatim source citations.",
+    domainPatterns: [
+      /\b(llm|llms|rag|retrieval[- ]augmented|vector\s*search|faiss|opensearch|pinecone|chromadb|qdrant|embedding|embeddings|rerank(?:er|ing)?|bm25|prompt\s*engineering|tool[- ]calling|function\s*calling|agentic|ai\s*agent|langchain|langgraph|bedrock|openai|gemini|anthropic|mcp)\b/i,
+    ],
+    actionPatterns: [/\b(built|implemented|designed|developed|engineered|orchestrated|created|shipped|integrated|deployed)\b/i],
+  },
+  finetuning_alignment: {
+    id: "finetuning_alignment",
+    label: "Fine-Tuning, PEFT & Alignment",
+    shortLabel: "Fine-Tuning & DPO",
+    nliHypothesis: "The student fine-tuned a foundation model or LLM using LoRA, QLoRA, SFT, DPO, RLHF, or quantization.",
+    deliverableTitle: "Fine-tune a 7B/8B open-weights LLM with QLoRA SFT + DPO alignment",
+    deliverableDetail:
+      "Curate a clean instruction/preference dataset, run LoRA/QLoRA fine-tuning in PyTorch/PEFT, and compare base vs aligned checkpoints on held-out eval prompts.",
+    estimatedHours: 12,
+    proofArtifact: "Training config, LoRA adapter weights or training logs, and base-vs-tuned evaluation table.",
+    doneCriterion: "Reproducible PEFT training script lowers validation perplexity and improves preference win-rate over the base model.",
+    sampleEvidenceLine: "Fine-tuned Llama-3 8B using QLoRA SFT and DPO preference optimization in PyTorch PEFT, improving domain win-rate by 18%.",
+    domainPatterns: [
+      /\b(fine[- ]tun(?:e|ed|ing)|lora|qlora|peft|sft|dpo|rlhf|grpo|ppo|alignment|preference\s*optimization|distillation|quantiz(?:e|ed|ation)|awq|gptq|bitsandbytes|fsdp|deepspeed|instruction[- ]tun(?:e|ed|ing))\b/i,
+    ],
+    actionPatterns: [/\b(fine[- ]tuned|trained|aligned|distilled|quantized|adapted|optimized|implemented|ran|evaluated)\b/i],
+  },
+  ml_evaluation_science: {
+    id: "ml_evaluation_science",
+    label: "Offline Evals, Hallucination & A/B Science",
+    shortLabel: "Evals & A/B Science",
+    nliHypothesis: "The student built an automated evaluation harness, measured retrieval/hallucination metrics, or ran statistical A/B experiments.",
+    deliverableTitle: "Build an automated golden evaluation harness with statistical CIs",
+    deliverableDetail:
+      "Create a 50+ query golden dataset measuring Recall@5, MRR/NDCG, citation faithfulness (hallucination rate), and paired bootstrap confidence intervals between two model variants.",
+    estimatedHours: 8,
+    proofArtifact: "Automated eval script (`evals/run_rag_eval.py`) + JSON benchmark table with Recall@5, faithfulness, and 95% CI.",
+    doneCriterion: "Eval harness runs deterministically from CLI, reports retrieval + groundedness metrics, and flags regressions automatically.",
+    sampleEvidenceLine: "Built an automated evaluation harness over 100 golden queries measuring Recall@5, citation faithfulness, and paired bootstrap confidence intervals.",
+    domainPatterns: [
+      /\b(eval(?:uation)?\s*harness|golden\s*(?:eval|dataset|set)|hallucination|faithfulness|groundedness|llm[- ]as[- ]a[- ]judge|recall@\d+|precision@\d+|ndcg|mrr|bleu|rouge|perplexity|a\/b\s*test(?:ing)?|online\s*experiment|bootstrap\s*(?:ci|confidence)|p[- ]value|cuped|power\s*analysis|error\s*analysis|slice\s*analysis|benchmark)\b/i,
+    ],
+    actionPatterns: [/\b(built|created|designed|ran|measured|evaluated|benchmarked|computed|analyzed|automated|verified|reduced|improved)\b/i],
+  },
+  deep_learning_research: {
+    id: "deep_learning_research",
+    label: "Deep Learning & Research Ablations",
+    shortLabel: "DL & Ablations",
+    nliHypothesis: "The student implemented deep learning or transformer architectures in PyTorch/JAX, ran controlled ablation studies, or reproduced research papers.",
+    deliverableTitle: "Run a controlled PyTorch ablation study with convergence diagnostics",
+    deliverableDetail:
+      "Implement a modular PyTorch architecture (e.g., attention variant, loss function, or regularization change), run seeded ablations isolating each variable, and publish a clear results table.",
+    estimatedHours: 12,
+    proofArtifact: "PyTorch training + ablation repo with seeded runs, loss/metric curves, and error analysis.",
+    doneCriterion: "At least 3 controlled ablation runs reproduce cleanly from seed with quantified variance across folds/seeds.",
+    sampleEvidenceLine: "Implemented a custom multi-head attention module in PyTorch and ran seeded ablation studies comparing cosine vs linear schedules.",
+    domainPatterns: [
+      /\b(pytorch|jax|tensorflow|transformer|transformers|attention|self[- ]attention|neural\s*net(?:work)?|deep\s*learning|ablation|ablation\s*stud(?:y|ies)|backprop|loss\s*function|contrastive\s*learning|diffusion|multimodal|bert|t5|llama|mistral|paper|arxiv|neurips|icml|acl|emnlp|cvpr|kdd)\b/i,
+    ],
+    actionPatterns: [/\b(implemented|built|trained|reproduced|designed|ran|conducted|published|authored|architected|modified|evaluated)\b/i],
+  },
+  ml_systems_serving: {
+    id: "ml_systems_serving",
+    label: "ML Systems & Low-Latency Serving",
+    shortLabel: "ML Serving & Scale",
+    nliHypothesis: "The student deployed, benchmarked, or optimized low-latency ML/LLM inference serving using vLLM, Triton, ONNX, SageMaker, or AWS Bedrock.",
+    deliverableTitle: "Serve & load-test an LLM/ML endpoint with p95/p99 latency SLOs",
+    deliverableDetail:
+      "Deploy a quantized or batched inference service (vLLM, FastAPI, ONNX Runtime, or AWS SageMaker/Bedrock), add semantic caching or dynamic batching, and benchmark p50/p95/p99 latency and tokens/sec.",
+    estimatedHours: 9,
+    proofArtifact: "Inference server + async load-test script reporting p50/p95/p99 latency, throughput, and cost per 1k requests.",
+    doneCriterion: "Load test executes 100+ concurrent requests with documented p95 latency, throughput (tok/s or req/s), and graceful timeout handling.",
+    sampleEvidenceLine: "Served a quantized Llama model on vLLM and AWS SageMaker, cutting p95 inference latency from 620ms to 180ms under load.",
+    domainPatterns: [
+      /\b(vllm|tensorrt|triton|onnx|sagemaker|bedrock|torchserve|inference\s*(?:server|service|latency|engine)|p95|p99|throughput|tokens\/sec|kv[- ]cache|dynamic\s*batching|model\s*serving|shadow\s*deploy|canary|mlops|mlflow|kubeflow|ray\s*serve)\b/i,
+    ],
+    actionPatterns: [/\b(served|deployed|optimized|benchmarked|reduced|cut|scaled|built|containerized|monitored|profiled|load[- ]tested)\b/i],
+  },
+  algorithms_coding: {
+    id: "algorithms_coding",
+    label: "Algorithms, DSA & Production Coding",
+    shortLabel: "Algorithms & DSA",
+    nliHypothesis: "The student implemented non-trivial algorithms, data structures, or complexity-optimized production code in Python or C++.",
+    deliverableTitle: "Implement a complexity-verified top-k & streaming retrieval algorithm",
+    deliverableDetail:
+      "Write clean, typed Python/C++ implementations of heap-based top-k merging, LRU caching, and vectorized cosine similarity with big-O analysis and edge-case unit tests.",
+    estimatedHours: 7,
+    proofArtifact: "Typed algorithm module with documented time/space complexity and pytest benchmark suite.",
+    doneCriterion: "All edge cases (empty, ties, duplicates, large N) pass and complexity scales as documented.",
+    sampleEvidenceLine: "Implemented a min-heap top-k streaming retriever and LRU embedding cache in Python with O(N log k) complexity and unit tests.",
+    domainPatterns: [
+      /\b(algorithm|algorithms|data\s*structure|dsa|leetcode|dynamic\s*programming|graph\s*(?:search|algorithm)|heap|trie|lru\s*cache|binary\s*search|time\s*complexity|space\s*complexity|big[- ]o|o\([^)]+\)|vectoriz(?:ed|ation)|c\+\+|beam\s*search|k[- ]means|hnsw|ann\s*index)\b/i,
+    ],
+    actionPatterns: [/\b(implemented|wrote|solved|optimized|designed|built|coded|analyzed|verified|reduced)\b/i],
+  },
 };
 
 export const ALLOWED_SKILL_IDS = Object.keys(SKILL_TAXONOMY) as SkillId[];
@@ -249,6 +362,33 @@ export const ROLE_DEFINITIONS: Record<RoleId, RoleDefinition> = {
       "deployment_ops",
     ],
     supportingSkills: ["git_workflow"],
+  },
+  genai_engineer: {
+    id: "genai_engineer",
+    label: "GenAI & LLM Engineer",
+    summary: "Ships production RAG, agentic tool-calling workflows, automated hallucination evals, and low-latency LLM services.",
+    requiredSkills: [
+      "llm_rag_agents",
+      "ml_evaluation_science",
+      "web_backend_api",
+      "ml_systems_serving",
+      "automated_testing",
+    ],
+    supportingSkills: ["python_core", "finetuning_alignment", "deployment_ops"],
+  },
+  amazon_applied_scientist: {
+    id: "amazon_applied_scientist",
+    label: "Amazon Applied Scientist (GenAI)",
+    summary: "Combines deep learning research, LLM post-training & RAG, rigorous offline/online eval science, low-latency ML systems, and SDE-bar coding.",
+    requiredSkills: [
+      "deep_learning_research",
+      "llm_rag_agents",
+      "finetuning_alignment",
+      "ml_evaluation_science",
+      "ml_systems_serving",
+      "algorithms_coding",
+    ],
+    supportingSkills: ["stats_ml", "python_core", "automated_testing"],
   },
 };
 

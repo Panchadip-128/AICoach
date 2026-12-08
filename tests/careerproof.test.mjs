@@ -11,6 +11,7 @@ const { runEvidenceExtraction } = require("../.test-dist/lib/careerproof/provide
 const { SAMPLE_PROFILES } = require("../.test-dist/lib/careerproof/samples.js");
 const { parseGithubRepoSlug, composeNotesFromRepoFacts } = require("../.test-dist/lib/careerproof/github-inspector.js");
 const { generateStarterProofKit } = require("../.test-dist/lib/careerproof/proof-kit.js");
+const { analyzeJob } = require("../.test-dist/lib/jobmatch.js");
 
 // Load .env.local safely into process.env for live model verification (never logged)
 const envLocalPath = path.join(process.cwd(), ".env.local");
@@ -267,12 +268,13 @@ test("Gate: 5-Gate Neuro-Symbolic trace & SSRF-safe GitHub Repo Inspector + Star
 
   // Starter proof kit check (deterministic or live)
   const savedKey = process.env.GEMINI_API_KEY;
-  process.env.GEMINI_API_KEY = "";
+  delete process.env.GEMINI_API_KEY;
   const kit = await generateStarterProofKit({
     skillId: "deployment_ops",
     projectNotes: BACKEND_BEFORE.text,
   });
-  process.env.GEMINI_API_KEY = savedKey;
+  if (savedKey === undefined) delete process.env.GEMINI_API_KEY;
+  else process.env.GEMINI_API_KEY = savedKey;
   assert.equal(kit.filename, "Dockerfile");
   assert.match(kit.starterCode, /HEALTHCHECK/);
   assert.match(kit.verifyCommand, /docker build/);
@@ -364,4 +366,140 @@ test("Gate (LIVE MODEL): Controlled before/after with real credentials when conf
   console.log(
     `[LIVE AI MEASURED] provider=${afterRun.meta.mode} model=${afterRun.meta.extractionModel} before=${beforeRun.meta.latencyMs}ms after=${afterRun.meta.latencyMs}ms negControl=${negRun.meta.latencyMs}ms`
   );
+});
+
+test("Gate: Amazon Applied Scientist (GenAI) proof loop — negative control rejected, eval harness shifts #1 task to ML serving", async () => {
+  const amazonSample = SAMPLE_PROFILES.find((s) => s.id === "amazon-as-before");
+  assert.ok(amazonSample, "Expected amazon-as-before sample profile");
+
+  const beforeRun = await runEvidenceExtraction(amazonSample.text, { forceMode: "local_fallback" });
+  const beforePlan = buildCareerProofPlan({
+    verified: beforeRun.validation.verified,
+    rejected: beforeRun.validation.rejected,
+    meta: beforeRun.meta,
+  });
+
+  assert.equal(beforePlan.lowConfidence, false);
+  assert.equal(beforePlan.recommendedRoleId, "amazon_applied_scientist");
+  assert.equal(
+    beforePlan.evidenceMap.find((r) => r.skillId === "ml_evaluation_science")?.status,
+    "not_demonstrated"
+  );
+  assert.equal(beforePlan.roadmap[0]?.skillId, "ml_evaluation_science");
+
+  // Negative control: future intention must NOT unlock ml_evaluation_science
+  const negRun = await runEvidenceExtraction(
+    `${amazonSample.text}\n${amazonSample.negativeControlLine}`,
+    { forceMode: "local_fallback" }
+  );
+  const negPlan = buildCareerProofPlan({
+    verified: negRun.validation.verified,
+    rejected: negRun.validation.rejected,
+    meta: negRun.meta,
+    requestedRoleId: "amazon_applied_scientist",
+  });
+  assert.equal(
+    negPlan.evidenceMap.find((r) => r.skillId === "ml_evaluation_science")?.status,
+    "not_demonstrated"
+  );
+  assert.equal(negPlan.roadmap[0]?.skillId, "ml_evaluation_science");
+
+  // Completed eval harness evidence must unlock ml_evaluation_science at production depth and advance #1 task to ml_systems_serving
+  const afterRun = await runEvidenceExtraction(
+    `${amazonSample.text}\n${amazonSample.beforeAfterAddition}`,
+    { forceMode: "local_fallback" }
+  );
+  const afterPlan = buildCareerProofPlan({
+    verified: afterRun.validation.verified,
+    rejected: afterRun.validation.rejected,
+    meta: afterRun.meta,
+    requestedRoleId: "amazon_applied_scientist",
+  });
+  const evalRow = afterPlan.evidenceMap.find((r) => r.skillId === "ml_evaluation_science");
+  assert.equal(evalRow?.status, "evidenced");
+  assert.equal(evalRow?.evidence[0]?.depthTier, "production");
+  assert.equal(afterPlan.roadmap[0]?.skillId, "ml_systems_serving");
+});
+
+test("Gate: GenAI & Amazon Applied Scientist Starter Proof Kits + ML Repo Tree Signals", async () => {
+  const savedKey = process.env.GEMINI_API_KEY;
+  delete process.env.GEMINI_API_KEY;
+
+  const evalKit = await generateStarterProofKit({
+    skillId: "ml_evaluation_science",
+    projectNotes: "Built a FAISS RAG pipeline on AWS Bedrock",
+  });
+  const ragKit = await generateStarterProofKit({
+    skillId: "llm_rag_agents",
+    projectNotes: "Python backend",
+  });
+  const dsaKit = await generateStarterProofKit({
+    skillId: "algorithms_coding",
+    projectNotes: "Python retrieval project",
+  });
+  if (savedKey === undefined) delete process.env.GEMINI_API_KEY;
+  else process.env.GEMINI_API_KEY = savedKey;
+
+  assert.equal(evalKit.filename, "evals/run_rag_eval.py");
+  assert.match(evalKit.starterCode, /recall_at_k/);
+  assert.match(evalKit.starterCode, /bootstrap_ci/);
+  assert.equal(ragKit.filename, "src/rag_pipeline.py");
+  assert.match(ragKit.starterCode, /hybrid_retrieve/);
+  assert.equal(dsaKit.filename, "src/top_k_retriever.py");
+  assert.match(dsaKit.starterCode, /heapq/);
+
+  const composed = composeNotesFromRepoFacts({
+    repoSlug: "scientist/rufus-eval",
+    description: "Grounded RAG evaluation harness",
+    primaryLanguage: "Python",
+    fileNames: ["evals", "train.py", "tests", "Dockerfile", "requirements.txt"],
+    readmeRaw: "# RufusEval\n- Built a hybrid FAISS RAG pipeline with Recall@5 evals.",
+  });
+  assert.ok(composed.treeSignals.some((s) => /evaluation harness/i.test(s)));
+  assert.ok(composed.treeSignals.some((s) => /deep learning and ML experiment/i.test(s)));
+});
+
+test("Gate: Amazon Applied Scientist (GenAI) Job Match & ATS Required vs Preferred separation", () => {
+  const amazonJd = [
+    "Applied Scientist — Amazon Generative AI / Rufus",
+    "Basic Qualifications:",
+    "- Strong Python, PyTorch, Deep Learning, and Transformers",
+    "- Experience building LLMs, RAG, Vector Search (FAISS/OpenSearch)",
+    "- Fine-tuning & post-training (LoRA, QLoRA, DPO, RLHF)",
+    "- Rigorous LLM evaluation harness, hallucination metrics, and A/B Testing",
+    "- Strong Algorithms & Data Structures",
+    "Preferred Qualifications:",
+    "- Distributed Training (FSDP/DeepSpeed), vLLM inference optimization",
+    "- AWS Bedrock and Amazon SageMaker",
+  ].join("\n");
+
+  const result = analyzeJob(
+    amazonJd,
+    [
+      { name: "Python", level: 5, verified: true },
+      { name: "PyTorch", level: 4, verified: true },
+      { name: "LLMs & RAG", level: 4, verified: true },
+    ],
+    [
+      {
+        title: "RufusEval RAG Suite",
+        techStack: ["Python", "PyTorch", "FAISS", "LLM"],
+        resumeBullets: ["Built hybrid RAG pipeline achieving 91% Recall@5."],
+      },
+    ],
+    14
+  );
+
+  assert.ok(result.detectedSkillCount >= 8, "Should detect >= 8 GenAI/AS skills from Amazon JD");
+  const requiredNames = new Set(result.skills.filter((s) => s.importance === "required").map((s) => s.name));
+  const preferredNames = new Set(result.skills.filter((s) => s.importance === "preferred").map((s) => s.name));
+  assert.ok(requiredNames.has("PyTorch"), "PyTorch must be required");
+  assert.ok(requiredNames.has("LLMs & RAG"), "LLMs & RAG must be required");
+  assert.ok(requiredNames.has("Fine-Tuning & Alignment"), "Fine-Tuning & Alignment must be required");
+  assert.ok(requiredNames.has("LLM Evals & Guardrails"), "LLM Evals & Guardrails must be required");
+  assert.ok(requiredNames.has("Algorithms & DSA"), "Algorithms & DSA must be required");
+  assert.ok(preferredNames.has("Distributed Training"), "Distributed Training must be preferred");
+  assert.ok(preferredNames.has("vLLM & Low-Latency Serving"), "vLLM must be preferred");
+  assert.ok(preferredNames.has("AWS Bedrock & SageMaker"), "AWS Bedrock & SageMaker must be preferred");
+  assert.ok(result.missing.includes("LLM Evals & Guardrails"), "Missing evals should be flagged");
 });

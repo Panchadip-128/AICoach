@@ -8,9 +8,9 @@ import type { CareerPathOption, ExperienceLevel, LearningRoadmap, ProjectBluepri
 import { DEMO_PERSONA_LIST } from "@/lib/demo-personas";
 import { cn } from "@/lib/cn";
 
-const INTEREST_PRESETS = ["Artificial Intelligence", "Problem Solving", "Web Products", "Data & Analytics", "Cloud & DevOps", "Cybersecurity"];
-const SKILL_SUGGESTIONS = ["Python", "JavaScript", "TypeScript", "HTML", "CSS", "React", "Node.js", "SQL", "Basic Mathematics", "Git", "Machine Learning", "Docker"];
-const ROLE_OPTIONS = ["AI/ML Engineer", "Full Stack Developer", "Data Scientist", "Backend Engineer", "Frontend Engineer"];
+const INTEREST_PRESETS = ["Generative AI & LLMs", "Applied Science & Research", "Artificial Intelligence", "ML Systems & Scale", "Web Products", "Data & Analytics", "Cloud & DevOps"];
+const SKILL_SUGGESTIONS = ["Python", "PyTorch", "LLMs & RAG", "Fine-Tuning (LoRA/DPO)", "LLM Evals & A/B Testing", "AWS Bedrock / SageMaker", "Algorithms & DSA", "SQL", "Machine Learning", "Docker", "React", "TypeScript", "Git"];
+const ROLE_OPTIONS = ["Amazon Applied Scientist (GenAI)", "GenAI & LLM Engineer", "AI/ML Engineer", "Full Stack Developer", "Data Scientist", "Backend Engineer"];
 
 export default function OnboardingPage() {
   const router = useRouter();
@@ -85,8 +85,8 @@ export default function OnboardingPage() {
       </div>
 
       <div className="card-surface rounded-2xl p-4 sm:p-5 bg-[#FAF9F5]">
-        <div className="text-xs font-semibold text-stone-700 mb-2.5 flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5 text-blue-600" /> 1-Click PDF Scenarios:</div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div className="text-xs font-semibold text-stone-700 mb-2.5 flex items-center gap-1.5"><Sparkles className="h-3.5 w-3.5 text-blue-600" /> 1-Click Career Tracks (incl. Amazon Applied Scientist):</div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           {DEMO_PERSONA_LIST.map((p) => (
             <button key={p.id} type="button" onClick={() => switchDemoPersona(p.id)} className={cn("text-left p-3 rounded-xl border", state.personaId === p.id ? "bg-white border-blue-400" : "bg-white/70 border-stone-200")}>
               <div className="flex items-center justify-between gap-2"><span className="text-xs font-bold text-stone-900">{p.label}</span><span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">{p.badge}</span></div>

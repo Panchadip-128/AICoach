@@ -143,7 +143,13 @@ export interface ProjectBlueprint {
   githubUrl?: string;
 }
 
-export type InterviewMode = "Technical" | "System Design" | "Behavioral";
+export type InterviewMode =
+  | "Technical"
+  | "ML Science & GenAI"
+  | "System Design"
+  | "Coding & Algorithms"
+  | "Amazon LP (STAR)"
+  | "Behavioral";
 
 export interface InterviewTurn {
   id: string;

@@ -7,6 +7,16 @@ import type { JobMatchResult } from "@/lib/jobmatch";
 import { cn } from "@/lib/cn";
 
 const SAMPLES = [
+  {
+    label: "Amazon Applied Scientist (GenAI)",
+    role: "Amazon Applied Scientist (GenAI)",
+    text: "Applied Scientist — Amazon Generative AI / Rufus\nBasic Qualifications:\n- Strong Python, PyTorch, Deep Learning, and Transformers\n- Experience building LLMs, RAG, Vector Search (FAISS/OpenSearch), and Information Retrieval\n- Fine-tuning & post-training (LoRA, QLoRA, SFT, DPO, RLHF)\n- Rigorous LLM evaluation harness, hallucination/faithfulness metrics, and A/B Testing & Statistics\n- Strong Algorithms & Data Structures (SDE-bar production coding) and Git\nPreferred Qualifications:\n- Distributed Training (FSDP/DeepSpeed), vLLM or TensorRT inference optimization\n- AWS Bedrock and Amazon SageMaker experience\n- Peer-reviewed publications (NeurIPS, ICML, ACL, EMNLP, KDD)",
+  },
+  {
+    label: "GenAI / LLM Engineer",
+    role: "GenAI & LLM Engineer",
+    text: "Generative AI / LLM Engineer\nRequirements:\n- Python, FastAPI REST APIs, and Docker\n- LLMs, RAG, Agentic AI & Tool Calling, and Vector Search (FAISS)\n- Automated LLM Evals, Guardrails, and pytest unit testing\n- Git and CI/CD\nNice to have:\n- Fine-tuning (LoRA/DPO), vLLM serving, AWS Bedrock",
+  },
   { label: "ML Engineer Intern", role: "AI/ML Engineer", text: "Machine Learning Engineer Intern\nRequirements:\n- Strong Python, Pandas, NumPy\n- Machine learning fundamentals and statistics\n- scikit-learn and PyTorch\n- SQL and Git\n- Deploy with FastAPI and Docker\nNice to have:\n- MLflow, LLMs and RAG, AWS" },
   { label: "Full Stack Intern", role: "Full Stack Developer", text: "Full Stack Developer Intern\nRequirements:\n- JavaScript, TypeScript, HTML and CSS\n- React and Next.js\n- Node.js REST APIs\n- PostgreSQL and SQL\n- Git and Jest unit testing\nPreferred:\n- Docker and CI/CD, AWS" },
 ];

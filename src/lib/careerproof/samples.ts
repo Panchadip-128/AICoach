@@ -15,6 +15,32 @@ export interface SampleProfile {
 
 export const SAMPLE_PROFILES: SampleProfile[] = [
   {
+    id: "amazon-as-before",
+    label: "Amazon Applied Scientist",
+    badge: "GenAI Proof Loop",
+    description: "Built PyTorch ablations, hybrid RAG & QLoRA SFT; offline evals & low-latency serving not yet proved.",
+    expectedRoleHint: "amazon_applied_scientist",
+    text: `M.Tech CS — Grounded Shopping Assistant & LLM Research
+Implemented a custom multi-head attention module in PyTorch and ran seeded ablation studies across 3 random seeds.
+Built a hybrid BM25 and FAISS RAG pipeline with cross-encoder reranking and verbatim citations.
+Fine-tuned Qwen2.5-7B with QLoRA SFT and DPO preference alignment in PyTorch PEFT.
+I haven't built an automated evaluation harness or benchmarked p95 inference latency yet.`,
+    beforeAfterAddition:
+      "Built an automated evaluation harness over 120 golden queries measuring Recall@5, citation faithfulness, and 95% bootstrap confidence intervals.",
+    negativeControlLine: "I plan to build an LLM evaluation harness next month.",
+  },
+  {
+    id: "genai-builder",
+    label: "GenAI Engineer",
+    badge: "GenAI Track",
+    description: "Built FastAPI agentic RAG service with tool calling & evals; ML serving & testing gaps remain.",
+    expectedRoleHint: "genai_engineer",
+    text: `B.Tech CS — Agentic Research Copilot
+Built a FastAPI backend API exposing streaming tool-calling endpoints with JSON schema validation.
+Engineered a hybrid FAISS RAG pipeline with structured function calling and citation checks.
+Measured Recall@5 and hallucination faithfulness on a 60-query golden eval dataset.`,
+  },
+  {
     id: "backend-before",
     label: "Backend Student",
     badge: "Proof Loop Demo",

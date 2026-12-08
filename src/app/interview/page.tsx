@@ -7,15 +7,27 @@ import type { InterviewMode, InterviewTurn } from "@/types/career";
 import { cn } from "@/lib/cn";
 
 const MODES: { id: InterviewMode; desc: string }[] = [
-  { id: "Technical", desc: "Core concepts & debugging" },
-  { id: "System Design", desc: "Architecture & scale" },
-  { id: "Behavioral", desc: "STAR stories & ownership" },
+  { id: "ML Science & GenAI", desc: "LLMs, RAG, DPO & Evals" },
+  { id: "System Design", desc: "Amazon-scale ML & GenAI" },
+  { id: "Coding & Algorithms", desc: "SDE-bar DSA & Big-O" },
+  { id: "Amazon LP (STAR)", desc: "Bar-Raiser Leadership" },
+  { id: "Technical", desc: "ML Breadth & Math" },
+];
+
+const AMAZON_LPS = [
+  "Customer Obsession",
+  "Dive Deep",
+  "Invent & Simplify",
+  "Deliver Results",
+  "Insist on the Highest Standards",
+  "Have Backbone; Disagree & Commit",
 ];
 
 export default function InterviewPage() {
   const { state, readiness, aiFetch, addInterviewTurn, pushWeakTopicToRoadmap, toast } = useWorkspace();
-  const targetRole = state.skillGap?.targetRole || state.profile.careerGoal || "Software Engineer";
-  const [mode, setMode] = useState<InterviewMode>("Technical");
+  const targetRole = state.skillGap?.targetRole || state.profile.careerGoal || "Amazon Applied Scientist (GenAI)";
+  const [mode, setMode] = useState<InterviewMode>("ML Science & GenAI");
+  const [leadershipPrinciple, setLeadershipPrinciple] = useState<string>("Dive Deep");
   const [loadingQ, setLoadingQ] = useState(false);
   const [evaluating, setEvaluating] = useState(false);
   const [activeQ, setActiveQ] = useState<{ question: string; skillTested: string; hint: string } | null>(null);
@@ -27,7 +39,14 @@ export default function InterviewPage() {
     setShowHint(false);
     setAnswer("");
     try {
-      const res = await aiFetch<{ data: { question: string; skillTested: string; hint: string } }>("/api/ai/interview", { action: "question", targetRole, mode, gapSkills: state.skillGap?.criticalGaps ?? [], previousQuestions: state.interviews.map((i) => i.question) });
+      const res = await aiFetch<{ data: { question: string; skillTested: string; hint: string } }>("/api/ai/interview", {
+        action: "question",
+        targetRole,
+        mode,
+        leadershipPrinciple: mode === "Amazon LP (STAR)" ? leadershipPrinciple : undefined,
+        gapSkills: state.skillGap?.criticalGaps ?? [],
+        previousQuestions: state.interviews.map((i) => i.question),
+      });
       setActiveQ(res.data);
     } catch (e) {
       toast(e instanceof Error ? e.message : "Failed", "warning");
@@ -41,7 +60,15 @@ export default function InterviewPage() {
     if (!activeQ || answer.trim().length < 15) return toast("Write at least 2 sentences.", "warning");
     setEvaluating(true);
     try {
-      const res = await aiFetch<{ turn: InterviewTurn }>("/api/ai/interview", { action: "evaluate", targetRole, mode, question: activeQ.question, skillTested: activeQ.skillTested, userAnswer: answer });
+      const res = await aiFetch<{ turn: InterviewTurn }>("/api/ai/interview", {
+        action: "evaluate",
+        targetRole,
+        mode,
+        leadershipPrinciple: mode === "Amazon LP (STAR)" ? leadershipPrinciple : undefined,
+        question: activeQ.question,
+        skillTested: activeQ.skillTested,
+        userAnswer: answer,
+      });
       addInterviewTurn(res.turn);
       setActiveQ(null);
       setAnswer("");
@@ -57,25 +84,49 @@ export default function InterviewPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">Step 6 · Opportunity Readiness &amp; Closed-Loop Coaching</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">Step 6 · Amazon Applied Scientist &amp; GenAI Loop</span>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 mt-1">AI Mock Interview Coach</h1>
         </div>
         <div className="bg-white border border-stone-200 rounded-xl px-4 py-2.5 flex items-center gap-2"><Award className="h-4 w-4 text-amber-600" /><span className="font-mono text-sm font-bold">{state.interviews.length ? `${readiness.interviewScore}/100 avg` : "Ready"}</span></div>
       </div>
 
       <section className="card-surface rounded-2xl p-6 space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="grid grid-cols-3 gap-2">
+        <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
             {MODES.map((m) => (
-              <button key={m.id} type="button" onClick={() => setMode(m.id)} className={cn("text-left px-3 py-2 rounded-xl border", mode === m.id ? "bg-stone-900 text-white border-stone-900" : "bg-stone-50 border-stone-200")}>
+              <button key={m.id} type="button" onClick={() => setMode(m.id)} className={cn("text-left px-3 py-2.5 rounded-xl border transition-colors cursor-pointer", mode === m.id ? "bg-stone-900 text-white border-stone-900" : "bg-stone-50 border-stone-200 hover:border-stone-400")}>
                 <div className="text-xs font-bold">{m.id}</div>
-                <div className="text-[10px] opacity-75 hidden sm:block">{m.desc}</div>
+                <div className="text-[10px] opacity-75 mt-0.5">{m.desc}</div>
               </button>
             ))}
           </div>
-          <button type="button" disabled={loadingQ} onClick={startQ} className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">
-            {loadingQ ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} Start {mode} Question
-          </button>
+
+          {mode === "Amazon LP (STAR)" && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <span className="text-[11px] font-semibold text-stone-500 mr-1">Leadership Principle:</span>
+              {AMAZON_LPS.map((lp) => (
+                <button
+                  key={lp}
+                  type="button"
+                  onClick={() => setLeadershipPrinciple(lp)}
+                  className={cn(
+                    "px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer",
+                    leadershipPrinciple === lp
+                      ? "bg-amber-100 border-amber-400 text-amber-950"
+                      : "bg-white border-stone-200 text-stone-600 hover:border-stone-400"
+                  )}
+                >
+                  {lp}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="flex justify-end">
+            <button type="button" disabled={loadingQ} onClick={startQ} className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-60 cursor-pointer">
+              {loadingQ ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} Start {mode} Round
+            </button>
+          </div>
         </div>
 
         {activeQ ? (
@@ -108,7 +159,12 @@ export default function InterviewPage() {
           <article key={turn.id} className="card-surface rounded-2xl p-6 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div><span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-stone-100">{turn.mode} · {turn.skillTested}</span><h3 className="text-base font-bold text-stone-900 mt-1">{turn.question}</h3></div>
-              <span className="px-3 py-1.5 rounded-xl font-mono text-sm font-bold bg-emerald-50 border border-emerald-200 text-emerald-800 shrink-0">{turn.scores.overall}/100</span>
+              <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
+                <span className="px-2 py-1 rounded-lg font-mono text-[11px] bg-stone-100 text-stone-700">Tech {turn.scores.technical}/10</span>
+                <span className="px-2 py-1 rounded-lg font-mono text-[11px] bg-stone-100 text-stone-700">Clarity {turn.scores.clarity}/10</span>
+                <span className="px-2 py-1 rounded-lg font-mono text-[11px] bg-stone-100 text-stone-700">Depth {turn.scores.depth}/10</span>
+                <span className="px-3 py-1 rounded-xl font-mono text-sm font-bold bg-emerald-50 border border-emerald-200 text-emerald-800">{turn.scores.overall}/100</span>
+              </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div className="rounded-xl bg-emerald-50/60 border border-emerald-200 p-3"><strong>What worked:</strong> {turn.whatWorked}</div>
