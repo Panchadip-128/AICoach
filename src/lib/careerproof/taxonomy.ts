@@ -16,12 +16,14 @@ export type SkillId =
   | "ml_systems_serving"
   | "algorithms_coding";
 
+export const TAXONOMY_VERSION = "2.1.0";
+
 export type RoleId =
   | "backend_engineer"
   | "data_analytics"
   | "fullstack_engineer"
   | "genai_engineer"
-  | "amazon_applied_scientist";
+  | "applied_scientist";
 
 export interface SkillDefinition {
   id: SkillId;
@@ -376,10 +378,10 @@ export const ROLE_DEFINITIONS: Record<RoleId, RoleDefinition> = {
     ],
     supportingSkills: ["python_core", "finetuning_alignment", "deployment_ops"],
   },
-  amazon_applied_scientist: {
-    id: "amazon_applied_scientist",
-    label: "Amazon Applied Scientist (GenAI)",
-    summary: "Combines deep learning research, LLM post-training & RAG, rigorous offline/online eval science, low-latency ML systems, and SDE-bar coding.",
+  applied_scientist: {
+    id: "applied_scientist",
+    label: "Applied Scientist (GenAI & ML Research)",
+    summary: "Combines deep learning research ablations, LLM post-training & RAG, rigorous offline/online evaluation science, low-latency ML systems, and production algorithmic coding.",
     requiredSkills: [
       "deep_learning_research",
       "llm_rag_agents",

@@ -15,12 +15,12 @@ export interface SampleProfile {
 
 export const SAMPLE_PROFILES: SampleProfile[] = [
   {
-    id: "amazon-as-before",
-    label: "Amazon Applied Scientist",
+    id: "applied-scientist-before",
+    label: "Applied Scientist (GenAI)",
     badge: "GenAI Proof Loop",
     description: "Built PyTorch ablations, hybrid RAG & QLoRA SFT; offline evals & low-latency serving not yet proved.",
-    expectedRoleHint: "amazon_applied_scientist",
-    text: `M.Tech CS — Grounded Shopping Assistant & LLM Research
+    expectedRoleHint: "applied_scientist",
+    text: `M.Tech CS — Grounded RAG Assistant & LLM Research
 Implemented a custom multi-head attention module in PyTorch and ran seeded ablation studies across 3 random seeds.
 Built a hybrid BM25 and FAISS RAG pipeline with cross-encoder reranking and verbatim citations.
 Fine-tuned Qwen2.5-7B with QLoRA SFT and DPO preference alignment in PyTorch PEFT.

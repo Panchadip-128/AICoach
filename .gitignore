@@ -28,3 +28,7 @@ npm-debug.log*
 .env*
 
 *.tsbuildinfo
+
+__pycache__/
+.pytest_cache/
+*.pyc

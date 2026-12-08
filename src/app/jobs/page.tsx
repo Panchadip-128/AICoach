@@ -8,9 +8,9 @@ import { cn } from "@/lib/cn";
 
 const SAMPLES = [
   {
-    label: "Amazon Applied Scientist (GenAI)",
-    role: "Amazon Applied Scientist (GenAI)",
-    text: "Applied Scientist — Amazon Generative AI / Rufus\nBasic Qualifications:\n- Strong Python, PyTorch, Deep Learning, and Transformers\n- Experience building LLMs, RAG, Vector Search (FAISS/OpenSearch), and Information Retrieval\n- Fine-tuning & post-training (LoRA, QLoRA, SFT, DPO, RLHF)\n- Rigorous LLM evaluation harness, hallucination/faithfulness metrics, and A/B Testing & Statistics\n- Strong Algorithms & Data Structures (SDE-bar production coding) and Git\nPreferred Qualifications:\n- Distributed Training (FSDP/DeepSpeed), vLLM or TensorRT inference optimization\n- AWS Bedrock and Amazon SageMaker experience\n- Peer-reviewed publications (NeurIPS, ICML, ACL, EMNLP, KDD)",
+    label: "Applied Scientist (GenAI & ML Research)",
+    role: "Applied Scientist (GenAI & ML Research)",
+    text: "Applied Scientist — Generative AI & Foundation Models\nBasic Qualifications:\n- Strong Python, PyTorch, Deep Learning, and Transformers\n- Experience building LLMs, RAG, Vector Search (FAISS/OpenSearch), and Information Retrieval\n- Fine-tuning & post-training (LoRA, QLoRA, SFT, DPO, RLHF)\n- Rigorous LLM evaluation harness, hallucination/faithfulness metrics, and A/B Testing & Statistics\n- Strong Algorithms & Data Structures (production coding bar) and Git\nPreferred Qualifications:\n- Distributed Training (FSDP/DeepSpeed), vLLM or TensorRT inference optimization\n- Managed cloud ML serving (AWS Bedrock / SageMaker)\n- Peer-reviewed publications (NeurIPS, ICML, ACL, EMNLP, KDD)",
   },
   {
     label: "GenAI / LLM Engineer",

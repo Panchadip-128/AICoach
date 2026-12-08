@@ -1,0 +1,26 @@
+{
+  "run_timestamp_utc": "2026-12-08T15:22:27.544607+00:00",
+  "mode": "deterministic",
+  "random_seed": 42,
+  "git_commit_sha": "5ffa4327f53fed7321e3ac2bcfb2fda48e4d6a73",
+  "dataset_version": "1.0.0",
+  "dataset_hash": "7893ca7f8ae701c1",
+  "prompt_template_hash": "c054446ccd3e7030",
+  "inference_parameters": {
+    "temperature": 0.1,
+    "nli_threshold": 0.52,
+    "abstention_threshold": 0.4
+  },
+  "environment": {
+    "python_version": "3.14.2",
+    "node_version": "v24.13.0",
+    "os": "Windows 11"
+  },
+  "artifacts": [
+    "research/results/metrics.json",
+    "research/results/predictions.jsonl",
+    "research/results/run_manifest.json",
+    "research/results/error_analysis.csv",
+    "research/results/ablation_results.csv"
+  ]
+}

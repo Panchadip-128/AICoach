@@ -37,12 +37,12 @@ async function main() {
 
   const negNotes = `${beforeNotes}\nI plan to add tests next weekend.`;
   const r2 = await timedPost("/api/evidence/analyze", { input: negNotes, roleId: r1.data?.activeRoleId, weeklyHours: 10, provider: "auto" });
-  const testingAfterNeg = r2.data?.evidenceMap?.find((e) => e.skillId === "testing")?.status;
+  const testingAfterNeg = r2.data?.evidenceMap?.find((e) => e.skillId === "automated_testing")?.status;
   console.log(`3. Negative Control ("plan to add tests"): HTTP ${r2.status} · ${r2.ms}ms · testing=${testingAfterNeg} · blockedClaims=${r2.data?.rejectedClaims?.length}`);
 
   const afterNotes = `${beforeNotes}\nI wrote automated checks that tried valid input, malformed input, and a missing record against the Flask endpoint.`;
   const r3 = await timedPost("/api/evidence/analyze", { input: afterNotes, roleId: r1.data?.activeRoleId, weeklyHours: 10, provider: "auto" });
-  const testingAfterReal = r3.data?.evidenceMap?.find((e) => e.skillId === "testing")?.status;
+  const testingAfterReal = r3.data?.evidenceMap?.find((e) => e.skillId === "automated_testing")?.status;
   console.log(`4. After Plain-English Proof: HTTP ${r3.status} · ${r3.ms}ms · testing=${testingAfterReal} · nextTask=${r3.data?.roadmap?.[0]?.skillId}`);
 
   const r4 = await timedPost("/api/evidence/github", { repo: "pallets/flask" });

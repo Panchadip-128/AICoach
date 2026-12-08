@@ -55,9 +55,18 @@ export interface ValidationResult {
 }
 
 const NEGATION_OR_ASPIRATION_PATTERNS: RegExp[] = [
-  /\b(haven'?t|have\s+not|hasn'?t|has\s+not|didn'?t|did\s+not|don'?t|do\s+not|never|not\s+yet|no\s+experience|zero\s+experience|without\s+any|lack\s+experience|struggle\s+with)\b/i,
-  /\b(want\s+to\s+learn|hope\s+to\s+learn|plan(?:ning)?\s+to\s+(?:learn|build|write|add|deploy)|would\s+like\s+to|interested\s+in\s+learning|someday|still\s+need\s+to|need\s+to\s+learn)\b/i,
+  /\b(haven'?t|have\s+not|hasn'?t|has\s+not|didn'?t|did\s+not|don'?t|do\s+not|never|not\s+yet|yet\s+to|no\s+experience|zero\s+experience|without\s+any|lack\s+experience|struggle\s+with|failed\s+to|unable\s+to|skipped)\b/i,
+  /\b(want\s+to\s+(?:learn|build|write|add|deploy|try)|hope\s+to\s+(?:learn|build|write|add|deploy)|plan(?:ning)?\s+to\s+(?:learn|build|write|add|deploy|train|implement|run)|going\s+to\s+(?:learn|build|write|add|deploy|train|implement|run)|will\s+(?:learn|build|write|add|deploy|train|implement|run|test)|aim(?:ing)?\s+to\s+(?:learn|build|write|add|deploy)|intend(?:ing)?\s+to\s+(?:learn|build|write|add|deploy)|would\s+like\s+to|interested\s+in\s+learning|someday|still\s+need\s+to|need\s+to\s+(?:learn|build|write|add|deploy)|todo\b)\b/i,
 ];
+
+export interface GateToggles {
+  taxonomy?: boolean;
+  lineBounds?: boolean;
+  verbatim?: boolean;
+  nonNegated?: boolean;
+  actionAligned?: boolean;
+  nli?: boolean;
+}
 
 /**
  * Checks whether the quote itself or the immediately surrounding clause on the same line
@@ -132,6 +141,7 @@ export function validateEvidenceClaims(
     nliScores?: Map<number, number>;
     nliThreshold?: number;
     verificationLabel?: string;
+    gates?: GateToggles;
   }
 ): ValidationResult {
   const lines = splitInputLines(rawInput);
@@ -140,76 +150,102 @@ export function validateEvidenceClaims(
   const rejected: RejectedClaim[] = [];
   const seenSkillQuote = new Set<string>();
   const nliThreshold = options?.nliThreshold ?? 0.52;
+  const g = {
+    taxonomy: options?.gates?.taxonomy ?? true,
+    lineBounds: options?.gates?.lineBounds ?? true,
+    verbatim: options?.gates?.verbatim ?? true,
+    nonNegated: options?.gates?.nonNegated ?? true,
+    actionAligned: options?.gates?.actionAligned ?? true,
+    nli: options?.gates?.nli ?? true,
+  };
 
   candidates.forEach((cand, idx) => {
     const skillId = String(cand.skillId || "").trim();
     const lineNumber = Number(cand.lineNumber);
     const quote = String(cand.quote || "").trim();
+    const gatesPassed: VerificationGateId[] = [];
 
-    if (!allowedSet.has(skillId)) {
-      rejected.push({
-        skillId,
-        lineNumber,
-        quote,
-        failedGate: "taxonomy_id",
-        reason: "invalid_skill_id",
-        detail: `Skill ID "${skillId}" is not in the canonical taxonomy.`,
-      });
-      return;
+    if (g.taxonomy) {
+      if (!allowedSet.has(skillId)) {
+        rejected.push({
+          skillId,
+          lineNumber,
+          quote,
+          failedGate: "taxonomy_id",
+          reason: "invalid_skill_id",
+          detail: `Skill ID "${skillId}" is not in the canonical taxonomy.`,
+        });
+        return;
+      }
+      gatesPassed.push("taxonomy_id");
     }
 
-    if (!Number.isInteger(lineNumber) || lineNumber < 1 || lineNumber > lines.length) {
-      rejected.push({
-        skillId,
-        lineNumber,
-        quote,
-        failedGate: "line_bounds",
-        reason: "invalid_line_number",
-        detail: `Line ${lineNumber} is outside input bounds (1..${lines.length}).`,
-      });
-      return;
+    const lineValid = Number.isInteger(lineNumber) && lineNumber >= 1 && lineNumber <= lines.length;
+    if (g.lineBounds) {
+      if (!lineValid) {
+        rejected.push({
+          skillId,
+          lineNumber,
+          quote,
+          failedGate: "line_bounds",
+          reason: "invalid_line_number",
+          detail: `Line ${lineNumber} is outside input bounds (1..${lines.length}).`,
+        });
+        return;
+      }
+      gatesPassed.push("line_bounds");
     }
 
-    const sourceLine = lines[lineNumber - 1];
-    if (quote.length < 6 || !sourceLine.includes(quote)) {
-      rejected.push({
-        skillId,
-        lineNumber,
-        quote,
-        failedGate: "verbatim_substring",
-        reason: "quote_not_verbatim",
-        detail: `Quote is not an exact substring of line ${lineNumber}.`,
-      });
-      return;
+    const sourceLine = lineValid ? lines[lineNumber - 1] : "";
+    if (g.verbatim) {
+      if (quote.length < 6 || !sourceLine.includes(quote)) {
+        rejected.push({
+          skillId,
+          lineNumber,
+          quote,
+          failedGate: "verbatim_substring",
+          reason: "quote_not_verbatim",
+          detail: `Quote is not an exact substring of line ${lineNumber}.`,
+        });
+        return;
+      }
+      gatesPassed.push("verbatim_substring");
     }
 
-    if (isNegatedOrAspiration(quote, sourceLine)) {
-      rejected.push({
-        skillId,
-        lineNumber,
-        quote,
-        failedGate: "non_negated",
-        reason: "negated_or_aspiration_claim",
-        detail: `Line ${lineNumber} expresses a negated or future/aspiration claim, not completed work.`,
-      });
-      return;
+    if (g.nonNegated) {
+      if (isNegatedOrAspiration(quote, sourceLine || quote)) {
+        rejected.push({
+          skillId,
+          lineNumber,
+          quote,
+          failedGate: "non_negated",
+          reason: "negated_or_aspiration_claim",
+          detail: `Line ${lineNumber} expresses a negated or future/aspiration claim, not completed work.`,
+        });
+        return;
+      }
+      gatesPassed.push("non_negated");
     }
 
-    const typedSkill = skillId as SkillId;
-    if (!quoteSupportsSkill(typedSkill, quote, sourceLine)) {
-      rejected.push({
-        skillId,
-        lineNumber,
-        quote,
-        failedGate: "action_aligned",
-        reason: "misaligned_skill_quote",
-        detail: `Authentic quote on line ${lineNumber} does not demonstrate concrete action evidence for "${SKILL_TAXONOMY[typedSkill].label}".`,
-      });
-      return;
+    const isKnownSkill = allowedSet.has(skillId);
+    const typedSkill = (isKnownSkill ? skillId : "python_core") as SkillId;
+    if (g.actionAligned && isKnownSkill) {
+      if (!quoteSupportsSkill(typedSkill, quote, sourceLine || quote)) {
+        rejected.push({
+          skillId,
+          lineNumber,
+          quote,
+          failedGate: "action_aligned",
+          reason: "misaligned_skill_quote",
+          detail: `Authentic quote on line ${lineNumber} does not demonstrate concrete action evidence for "${SKILL_TAXONOMY[typedSkill].label}".`,
+        });
+        return;
+      }
+      gatesPassed.push("action_aligned");
     }
 
     const nliScore = options?.nliScores?.get(idx);
-    if (typeof nliScore === "number" && nliScore < nliThreshold) {
+    if (g.nli && typeof nliScore === "number" && nliScore < nliThreshold) {
       rejected.push({
         skillId,
         lineNumber,
@@ -221,7 +257,7 @@ export function validateEvidenceClaims(
       return;
     }
 
-    const dedupeKey = `${typedSkill}::${lineNumber}::${quote}`;
+    const dedupeKey = `${skillId}::${lineNumber}::${quote}`;
     if (seenSkillQuote.has(dedupeKey)) return;
     seenSkillQuote.add(dedupeKey);
 
@@ -239,25 +275,19 @@ export function validateEvidenceClaims(
         : "Shows initial practical usage; deepen with edge cases or measurable outcomes.");
 
     verified.push({
-      skillId: typedSkill,
+      skillId: (isKnownSkill ? skillId : skillId) as SkillId,
       lineNumber,
       quote,
       actionSummary:
         cand.actionSummary?.trim() ||
-        `Demonstrated ${SKILL_TAXONOMY[typedSkill].shortLabel} on line ${lineNumber}.`,
+        `Demonstrated ${isKnownSkill ? SKILL_TAXONOMY[typedSkill].shortLabel : skillId} on line ${lineNumber}.`,
       depthTier,
       depthNote,
       verificationMethod:
         typeof nliScore === "number"
           ? `Exact substring + HF NLI (${Math.round(nliScore * 100)}% entailment)`
           : options?.verificationLabel || "Exact substring + action-skill validator",
-      gatesPassed: [
-        "taxonomy_id",
-        "line_bounds",
-        "verbatim_substring",
-        "non_negated",
-        "action_aligned",
-      ],
+      gatesPassed,
       nliScore,
     });
   });

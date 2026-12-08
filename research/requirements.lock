@@ -1,0 +1,5 @@
+# CareerProof Research Pipeline Dependencies
+# Core evaluation, statistics, calibration, ablations, perturbations, and SVG/report
+# generation use ONLY the Python 3.11+ standard library (zero external runtime dependencies).
+# Test runner (optional; unittest also works via `python -m unittest discover research/tests`):
+pytest==8.4.1

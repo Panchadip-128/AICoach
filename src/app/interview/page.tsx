@@ -8,26 +8,26 @@ import { cn } from "@/lib/cn";
 
 const MODES: { id: InterviewMode; desc: string }[] = [
   { id: "ML Science & GenAI", desc: "LLMs, RAG, DPO & Evals" },
-  { id: "System Design", desc: "Amazon-scale ML & GenAI" },
-  { id: "Coding & Algorithms", desc: "SDE-bar DSA & Big-O" },
-  { id: "Amazon LP (STAR)", desc: "Bar-Raiser Leadership" },
+  { id: "System Design", desc: "Large-scale ML & GenAI" },
+  { id: "Coding & Algorithms", desc: "Production DSA & Big-O" },
+  { id: "Leadership & Research Impact (STAR)", desc: "Research ownership & STAR" },
   { id: "Technical", desc: "ML Breadth & Math" },
 ];
 
-const AMAZON_LPS = [
-  "Customer Obsession",
-  "Dive Deep",
+const LEADERSHIP_PRINCIPLES = [
+  "Scientific Rigor & Dive Deep",
+  "Customer & Impact Focus",
   "Invent & Simplify",
-  "Deliver Results",
+  "Deliver Measurable Results",
   "Insist on the Highest Standards",
   "Have Backbone; Disagree & Commit",
 ];
 
 export default function InterviewPage() {
   const { state, readiness, aiFetch, addInterviewTurn, pushWeakTopicToRoadmap, toast } = useWorkspace();
-  const targetRole = state.skillGap?.targetRole || state.profile.careerGoal || "Amazon Applied Scientist (GenAI)";
+  const targetRole = state.skillGap?.targetRole || state.profile.careerGoal || "Applied Scientist (GenAI & ML Research)";
   const [mode, setMode] = useState<InterviewMode>("ML Science & GenAI");
-  const [leadershipPrinciple, setLeadershipPrinciple] = useState<string>("Dive Deep");
+  const [leadershipPrinciple, setLeadershipPrinciple] = useState<string>("Scientific Rigor & Dive Deep");
   const [loadingQ, setLoadingQ] = useState(false);
   const [evaluating, setEvaluating] = useState(false);
   const [activeQ, setActiveQ] = useState<{ question: string; skillTested: string; hint: string } | null>(null);
@@ -43,7 +43,7 @@ export default function InterviewPage() {
         action: "question",
         targetRole,
         mode,
-        leadershipPrinciple: mode === "Amazon LP (STAR)" ? leadershipPrinciple : undefined,
+        leadershipPrinciple: mode === "Leadership & Research Impact (STAR)" ? leadershipPrinciple : undefined,
         gapSkills: state.skillGap?.criticalGaps ?? [],
         previousQuestions: state.interviews.map((i) => i.question),
       });
@@ -64,7 +64,7 @@ export default function InterviewPage() {
         action: "evaluate",
         targetRole,
         mode,
-        leadershipPrinciple: mode === "Amazon LP (STAR)" ? leadershipPrinciple : undefined,
+        leadershipPrinciple: mode === "Leadership & Research Impact (STAR)" ? leadershipPrinciple : undefined,
         question: activeQ.question,
         skillTested: activeQ.skillTested,
         userAnswer: answer,
@@ -84,7 +84,7 @@ export default function InterviewPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">Step 6 · Amazon Applied Scientist &amp; GenAI Loop</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">Step 6 · Applied Scientist &amp; GenAI Interview Loop</span>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 mt-1">AI Mock Interview Coach</h1>
         </div>
         <div className="bg-white border border-stone-200 rounded-xl px-4 py-2.5 flex items-center gap-2"><Award className="h-4 w-4 text-amber-600" /><span className="font-mono text-sm font-bold">{state.interviews.length ? `${readiness.interviewScore}/100 avg` : "Ready"}</span></div>
@@ -101,10 +101,10 @@ export default function InterviewPage() {
             ))}
           </div>
 
-          {mode === "Amazon LP (STAR)" && (
+          {mode === "Leadership & Research Impact (STAR)" && (
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[11px] font-semibold text-stone-500 mr-1">Leadership Principle:</span>
-              {AMAZON_LPS.map((lp) => (
+              <span className="text-[11px] font-semibold text-stone-500 mr-1">Evaluation Dimension:</span>
+              {LEADERSHIP_PRINCIPLES.map((lp) => (
                 <button
                   key={lp}
                   type="button"

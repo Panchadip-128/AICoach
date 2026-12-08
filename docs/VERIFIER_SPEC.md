@@ -14,11 +14,11 @@ Given a student's numbered project notes $L = \langle \ell_1, \dots, \ell_n \ran
 
 ## 2. Gate Definitions
 
-1. **Gate 1 (`taxonomy_id`):** Rejects any claim whose `skillId` is not present in `CANONICAL_SKILLS`.
+1. **Gate 1 (`taxonomy_id`):** Rejects any claim whose `skillId` is not present in `ALLOWED_SKILL_IDS` (`SKILL_TAXONOMY`, `TAXONOMY_VERSION = "2.1.0"`).
 2. **Gate 2 (`line_bounds`):** Rejects any claim with `lineNumber < 1` or `lineNumber > lines.length`.
-3. **Gate 3 (`verbatim_substring`):** Normalizes only trivial surrounding quotes and checks `lines[lineNumber - 1].includes(quote)` with `quote.length >= 8`. Guarantees **zero fabricated or paraphrased citations**.
-4. **Gate 4 (`non_negated`):** Evaluates negation and future-intent patterns (e.g., `plan to`, `going to`, `will add`, `haven't`, `not yet`, `want to learn`, `todo`). Rejects aspirational statements so users cannot game skill verification.
-5. **Gate 5 (`action_aligned`):** Confirms a completed engineering verb/action in the source line and domain-signal alignment with the claimed skill, assigning a **Depth Tier**:
+3. **Gate 3 (`verbatim_substring`):** Checks `lines[lineNumber - 1].includes(quote)` with `quote.length >= 6`. Guarantees **zero fabricated or paraphrased citations**.
+4. **Gate 4 (`non_negated`):** Evaluates negation and future-intent patterns (e.g., `plan to`, `going to`, `will add/build/write/deploy`, `haven't`, `not yet`, `yet to`, `want to learn`, `failed to`, `unable to`, `skipped`, `todo`). Rejects aspirational or negated statements so users cannot game skill verification.
+5. **Gate 5 (`action_aligned`):** Confirms a completed engineering verb/action in the source line and domain-signal alignment with the claimed skill, assigning a deterministic heuristic **Depth Tier** (`inferDepthTier` — not a learned calibrated classifier):
    - `foundational`: basic implementation or setup
    - `applied`: multi-component integration, relational joins, structured edge-case tests
    - `production`: containerization, health checks, CI/CD, observability, or performance tuning

@@ -148,7 +148,7 @@ export type InterviewMode =
   | "ML Science & GenAI"
   | "System Design"
   | "Coding & Algorithms"
-  | "Amazon LP (STAR)"
+  | "Leadership & Research Impact (STAR)"
   | "Behavioral";
 
 export interface InterviewTurn {

@@ -1,13 +1,13 @@
 # CareerProof *(powered by PathForge)*
 
-**A Neuro-Symbolic Evidence Verification Engine & Full-Stack Career Readiness Platform**
+**An Auditable Neuro-Symbolic Evidence-Verification & Selective Career-Recommendation System**
 
 [![Live Production](https://img.shields.io/badge/Live%20App-careerproof--pathforge.vercel.app-0D241C?style=flat-square&logo=vercel&logoColor=C6F832)](https://careerproof-pathforge.vercel.app)
 [![Evidence Lab](https://img.shields.io/badge/Signature%20Engine-Evidence%20Lab-C6F832?style=flat-square&logoColor=0D241C)](https://careerproof-pathforge.vercel.app/evidence)
+[![Evaluation Dashboard](https://img.shields.io/badge/Research%20Artifacts-%2Fevaluation-0F766E?style=flat-square)](https://careerproof-pathforge.vercel.app/evaluation)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15.5%20App%20Router-0D241C?style=flat-square)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict%200%20Errors-0D241C?style=flat-square)](https://www.typescriptlang.org)
-[![Verification Suite](https://img.shields.io/badge/Verification%20Suite-10%2F10%20Passing-15803D?style=flat-square)](./tests/careerproof.test.mjs)
-[![Amazon Applied Scientist & GenAI Ready](https://img.shields.io/badge/Track-GenAI%20%26%20Amazon%20Applied%20Scientist-0D241C?style=flat-square&logoColor=C6F832)](https://careerproof-pathforge.vercel.app/evidence)
+[![CI](https://img.shields.io/badge/Evaluation-Reproducible%20Offline%20%2B%20Live-15803D?style=flat-square)](./.github/workflows/ci.yml)
 
 > **"Don't collect courses. Build proof."**
 
@@ -17,7 +17,7 @@
 | **Direct Neuro-Symbolic Evidence Lab** | https://careerproof-pathforge.vercel.app/evidence |
 | **System Walkthrough & Demonstration Video (Full)** | https://drive.google.com/file/d/11rEq2tfeqYs8gAdRZ_tziwpcSrNm7H3n/view?usp=drive_link |
 | **System Walkthrough & Demonstration Video (Short Video)** | https://drive.google.com/file/d/1c74t1VtKnGRtoCBBKXqzoH_h5Hg1Zd1V/view?usp=sharing |
-| **Technical Specifications & Benchmarks** | [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`docs/VERIFIER_SPEC.md`](./docs/VERIFIER_SPEC.md) · [`benchmarks/`](./benchmarks/evaluation-results.json) |
+| **Technical Specifications & Research Artifacts** | [`docs/SCIENTIFIC_AUDIT.md`](./docs/SCIENTIFIC_AUDIT.md) · [`docs/RESEARCH_PROTOCOL.md`](./docs/RESEARCH_PROTOCOL.md) · [`docs/MODEL_CARD.md`](./docs/MODEL_CARD.md) · [`docs/DATASET_CARD.md`](./docs/DATASET_CARD.md) · [`docs/ERROR_ANALYSIS.md`](./docs/ERROR_ANALYSIS.md) · [`docs/REPRODUCIBILITY.md`](./docs/REPRODUCIBILITY.md) · [`docs/RESPONSIBLE_AI.md`](./docs/RESPONSIBLE_AI.md) |
 
 ---
 
@@ -46,7 +46,11 @@ Contemporary LLM-based career guidance tools suffer from three structural failur
 2. **Opaque Scoring ("Black-Box Readiness"):** Learners receive arbitrary readiness percentages disconnected from inspectable rubrics, limiting trust and actionability.
 3. **Static Advice Loops:** Generic roadmaps prescribe passive course playlists rather than isolating the single highest-leverage missing artifact and recalculating priorities the moment concrete proof is added.
 
-**CareerProof** addresses these limitations through a **hybrid neuro-symbolic verification architecture**. Large Language Models (`gemini-3.1-flash-lite` primary, automatic failover to `gemini-3.5-flash-lite`, and optional Hugging Face `Qwen/Qwen2.5-72B-Instruct` + `facebook/bart-large-mnli` NLI) perform **semantic action extraction**—recognizing plain-English engineering accomplishments without brittle keyword matching—while **five deterministic TypeScript verification gates** enforce verbatim citation integrity, negation immunity, and domain alignment before any claim can influence role recommendations, skill proficiency, or roadmap prioritization.
+**CareerProof** is an **auditable neuro-symbolic evidence-verification and selective career-recommendation system** evaluated against rule-only, LLM-only, partially gated, and complete-pipeline baselines. It investigates a central research question:
+
+> *Does a neuro-symbolic verification pipeline provide more reliable, calibrated, auditable, and robust career-evidence extraction than LLM-only, rule-only, and partially gated alternatives?*
+
+Large Language Models (`gemini-3.1-flash-lite` primary, automatic failover to `gemini-3.5-flash-lite`, and optional Hugging Face `Qwen/Qwen2.5-72B-Instruct` + `facebook/bart-large-mnli` NLI) perform **semantic action extraction** inside explicit `<UNTRUSTED_PROJECT_NOTES>` data boundaries, while **five deterministic TypeScript verification gates** (`taxonomy_id`, `line_bounds`, `verbatim_substring`, `non_negated`, `action_aligned`) and an inspectable **Evidence Sufficiency** abstention model enforce citation integrity, negation immunity, and domain alignment before any claim can influence role recommendations or roadmap priorities.
 
 ---
 
@@ -68,7 +72,7 @@ Let a candidate submission be an ordered sequence of 1-indexed lines $L = \langl
 | :---: | :--- | :--- | :--- |
 | **G1** | `taxonomy_id` | $s \in \mathcal{T}$ | Out-of-schema or invented skill identifiers |
 | **G2** | `line_bounds` | $1 \le i \le |L|$ | Invalid or fabricated source line indices |
-| **G3** | `verbatim_substring` | $|q| \ge 8 \;\land\; q \subseteq \ell_i$ (exact character substring) | **Hallucinated or paraphrased citations** |
+| **G3** | `verbatim_substring` | $|q| \ge 6 \;\land\; q \subseteq \ell_i$ (exact character substring) | **Hallucinated or paraphrased citations** |
 | **G4** | `non_negated` | $\neg \text{IsFutureOrNegated}(\ell_i, q)$ | **Future-intent gaming** (*"I plan to add tests next weekend"*) |
 | **G5** | `action_aligned` | $\text{HasCompletedAction}(\ell_i) \;\land\; \text{DomainAligned}(s, \ell_i)$ | Cross-domain misclassification of authentic quotes |
 
@@ -93,7 +97,7 @@ Given two consecutive verified analyses $A_{t-1}$ and $A_t$ for the **same targe
 ### 4.2 Deterministic Platform Readiness Formula
 Platform-wide readiness ([`src/lib/readiness.ts`](./src/lib/readiness.ts)) is computed deterministically rather than generated by an LLM:
 
-$$R = 0.50 \cdot S_{\text{skills}} + 0.25 \cdot M_{\text{roadmap}} + 0.15 \cdot P_{\text{projects}} + 0.10 \cdot I_{\text{interviews}}$$
+$$R = 0.35 \cdot S_{\text{skills}} + 0.30 \cdot M_{\text{roadmap}} + 0.20 \cdot P_{\text{projects}} + 0.15 \cdot I_{\text{interviews}}$$
 
 ---
 
@@ -118,24 +122,53 @@ All 12 modules synchronize over a unified state graph ([`src/context/WorkspaceCo
 
 ---
 
-## 7. Empirical Benchmarks & Automated Verification
+## 7. Reproducible Research Evaluation, Baselines & Ablations
 
-![Empirical Latency and Verification Benchmark Chart](./docs/assets/latency-and-gates-chart.svg)
+All quantitative results below are read directly from machine-produced artifacts (`research/results/metrics.json`, `research/results/ablation_results.csv`, `research/results/run_manifest.json`) and surfaced live at [`/evaluation`](https://careerproof-pathforge.vercel.app/evaluation).
 
-*Raw telemetry JSON: [`benchmarks/evaluation-results.json`](./benchmarks/evaluation-results.json) · Reproducible CLI benchmark: `node benchmarks/run-benchmark.mjs`*
+> [!NOTE]
+> **Provenance & Scope Disclosure:** Dataset v1.0.0 (`dataset_hash=7893ca7f8ae701c1`, `53` total examples across disjoint `train`/`validation`/`test`/`adversarial`/`counterfactual` splits) is currently **`synthetic/unreviewed`** (author-constructed; not expert human-labeled). Offline `B2`–`B7` runs evaluate the exact compiled TypeScript production gates against deterministic simulated LLM candidate fixtures; live LLM runs require `GEMINI_API_KEY` or `HF_TOKEN` via `npm run eval:live` and never silently fall back under a live model's name.
 
-### Automated Verification Suite (`npm test` — 10/10 Passing)
-Implemented in [`tests/careerproof.test.mjs`](./tests/careerproof.test.mjs):
-1. **Live Semantic Proof Loop (Non-Keyword):** Verifies plain-English testing evidence unlocks `testing` and shifts `#1 Next Proof Task` to `deployment_ops`, while `"I plan to add tests next weekend."` is rejected.
-2. **5-Gate Trace & Depth-Tier Validation:** Verifies exact substring matching, line bounds, negation blocking, and domain alignment across all 16 skills (including GenAI & Applied Scientist tracks).
-3. **Low-Confidence Refusal Guard:** Confirms sparse/aspirational input triggers `lowConfidence` without fabricating rankings.
-4. **SSRF-Safe GitHub Slug Parser:** Validates `^[A-Za-z0-9_.-]{1,100}$` slug parsing and rejects arbitrary URLs.
-5. **Tailored Starter Proof Kit:** Verifies stack-matched starter scaffold and CLI verification command generation (including `evals/run_rag_eval.py`, `src/rag_pipeline.py`, `scripts/train_lora_sft.py`, `experiments/ablation_runner.py`, `serving/benchmark_inference.py`, and `src/top_k_retriever.py`).
-6. **Provider Failure Resilience:** Confirms graceful error handling and previous-result preservation.
-7. **Secret Hygiene Audit:** Verifies `.env.example` contains zero real credentials.
-8. **Amazon Applied Scientist (GenAI) Proof Loop & Negative Control:** Verifies PyTorch/RAG/QLoRA proof recommends `amazon_applied_scientist`, blocks `"I plan to build an LLM evaluation harness next month."`, and promotes completed eval harness proof at `production` depth while advancing `#1 Next Proof Task` to `ml_systems_serving`.
-9. **GenAI & Applied Scientist Starter Proof Kits + ML Repo Tree Signals:** Verifies deterministic runnable GenAI/DSA starter kits and ML repo tree detection (`evals/`, `train.py`).
-10. **Amazon Applied Scientist (GenAI) Job Match & ATS Separation:** Verifies Required vs. Preferred qualification parsing across PyTorch, LLMs & RAG, Fine-Tuning/DPO, LLM Evals, Algorithms & DSA, Distributed Training, vLLM, and AWS Bedrock/SageMaker.
+### 7.1 Baseline Comparison (`test + adversarial`, `n = 26`, Validation-Selected Threshold `t = 0.40`)
+
+| System | Micro-P | Micro-R | Micro-F1 (95% Bootstrap CI) | Unsupported Rate | Abstention F1 | Role Top-1 | p95 Latency (ms) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `B0_majority` | 0.000 | 0.000 | 0.000 [0.000, 0.000] | 1.000 | 0.000 | 0.182 | 0.01 |
+| `B1_rule_only` | 0.778 | 0.921 | 0.843 [0.753, 0.921] | 0.222 | 0.897 | 0.909 | 1.16 |
+| `B2_llm_only` *(simulated)* | 0.594 | 1.000 | 0.745 [0.578, 0.857] | 0.406 | 0.421 | 1.000 | 0.59 |
+| `B3_llm_plus_taxonomy_line` | 0.623 | 1.000 | 0.768 [0.603, 0.877] | 0.377 | 0.571 | 1.000 | 0.61 |
+| `B4_llm_plus_verbatim` | 0.627 | 0.974 | 0.763 [0.600, 0.868] | 0.373 | 0.636 | 1.000 | 0.58 |
+| `B5_llm_plus_negation` | 0.717 | 1.000 | 0.835 [0.697, 0.926] | 0.283 | 0.696 | 1.000 | 0.88 |
+| `B6_llm_plus_action_domain` | 0.796 | 0.921 | 0.854 [0.714, 0.936] | 0.205 | 0.815 | 0.909 | 1.47 |
+| **`B7_full_five_gate`** | **1.000** | **0.895** | **0.944 [0.852, 1.000]** | **0.000** | **0.968** | **0.909** | **1.60** |
+| `B8_full_plus_nli` | — | — | *Skipped offline (`HF_TOKEN` unavailable)* | — | — | — | — |
+
+- **Paired Statistical Tests:** `B7 vs B2 (LLM-only)` yields `mean_diff = +0.3571`, Cliff's `δ = +0.4985`, two-sided paired permutation `p = 0.0066` (`n = 26`, `19` discordant pairs). `B7 vs B1 (Rule-only)` yields `mean_diff = +0.0305`, Cliff's `δ = +0.2130`, flagged `insufficient_sample_for_p_value` (`9 < 10` discordant pairs).
+
+![Baseline Comparison Chart](./research/figures/baseline_comparison.svg)
+
+### 7.2 Leave-One-Gate-Out Ablations (`test + adversarial`, `n = 26`)
+
+| Ablation | Micro-P | Micro-R | Micro-F1 | ΔF1 vs Full | Unsupported | Negation Leak | Domain Misalign |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `full_minus_taxonomy` | 0.971 | 0.895 | 0.932 | -0.0129 | 0.029 | 0.000 | 0.000 |
+| `full_minus_line_bounds` | 1.000 | 0.895 | 0.944 | 0.0000 | 0.000 | 0.000 | 0.000 |
+| `full_minus_verbatim` | 0.946 | 0.921 | 0.933 | -0.0111 | 0.054 | 0.000 | 0.000 |
+| `full_minus_negation` | 0.895 | 0.895 | 0.895 | -0.0497 | 0.105 | **0.667** | 0.000 |
+| `full_minus_action_alignment` | 0.787 | **0.974** | 0.871 | **-0.0738** | 0.213 | 0.000 | **1.000** |
+
+*Key Trade-off:* Removing Gate 5 (`action_aligned`) increases recall from `0.895` to `0.974` (recovering indirect-action claims) at the cost of `0.213` unsupported-claim rate and `1.000` domain misalignment on adversarial fixtures.
+
+![Leave-One-Gate-Out Ablation Plot](./research/figures/ablation_plot.svg)
+
+### 7.3 Calibration, Counterfactual Invariance & Automated Verification
+- **Evidence Sufficiency Diagnostics (`test.jsonl`, heuristic composite score — not a calibrated probability):** `ECE = 0.208`, `Brier = 0.103`, threshold `t = 0.40` selected strictly on `validation.jsonl` (`val abstention F1 = 1.000`).
+- **Counterfactual Invariance Audit (`counterfactual.jsonl`, `n = 10` identity/irrelevant perturbations — technical invariance audit, not proof of universal fairness):** Role-ranking invariance = `1.000`, Top-task invariance = `0.900`, Mean verified-skill Jaccard = `0.980`.
+- **Reproducible Commands:** `npm run eval:deterministic && npm run research:report` · `npm test` · `npm run test:research` · `GEMINI_API_KEY=<key> npm run eval:live`.
+
+![Risk-Coverage Curve](./research/figures/risk_coverage.svg)
+
+*Full governance & scientific docs: [`docs/SCIENTIFIC_AUDIT.md`](./docs/SCIENTIFIC_AUDIT.md) · [`docs/RESEARCH_PROTOCOL.md`](./docs/RESEARCH_PROTOCOL.md) · [`docs/MODEL_CARD.md`](./docs/MODEL_CARD.md) · [`docs/DATASET_CARD.md`](./docs/DATASET_CARD.md) · [`docs/ERROR_ANALYSIS.md`](./docs/ERROR_ANALYSIS.md) · [`docs/REPRODUCIBILITY.md`](./docs/REPRODUCIBILITY.md) · [`docs/RESPONSIBLE_AI.md`](./docs/RESPONSIBLE_AI.md)*
 
 ---
 
@@ -150,8 +183,9 @@ Implemented in [`tests/careerproof.test.mjs`](./tests/careerproof.test.mjs):
 | `/skills` | **Skill Diagnostics & Radar** | Interactive SVG Competency Radar vs. role benchmarks + live 5-question AI micro-assessments |
 | `/roadmap` | **Adaptive Learning Roadmap** | Phased milestones with `#1 Proof Task` injection, 25-min Focus Timer, AI Study Guide drawer, schedule recalibrator |
 | `/projects` | **Portfolio Project Studio** | System architecture outlines, milestones, and copy-ready STAR resume bullets |
-| `/interview` | **AI Mock Interview Coach** | 5-round **Amazon Applied Scientist & GenAI Loop** (`ML Science & GenAI`, `System Design`, `Coding & Algorithms`, `Amazon LP (STAR)` with LP selector, `Technical`), 4-dimension Bar-Raiser rubric grading, 1-click **Push Gap to Roadmap** |
-| `/jobs` | **Job Match & ATS Analyzer** | Section-aware JD parser (incl. **Amazon Applied Scientist (GenAI)** & **GenAI Engineer** templates) separating **Required vs. Preferred** skills + 1-click gap injection |
+| `/evaluation` | **Research Evaluation Report** | Reads immutable generated artifacts (`metrics.json`, `run_manifest.json`) displaying baselines, 95% CIs, ablations, counterfactual invariance, limitations & exact reproduction commands |
+| `/interview` | **AI Mock Interview Coach** | 5-round **Applied Scientist & GenAI Loop** (`ML Science & GenAI`, `System Design`, `Coding & Algorithms`, `Leadership & Research Impact (STAR)`, `Technical`), rubric grading, 1-click **Push Gap to Roadmap** |
+| `/jobs` | **Job Match & ATS Analyzer** | Section-aware JD parser (incl. **Applied Scientist (GenAI & ML Research)** & **GenAI Engineer** templates) separating **Required vs. Preferred** skills + 1-click gap injection |
 | `/explore` | **Career Path Explorer** | Deduplicated 3-track comparison + **What-If Career Pivot Simulator** (overlap %, timeline delta) |
 | `/onboarding` | **Profile Setup** | Structured student profile & goal configuration |
 | `/copilot` | **AI Career Copilot** | Grounded career coach aware of live readiness score, verified quotes, and open gaps |

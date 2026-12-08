@@ -2,6 +2,7 @@ import {
   ROLE_DEFINITIONS,
   ROLE_LIST,
   SKILL_TAXONOMY,
+  TAXONOMY_VERSION,
   type RoleId,
   type SkillId,
 } from "./taxonomy";
@@ -42,9 +43,42 @@ export interface RoleFitSummary {
   topGapIds: SkillId[];
 }
 
+export interface EvidenceSufficiencyComponents {
+  distinctSkillsScore: number;
+  requiredCoverageScore: number;
+  depthQualityScore: number;
+  gateAcceptanceRatio: number;
+  nliMeanScore: number | null;
+}
+
+export interface EvidenceSufficiency {
+  /** Inspectable composite sufficiency score in [0, 1] (not a calibrated probability) */
+  score: number;
+  /** Validation-selected threshold below which the system abstains from confident role ranking */
+  threshold: number;
+  abstained: boolean;
+  components: EvidenceSufficiencyComponents;
+  calibrationNote: string;
+}
+
+export interface RecommendationAuditRecord {
+  taxonomyVersion: string;
+  timestamp: string;
+  providerMode: ProviderMeta["mode"];
+  isLiveAi: boolean;
+  extractionModel: string;
+  verifierModel: string;
+  latencyMs: number;
+  acceptedEvidence: VerifiedEvidence[];
+  rejectedEvidence: RejectedClaim[];
+  evidenceSufficiency: EvidenceSufficiency;
+}
+
 export interface CareerProofAnalysis {
   lowConfidence: boolean;
   confidenceNote: string;
+  evidenceSufficiency: EvidenceSufficiency;
+  auditRecord: RecommendationAuditRecord;
   recommendedRoleId: RoleId;
   activeRoleId: RoleId;
   weeklyHours: number;
@@ -57,6 +91,77 @@ export interface CareerProofAnalysis {
   limitations: {
     validates: string[];
     cannotInfer: string[];
+  };
+}
+
+export const DEFAULT_ABSTENTION_THRESHOLD = 0.40;
+
+const DEPTH_WEIGHT: Record<VerifiedEvidence["depthTier"], number> = {
+  foundational: 0.45,
+  applied: 0.78,
+  production: 1.0,
+};
+
+export function computeEvidenceSufficiency(params: {
+  verified: VerifiedEvidence[];
+  rejected: RejectedClaim[];
+  bestRole: RoleFitSummary;
+  distinctSkillCount: number;
+  threshold?: number;
+}): EvidenceSufficiency {
+  const threshold = params.threshold ?? DEFAULT_ABSTENTION_THRESHOLD;
+  const distinctSkillsScore = Math.min(1, params.distinctSkillCount / 3);
+  const requiredCoverageScore =
+    params.bestRole.totalRequiredCount > 0
+      ? params.bestRole.evidencedRequiredCount / params.bestRole.totalRequiredCount
+      : 0;
+  const depthQualityScore =
+    params.verified.length > 0
+      ? params.verified.reduce((sum, v) => sum + DEPTH_WEIGHT[v.depthTier], 0) /
+        params.verified.length
+      : 0;
+  const totalCandidates = params.verified.length + params.rejected.length;
+  const gateAcceptanceRatio =
+    totalCandidates > 0 ? params.verified.length / totalCandidates : 0;
+
+  const nliValues = params.verified
+    .map((v) => v.nliScore)
+    .filter((s): s is number => typeof s === "number");
+  const nliMeanScore =
+    nliValues.length > 0
+      ? Number((nliValues.reduce((a, b) => a + b, 0) / nliValues.length).toFixed(4))
+      : null;
+
+  const baseScore =
+    0.35 * distinctSkillsScore +
+    0.35 * requiredCoverageScore +
+    0.20 * depthQualityScore +
+    0.10 * gateAcceptanceRatio;
+
+  const score =
+    nliMeanScore !== null
+      ? Number((0.85 * baseScore + 0.15 * nliMeanScore).toFixed(4))
+      : Number(baseScore.toFixed(4));
+
+  // Abstain if either composite sufficiency falls below threshold OR fewer than 1 required skill is evidenced
+  const abstained =
+    score < threshold ||
+    params.distinctSkillCount < 2 ||
+    params.bestRole.evidencedRequiredCount < 1;
+
+  return {
+    score,
+    threshold,
+    abstained,
+    components: {
+      distinctSkillsScore: Number(distinctSkillsScore.toFixed(4)),
+      requiredCoverageScore: Number(requiredCoverageScore.toFixed(4)),
+      depthQualityScore: Number(depthQualityScore.toFixed(4)),
+      gateAcceptanceRatio: Number(gateAcceptanceRatio.toFixed(4)),
+      nliMeanScore,
+    },
+    calibrationNote:
+      "Evidence sufficiency score in [0, 1] derived from verified skill count, required-skill coverage, depth tier, and gate acceptance ratio (not a probabilistic posterior). Threshold selected on validation split.",
   };
 }
 
@@ -110,8 +215,13 @@ export function buildCareerProofPlan(params: {
   });
 
   const bestRole = roles[0];
-  const lowConfidence =
-    distinctEvidencedSkills.length < 2 || bestRole.evidencedRequiredCount < 1;
+  const evidenceSufficiency = computeEvidenceSufficiency({
+    verified: params.verified,
+    rejected: params.rejected,
+    bestRole,
+    distinctSkillCount: distinctEvidencedSkills.length,
+  });
+  const lowConfidence = evidenceSufficiency.abstained;
 
   const recommendedRoleId: RoleId = bestRole.roleId;
   const activeRoleId: RoleId =
@@ -177,9 +287,25 @@ export function buildCareerProofPlan(params: {
     ? "Insufficient concrete evidence for a confident role recommendation. Add 2–3 lines describing specific things you built, queried, tested, or deployed (not just interests)."
     : `Recommended ${bestRole.label} based on ${bestRole.evidencedRequiredCount}/${bestRole.totalRequiredCount} evidenced core skills (${distinctEvidencedSkills.length} total verified skill areas).`;
 
+  const timestamp = new Date().toISOString();
+  const auditRecord: RecommendationAuditRecord = {
+    taxonomyVersion: TAXONOMY_VERSION,
+    timestamp,
+    providerMode: params.meta.mode,
+    isLiveAi: params.meta.isLiveAi,
+    extractionModel: params.meta.extractionModel,
+    verifierModel: params.meta.verifierModel,
+    latencyMs: params.meta.latencyMs,
+    acceptedEvidence: params.verified,
+    rejectedEvidence: params.rejected,
+    evidenceSufficiency,
+  };
+
   return {
     lowConfidence,
     confidenceNote,
+    evidenceSufficiency,
+    auditRecord,
     recommendedRoleId,
     activeRoleId,
     weeklyHours,

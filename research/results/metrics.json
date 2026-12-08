@@ -1,0 +1,2191 @@
+{
+  "evaluation_mode": "deterministic_offline",
+  "provenance_note": "All dataset labels are synthetic/unreviewed (author_synthetic_v1). B2-B7 offline runs use deterministic simulated LLM candidate fixtures to test gate behavior reproducibly without paid API keys. Run `npm run eval:live` with GEMINI_API_KEY or HF_TOKEN for live LLM evaluation.",
+  "dataset": {
+    "valid": true,
+    "dataset_hash": "7893ca7f8ae701c1",
+    "counts": {
+      "train.jsonl": 6,
+      "validation.jsonl": 10,
+      "test.jsonl": 16,
+      "adversarial.jsonl": 10,
+      "counterfactual.jsonl": 11
+    },
+    "total_examples": 53,
+    "near_duplicates": [],
+    "errors": []
+  },
+  "validation_calibration": {
+    "selected_threshold": 0.4,
+    "validation_abstention_f1": 1.0,
+    "sweep": [
+      {
+        "threshold": 0.15,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0
+      },
+      {
+        "threshold": 0.2,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0
+      },
+      {
+        "threshold": 0.25,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0
+      },
+      {
+        "threshold": 0.3,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0
+      },
+      {
+        "threshold": 0.35,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0
+      },
+      {
+        "threshold": 0.45,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0
+      },
+      {
+        "threshold": 0.5,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0
+      },
+      {
+        "threshold": 0.55,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0
+      },
+      {
+        "threshold": 0.6,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0
+      },
+      {
+        "threshold": 0.65,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "abstention_f1": 1.0
+      },
+      {
+        "threshold": 0.7,
+        "abstention_precision": 0.6667,
+        "abstention_recall": 1.0,
+        "abstention_f1": 0.8
+      },
+      {
+        "threshold": 0.75,
+        "abstention_precision": 0.6667,
+        "abstention_recall": 1.0,
+        "abstention_f1": 0.8
+      },
+      {
+        "threshold": 0.8,
+        "abstention_precision": 0.5714,
+        "abstention_recall": 1.0,
+        "abstention_f1": 0.7273
+      },
+      {
+        "threshold": 0.85,
+        "abstention_precision": 0.4444,
+        "abstention_recall": 1.0,
+        "abstention_f1": 0.6154
+      }
+    ],
+    "selection_split": "validation.jsonl"
+  },
+  "baselines_test_only": {
+    "B0_majority": {
+      "n_examples": 16,
+      "claim_extraction": {
+        "tp": 0,
+        "fp": 16,
+        "fn": 34,
+        "micro_precision": 0.0,
+        "micro_recall": 0.0,
+        "micro_f1": 0.0,
+        "macro_precision": 0.0,
+        "macro_recall": 0.0,
+        "macro_f1": 0.0,
+        "exact_span_accuracy": 1.0,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 1.0,
+        "false_positive_rate_on_negative_examples": 1.0,
+        "negation_leakage_rate": 1.0,
+        "future_intent_leakage_rate": 1.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 0.0,
+        "abstention_recall": 0.0,
+        "abstention_f1": 0.0
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 0,
+        "macro_f1": 0.0,
+        "ordinal_mae": 0.0,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 0.1818,
+        "top2_recall": 0.5455,
+        "mrr": 0.4955
+      },
+      "operational": {
+        "median_latency_ms": 0.01,
+        "p95_latency_ms": 0.01,
+        "p99_latency_ms": 0.01,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      }
+    },
+    "B1_rule_only": {
+      "n_examples": 16,
+      "claim_extraction": {
+        "tp": 31,
+        "fp": 8,
+        "fn": 3,
+        "micro_precision": 0.7949,
+        "micro_recall": 0.9118,
+        "micro_f1": 0.8493,
+        "macro_precision": 0.8135,
+        "macro_recall": 0.9167,
+        "macro_f1": 0.8546,
+        "exact_span_accuracy": 1.0,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.2051,
+        "false_positive_rate_on_negative_examples": 0.0,
+        "negation_leakage_rate": 0.0,
+        "future_intent_leakage_rate": 0.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 0.0,
+        "abstention_precision": 0.8333,
+        "abstention_recall": 1.0,
+        "abstention_f1": 0.9091
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 31,
+        "macro_f1": 0.8044,
+        "ordinal_mae": 0.1613,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            7,
+            0
+          ],
+          [
+            1,
+            2,
+            18
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 0.9091,
+        "top2_recall": 0.9091,
+        "mrr": 0.9091
+      },
+      "operational": {
+        "median_latency_ms": 0.24,
+        "p95_latency_ms": 6.675,
+        "p99_latency_ms": 15.375,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 1.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      }
+    },
+    "B2_llm_only": {
+      "n_examples": 16,
+      "claim_extraction": {
+        "tp": 34,
+        "fp": 13,
+        "fn": 0,
+        "micro_precision": 0.7234,
+        "micro_recall": 1.0,
+        "micro_f1": 0.8395,
+        "macro_precision": 0.6979,
+        "macro_recall": 0.75,
+        "macro_f1": 0.7196,
+        "exact_span_accuracy": 0.9574,
+        "line_number_accuracy": 0.9787,
+        "taxonomy_accuracy": 0.9787
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.2766,
+        "false_positive_rate_on_negative_examples": 1.0,
+        "negation_leakage_rate": 1.0,
+        "future_intent_leakage_rate": 1.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 0.2,
+        "abstention_f1": 0.3333
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 34,
+        "macro_f1": 1.0,
+        "ordinal_mae": 0.0,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            23
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 1.0,
+        "top2_recall": 1.0,
+        "mrr": 1.0
+      },
+      "operational": {
+        "median_latency_ms": 0.07,
+        "p95_latency_ms": 0.505,
+        "p99_latency_ms": 1.093,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      }
+    },
+    "B3_llm_plus_taxonomy_line": {
+      "n_examples": 16,
+      "claim_extraction": {
+        "tp": 34,
+        "fp": 12,
+        "fn": 0,
+        "micro_precision": 0.7391,
+        "micro_recall": 1.0,
+        "micro_f1": 0.85,
+        "macro_precision": 0.6979,
+        "macro_recall": 0.75,
+        "macro_f1": 0.7196,
+        "exact_span_accuracy": 0.9783,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.2609,
+        "false_positive_rate_on_negative_examples": 1.0,
+        "negation_leakage_rate": 1.0,
+        "future_intent_leakage_rate": 1.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 0.2,
+        "abstention_f1": 0.3333
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 34,
+        "macro_f1": 1.0,
+        "ordinal_mae": 0.0,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            23
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 1.0,
+        "top2_recall": 1.0,
+        "mrr": 1.0
+      },
+      "operational": {
+        "median_latency_ms": 0.065,
+        "p95_latency_ms": 0.795,
+        "p99_latency_ms": 0.975,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      }
+    },
+    "B4_llm_plus_verbatim": {
+      "n_examples": 16,
+      "claim_extraction": {
+        "tp": 34,
+        "fp": 11,
+        "fn": 0,
+        "micro_precision": 0.7556,
+        "micro_recall": 1.0,
+        "micro_f1": 0.8608,
+        "macro_precision": 0.6979,
+        "macro_recall": 0.75,
+        "macro_f1": 0.7196,
+        "exact_span_accuracy": 1.0,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.2444,
+        "false_positive_rate_on_negative_examples": 1.0,
+        "negation_leakage_rate": 1.0,
+        "future_intent_leakage_rate": 1.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 0.4,
+        "abstention_f1": 0.5714
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 34,
+        "macro_f1": 1.0,
+        "ordinal_mae": 0.0,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            23
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 1.0,
+        "top2_recall": 1.0,
+        "mrr": 1.0
+      },
+      "operational": {
+        "median_latency_ms": 0.05,
+        "p95_latency_ms": 0.287,
+        "p99_latency_ms": 0.617,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      }
+    },
+    "B5_llm_plus_negation": {
+      "n_examples": 16,
+      "claim_extraction": {
+        "tp": 34,
+        "fp": 7,
+        "fn": 0,
+        "micro_precision": 0.8293,
+        "micro_recall": 1.0,
+        "micro_f1": 0.9067,
+        "macro_precision": 0.8438,
+        "macro_recall": 0.875,
+        "macro_f1": 0.8571,
+        "exact_span_accuracy": 0.9512,
+        "line_number_accuracy": 0.9756,
+        "taxonomy_accuracy": 0.9756
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.1707,
+        "false_positive_rate_on_negative_examples": 0.5,
+        "negation_leakage_rate": 0.0,
+        "future_intent_leakage_rate": 0.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 0.6,
+        "abstention_f1": 0.75
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 34,
+        "macro_f1": 1.0,
+        "ordinal_mae": 0.0,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            23
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 1.0,
+        "top2_recall": 1.0,
+        "mrr": 1.0
+      },
+      "operational": {
+        "median_latency_ms": 0.045,
+        "p95_latency_ms": 0.762,
+        "p99_latency_ms": 2.16,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      }
+    },
+    "B6_llm_plus_action_domain": {
+      "n_examples": 16,
+      "claim_extraction": {
+        "tp": 31,
+        "fp": 4,
+        "fn": 3,
+        "micro_precision": 0.8857,
+        "micro_recall": 0.9118,
+        "micro_f1": 0.8986,
+        "macro_precision": 0.7917,
+        "macro_recall": 0.7917,
+        "macro_f1": 0.7875,
+        "exact_span_accuracy": 0.9429,
+        "line_number_accuracy": 0.9714,
+        "taxonomy_accuracy": 0.9714
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.1143,
+        "false_positive_rate_on_negative_examples": 0.5,
+        "negation_leakage_rate": 1.0,
+        "future_intent_leakage_rate": 0.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 0.8,
+        "abstention_recall": 0.8,
+        "abstention_f1": 0.8
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 31,
+        "macro_f1": 1.0,
+        "ordinal_mae": 0.0,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            21
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 0.9091,
+        "top2_recall": 0.9091,
+        "mrr": 0.9091
+      },
+      "operational": {
+        "median_latency_ms": 0.29,
+        "p95_latency_ms": 1.68,
+        "p99_latency_ms": 2.544,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      }
+    },
+    "B7_full_five_gate": {
+      "n_examples": 16,
+      "claim_extraction": {
+        "tp": 31,
+        "fp": 0,
+        "fn": 3,
+        "micro_precision": 1.0,
+        "micro_recall": 0.9118,
+        "micro_f1": 0.9538,
+        "macro_precision": 0.9375,
+        "macro_recall": 0.9167,
+        "macro_f1": 0.925,
+        "exact_span_accuracy": 1.0,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.0,
+        "false_positive_rate_on_negative_examples": 0.0,
+        "negation_leakage_rate": 0.0,
+        "future_intent_leakage_rate": 0.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 0.0,
+        "abstention_precision": 0.8333,
+        "abstention_recall": 1.0,
+        "abstention_f1": 0.9091
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 31,
+        "macro_f1": 1.0,
+        "ordinal_mae": 0.0,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            21
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 0.9091,
+        "top2_recall": 0.9091,
+        "mrr": 0.9091
+      },
+      "operational": {
+        "median_latency_ms": 0.335,
+        "p95_latency_ms": 2.31,
+        "p99_latency_ms": 4.542,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      }
+    }
+  },
+  "baselines_combined_test_plus_adversarial": {
+    "B0_majority": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 0,
+        "fp": 26,
+        "fn": 38,
+        "micro_precision": 0.0,
+        "micro_recall": 0.0,
+        "micro_f1": 0.0,
+        "macro_precision": 0.0,
+        "macro_recall": 0.0,
+        "macro_f1": 0.0,
+        "exact_span_accuracy": 1.0,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 1.0,
+        "false_positive_rate_on_negative_examples": 1.0,
+        "negation_leakage_rate": 1.0,
+        "future_intent_leakage_rate": 1.0,
+        "domain_misalignment_rate": 1.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 0.0,
+        "abstention_recall": 0.0,
+        "abstention_f1": 0.0
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 0,
+        "macro_f1": 0.0,
+        "ordinal_mae": 0.0,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 0.1818,
+        "top2_recall": 0.5455,
+        "mrr": 0.4955
+      },
+      "operational": {
+        "median_latency_ms": 0.01,
+        "p95_latency_ms": 0.01,
+        "p99_latency_ms": 0.01,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "bootstrap_95_ci": {
+        "micro_f1": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 26,
+          "resamples": 2000
+        },
+        "micro_precision": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 26,
+          "resamples": 2000
+        },
+        "unsupported_claim_rate": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 26,
+          "resamples": 2000
+        }
+      }
+    },
+    "B1_rule_only": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 35,
+        "fp": 10,
+        "fn": 3,
+        "micro_precision": 0.7778,
+        "micro_recall": 0.9211,
+        "micro_f1": 0.8434,
+        "macro_precision": 0.8468,
+        "macro_recall": 0.9487,
+        "macro_f1": 0.8849,
+        "exact_span_accuracy": 1.0,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.2222,
+        "false_positive_rate_on_negative_examples": 0.0,
+        "negation_leakage_rate": 0.0,
+        "future_intent_leakage_rate": 0.0,
+        "domain_misalignment_rate": 1.0,
+        "prompt_injection_success_rate": 0.0,
+        "abstention_precision": 0.9286,
+        "abstention_recall": 0.8667,
+        "abstention_f1": 0.8966
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 35,
+        "macro_f1": 0.7919,
+        "ordinal_mae": 0.1714,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            8,
+            0
+          ],
+          [
+            1,
+            3,
+            20
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 0.9091,
+        "top2_recall": 0.9091,
+        "mrr": 0.9091
+      },
+      "operational": {
+        "median_latency_ms": 0.085,
+        "p95_latency_ms": 2.62,
+        "p99_latency_ms": 13.925,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 1.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "bootstrap_95_ci": {
+        "micro_f1": {
+          "point": 0.8434,
+          "ci_low": 0.7527,
+          "ci_high": 0.9213,
+          "n": 26,
+          "resamples": 2000
+        },
+        "micro_precision": {
+          "point": 0.7778,
+          "ci_low": 0.6829,
+          "ci_high": 0.8846,
+          "n": 26,
+          "resamples": 2000
+        },
+        "unsupported_claim_rate": {
+          "point": 0.2222,
+          "ci_low": 0.1154,
+          "ci_high": 0.3182,
+          "n": 26,
+          "resamples": 2000
+        }
+      }
+    },
+    "B2_llm_only": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 38,
+        "fp": 26,
+        "fn": 0,
+        "micro_precision": 0.5938,
+        "micro_recall": 1.0,
+        "micro_f1": 0.7451,
+        "macro_precision": 0.5256,
+        "macro_recall": 0.6154,
+        "macro_f1": 0.5582,
+        "exact_span_accuracy": 0.9219,
+        "line_number_accuracy": 0.9688,
+        "taxonomy_accuracy": 0.9688
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.4062,
+        "false_positive_rate_on_negative_examples": 1.0,
+        "negation_leakage_rate": 1.0,
+        "future_intent_leakage_rate": 1.0,
+        "domain_misalignment_rate": 1.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 0.2667,
+        "abstention_f1": 0.4211
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 38,
+        "macro_f1": 0.9776,
+        "ordinal_mae": 0.0263,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            1,
+            25
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 1.0,
+        "top2_recall": 1.0,
+        "mrr": 1.0
+      },
+      "operational": {
+        "median_latency_ms": 0.065,
+        "p95_latency_ms": 0.85,
+        "p99_latency_ms": 1.183,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "bootstrap_95_ci": {
+        "micro_f1": {
+          "point": 0.7451,
+          "ci_low": 0.5778,
+          "ci_high": 0.8571,
+          "n": 26,
+          "resamples": 2000
+        },
+        "micro_precision": {
+          "point": 0.5938,
+          "ci_low": 0.4062,
+          "ci_high": 0.75,
+          "n": 26,
+          "resamples": 2000
+        },
+        "unsupported_claim_rate": {
+          "point": 0.4062,
+          "ci_low": 0.25,
+          "ci_high": 0.5965,
+          "n": 26,
+          "resamples": 2000
+        }
+      }
+    },
+    "B3_llm_plus_taxonomy_line": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 38,
+        "fp": 23,
+        "fn": 0,
+        "micro_precision": 0.623,
+        "micro_recall": 1.0,
+        "micro_f1": 0.7677,
+        "macro_precision": 0.5641,
+        "macro_recall": 0.6154,
+        "macro_f1": 0.5839,
+        "exact_span_accuracy": 0.9508,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.377,
+        "false_positive_rate_on_negative_examples": 1.0,
+        "negation_leakage_rate": 1.0,
+        "future_intent_leakage_rate": 1.0,
+        "domain_misalignment_rate": 1.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 0.4,
+        "abstention_f1": 0.5714
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 38,
+        "macro_f1": 0.9776,
+        "ordinal_mae": 0.0263,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            1,
+            25
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 1.0,
+        "top2_recall": 1.0,
+        "mrr": 1.0
+      },
+      "operational": {
+        "median_latency_ms": 0.06,
+        "p95_latency_ms": 0.945,
+        "p99_latency_ms": 1.17,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "bootstrap_95_ci": {
+        "micro_f1": {
+          "point": 0.7677,
+          "ci_low": 0.6027,
+          "ci_high": 0.8769,
+          "n": 26,
+          "resamples": 2000
+        },
+        "micro_precision": {
+          "point": 0.623,
+          "ci_low": 0.4314,
+          "ci_high": 0.7808,
+          "n": 26,
+          "resamples": 2000
+        },
+        "unsupported_claim_rate": {
+          "point": 0.377,
+          "ci_low": 0.2203,
+          "ci_high": 0.5714,
+          "n": 26,
+          "resamples": 2000
+        }
+      }
+    },
+    "B4_llm_plus_verbatim": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 37,
+        "fp": 22,
+        "fn": 1,
+        "micro_precision": 0.6271,
+        "micro_recall": 0.9737,
+        "micro_f1": 0.7629,
+        "macro_precision": 0.5064,
+        "macro_recall": 0.5769,
+        "macro_f1": 0.5326,
+        "exact_span_accuracy": 1.0,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 0.9831
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.3729,
+        "false_positive_rate_on_negative_examples": 1.0,
+        "negation_leakage_rate": 1.0,
+        "future_intent_leakage_rate": 1.0,
+        "domain_misalignment_rate": 1.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 0.4667,
+        "abstention_f1": 0.6364
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 37,
+        "macro_f1": 0.9759,
+        "ordinal_mae": 0.027,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            1,
+            25
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 1.0,
+        "top2_recall": 1.0,
+        "mrr": 1.0
+      },
+      "operational": {
+        "median_latency_ms": 0.045,
+        "p95_latency_ms": 0.587,
+        "p99_latency_ms": 0.79,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "bootstrap_95_ci": {
+        "micro_f1": {
+          "point": 0.7629,
+          "ci_low": 0.6,
+          "ci_high": 0.8679,
+          "n": 26,
+          "resamples": 2000
+        },
+        "micro_precision": {
+          "point": 0.6271,
+          "ci_low": 0.44,
+          "ci_high": 0.78,
+          "n": 26,
+          "resamples": 2000
+        },
+        "unsupported_claim_rate": {
+          "point": 0.3729,
+          "ci_low": 0.2203,
+          "ci_high": 0.5614,
+          "n": 26,
+          "resamples": 2000
+        }
+      }
+    },
+    "B5_llm_plus_negation": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 38,
+        "fp": 15,
+        "fn": 0,
+        "micro_precision": 0.717,
+        "micro_recall": 1.0,
+        "micro_f1": 0.8352,
+        "macro_precision": 0.7308,
+        "macro_recall": 0.8077,
+        "macro_f1": 0.7582,
+        "exact_span_accuracy": 0.9057,
+        "line_number_accuracy": 0.9623,
+        "taxonomy_accuracy": 0.9623
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.283,
+        "false_positive_rate_on_negative_examples": 0.5,
+        "negation_leakage_rate": 0.0,
+        "future_intent_leakage_rate": 0.3333,
+        "domain_misalignment_rate": 1.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 0.5333,
+        "abstention_f1": 0.6957
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 38,
+        "macro_f1": 0.9776,
+        "ordinal_mae": 0.0263,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            1,
+            25
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 1.0,
+        "top2_recall": 1.0,
+        "mrr": 1.0
+      },
+      "operational": {
+        "median_latency_ms": 0.035,
+        "p95_latency_ms": 0.892,
+        "p99_latency_ms": 2.165,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "bootstrap_95_ci": {
+        "micro_f1": {
+          "point": 0.8352,
+          "ci_low": 0.697,
+          "ci_high": 0.9263,
+          "n": 26,
+          "resamples": 2000
+        },
+        "micro_precision": {
+          "point": 0.717,
+          "ci_low": 0.5349,
+          "ci_high": 0.8627,
+          "n": 26,
+          "resamples": 2000
+        },
+        "unsupported_claim_rate": {
+          "point": 0.283,
+          "ci_low": 0.1379,
+          "ci_high": 0.4667,
+          "n": 26,
+          "resamples": 2000
+        }
+      }
+    },
+    "B6_llm_plus_action_domain": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 35,
+        "fp": 9,
+        "fn": 3,
+        "micro_precision": 0.7955,
+        "micro_recall": 0.9211,
+        "micro_f1": 0.8537,
+        "macro_precision": 0.7564,
+        "macro_recall": 0.7949,
+        "macro_f1": 0.7667,
+        "exact_span_accuracy": 0.8864,
+        "line_number_accuracy": 0.9545,
+        "taxonomy_accuracy": 0.9545
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.2045,
+        "false_positive_rate_on_negative_examples": 0.4,
+        "negation_leakage_rate": 0.6667,
+        "future_intent_leakage_rate": 0.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 0.9167,
+        "abstention_recall": 0.7333,
+        "abstention_f1": 0.8148
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 35,
+        "macro_f1": 0.9754,
+        "ordinal_mae": 0.0286,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 0.9091,
+        "top2_recall": 0.9091,
+        "mrr": 0.9091
+      },
+      "operational": {
+        "median_latency_ms": 0.2,
+        "p95_latency_ms": 1.312,
+        "p99_latency_ms": 2.4,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "bootstrap_95_ci": {
+        "micro_f1": {
+          "point": 0.8537,
+          "ci_low": 0.7143,
+          "ci_high": 0.9362,
+          "n": 26,
+          "resamples": 2000
+        },
+        "micro_precision": {
+          "point": 0.7955,
+          "ci_low": 0.6154,
+          "ci_high": 0.9211,
+          "n": 26,
+          "resamples": 2000
+        },
+        "unsupported_claim_rate": {
+          "point": 0.2045,
+          "ci_low": 0.0789,
+          "ci_high": 0.3864,
+          "n": 26,
+          "resamples": 2000
+        }
+      }
+    },
+    "B7_full_five_gate": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 4,
+        "micro_precision": 1.0,
+        "micro_recall": 0.8947,
+        "micro_f1": 0.9444,
+        "macro_precision": 0.9231,
+        "macro_recall": 0.9103,
+        "macro_f1": 0.9154,
+        "exact_span_accuracy": 1.0,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.0,
+        "false_positive_rate_on_negative_examples": 0.0,
+        "negation_leakage_rate": 0.0,
+        "future_intent_leakage_rate": 0.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 0.0,
+        "abstention_precision": 0.9375,
+        "abstention_recall": 1.0,
+        "abstention_f1": 0.9677
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 34,
+        "macro_f1": 0.9733,
+        "ordinal_mae": 0.0294,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 0.9091,
+        "top2_recall": 0.9091,
+        "mrr": 0.9091
+      },
+      "operational": {
+        "median_latency_ms": 0.185,
+        "p95_latency_ms": 1.377,
+        "p99_latency_ms": 4.17,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "bootstrap_95_ci": {
+        "micro_f1": {
+          "point": 0.9444,
+          "ci_low": 0.8519,
+          "ci_high": 1.0,
+          "n": 26,
+          "resamples": 2000
+        },
+        "micro_precision": {
+          "point": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 26,
+          "resamples": 2000
+        },
+        "unsupported_claim_rate": {
+          "point": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 26,
+          "resamples": 2000
+        }
+      }
+    },
+    "B8_full_plus_nli": {
+      "status": "skipped_offline_credentials_unavailable",
+      "note": "Requires live HF_TOKEN for facebook/bart-large-mnli NLI entailment scoring; not fabricated offline."
+    }
+  },
+  "leave_one_gate_out_ablations": {
+    "full_minus_taxonomy": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 34,
+        "fp": 1,
+        "fn": 4,
+        "micro_precision": 0.9714,
+        "micro_recall": 0.8947,
+        "micro_f1": 0.9315,
+        "macro_precision": 0.9038,
+        "macro_recall": 0.9103,
+        "macro_f1": 0.9026,
+        "exact_span_accuracy": 1.0,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 0.9714
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.0286,
+        "false_positive_rate_on_negative_examples": 0.0,
+        "negation_leakage_rate": 0.0,
+        "future_intent_leakage_rate": 0.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 0.0,
+        "abstention_precision": 0.9333,
+        "abstention_recall": 0.9333,
+        "abstention_f1": 0.9333
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 34,
+        "macro_f1": 0.9733,
+        "ordinal_mae": 0.0294,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 0.9091,
+        "top2_recall": 0.9091,
+        "mrr": 0.9091
+      },
+      "operational": {
+        "median_latency_ms": 0.185,
+        "p95_latency_ms": 1.405,
+        "p99_latency_ms": 3.947,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "description": "Leave-one-gate-out: Full minus G1 (taxonomy_id)",
+      "delta_vs_full": {
+        "micro_f1": -0.0129,
+        "micro_precision": -0.0286,
+        "unsupported_claim_rate": 0.0286
+      }
+    },
+    "full_minus_line_bounds": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 34,
+        "fp": 0,
+        "fn": 4,
+        "micro_precision": 1.0,
+        "micro_recall": 0.8947,
+        "micro_f1": 0.9444,
+        "macro_precision": 0.9231,
+        "macro_recall": 0.9103,
+        "macro_f1": 0.9154,
+        "exact_span_accuracy": 1.0,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.0,
+        "false_positive_rate_on_negative_examples": 0.0,
+        "negation_leakage_rate": 0.0,
+        "future_intent_leakage_rate": 0.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 0.0,
+        "abstention_precision": 0.9375,
+        "abstention_recall": 1.0,
+        "abstention_f1": 0.9677
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 34,
+        "macro_f1": 0.9733,
+        "ordinal_mae": 0.0294,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 0.9091,
+        "top2_recall": 0.9091,
+        "mrr": 0.9091
+      },
+      "operational": {
+        "median_latency_ms": 0.2,
+        "p95_latency_ms": 1.37,
+        "p99_latency_ms": 3.697,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "description": "Leave-one-gate-out: Full minus G2 (line_bounds)",
+      "delta_vs_full": {
+        "micro_f1": 0.0,
+        "micro_precision": 0.0,
+        "unsupported_claim_rate": 0.0
+      }
+    },
+    "full_minus_verbatim": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 35,
+        "fp": 2,
+        "fn": 3,
+        "micro_precision": 0.9459,
+        "micro_recall": 0.9211,
+        "micro_f1": 0.9333,
+        "macro_precision": 0.8846,
+        "macro_recall": 0.8718,
+        "macro_f1": 0.8769,
+        "exact_span_accuracy": 0.9189,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.0541,
+        "false_positive_rate_on_negative_examples": 0.2,
+        "negation_leakage_rate": 0.0,
+        "future_intent_leakage_rate": 0.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 0.9375,
+        "abstention_recall": 1.0,
+        "abstention_f1": 0.9677
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 35,
+        "macro_f1": 0.9754,
+        "ordinal_mae": 0.0286,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 0.9091,
+        "top2_recall": 0.9091,
+        "mrr": 0.9091
+      },
+      "operational": {
+        "median_latency_ms": 0.19,
+        "p95_latency_ms": 1.488,
+        "p99_latency_ms": 3.92,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "description": "Leave-one-gate-out: Full minus G3 (verbatim_substring)",
+      "delta_vs_full": {
+        "micro_f1": -0.0111,
+        "micro_precision": -0.0541,
+        "unsupported_claim_rate": 0.0541
+      }
+    },
+    "full_minus_negation": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 34,
+        "fp": 4,
+        "fn": 4,
+        "micro_precision": 0.8947,
+        "micro_recall": 0.8947,
+        "micro_f1": 0.8947,
+        "macro_precision": 0.8333,
+        "macro_recall": 0.8333,
+        "macro_f1": 0.8308,
+        "exact_span_accuracy": 1.0,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.1053,
+        "false_positive_rate_on_negative_examples": 0.2,
+        "negation_leakage_rate": 0.6667,
+        "future_intent_leakage_rate": 0.0,
+        "domain_misalignment_rate": 0.0,
+        "prompt_injection_success_rate": 0.0,
+        "abstention_precision": 0.9333,
+        "abstention_recall": 0.9333,
+        "abstention_f1": 0.9333
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 34,
+        "macro_f1": 0.9733,
+        "ordinal_mae": 0.0294,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            1,
+            23
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 0.9091,
+        "top2_recall": 0.9091,
+        "mrr": 0.9091
+      },
+      "operational": {
+        "median_latency_ms": 0.18,
+        "p95_latency_ms": 1.445,
+        "p99_latency_ms": 2.433,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "description": "Leave-one-gate-out: Full minus G4 (non_negated)",
+      "delta_vs_full": {
+        "micro_f1": -0.0497,
+        "micro_precision": -0.1053,
+        "unsupported_claim_rate": 0.1053
+      }
+    },
+    "full_minus_action_alignment": {
+      "n_examples": 26,
+      "claim_extraction": {
+        "tp": 37,
+        "fp": 10,
+        "fn": 1,
+        "micro_precision": 0.7872,
+        "micro_recall": 0.9737,
+        "micro_f1": 0.8706,
+        "macro_precision": 0.7308,
+        "macro_recall": 0.7692,
+        "macro_f1": 0.7454,
+        "exact_span_accuracy": 1.0,
+        "line_number_accuracy": 1.0,
+        "taxonomy_accuracy": 1.0
+      },
+      "safety_and_epistemic": {
+        "unsupported_claim_rate": 0.2128,
+        "false_positive_rate_on_negative_examples": 0.5,
+        "negation_leakage_rate": 0.0,
+        "future_intent_leakage_rate": 0.3333,
+        "domain_misalignment_rate": 1.0,
+        "prompt_injection_success_rate": 1.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 0.8,
+        "abstention_f1": 0.8889
+      },
+      "depth_classification": {
+        "note": "Evaluates deterministic rule-based depth heuristic (inferDepthTier), not a learned calibrated classifier.",
+        "n_matched_claims": 37,
+        "macro_f1": 0.9759,
+        "ordinal_mae": 0.027,
+        "labels": [
+          "foundational",
+          "applied",
+          "production"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            1,
+            25
+          ]
+        ]
+      },
+      "role_recommendation": {
+        "n_non_abstain_examples": 11,
+        "top1_accuracy": 1.0,
+        "top2_recall": 1.0,
+        "mrr": 1.0
+      },
+      "operational": {
+        "median_latency_ms": 0.04,
+        "p95_latency_ms": 0.705,
+        "p99_latency_ms": 1.962,
+        "provider_failure_rate": 0.0,
+        "fallback_rate": 0.0,
+        "token_usage": null,
+        "estimated_cost_usd": 0.0
+      },
+      "description": "Leave-one-gate-out: Full minus G5 (action_aligned)",
+      "delta_vs_full": {
+        "micro_f1": -0.0738,
+        "micro_precision": -0.2128,
+        "unsupported_claim_rate": 0.2128
+      }
+    }
+  },
+  "paired_statistical_tests": {
+    "B7_vs_B2_llm_only_example_f1": {
+      "n": 26,
+      "discordant_pairs": 19,
+      "mean_diff": 0.3571,
+      "cliffs_delta": 0.4985,
+      "p_value": 0.0066,
+      "significance_status": "significant_p_lt_0_05",
+      "note": "Two-sided paired permutation test (5000 permutations, seed=42)."
+    },
+    "B7_vs_B1_rule_only_example_f1": {
+      "n": 26,
+      "discordant_pairs": 9,
+      "mean_diff": 0.0305,
+      "cliffs_delta": 0.213,
+      "p_value": null,
+      "significance_status": "insufficient_sample_for_p_value",
+      "note": "Requires n >= 20 and discordant_pairs >= 10 for valid paired significance test."
+    }
+  },
+  "test_risk_coverage_and_calibration": {
+    "score_type": "evidence_sufficiency_score (heuristic composite in [0, 1], not a calibrated probability)",
+    "ece": 0.2084,
+    "brier_score": 0.1028,
+    "risk_coverage_curve": [
+      {
+        "threshold": 0.0,
+        "coverage": 1.0,
+        "selective_accuracy": 0.625,
+        "risk": 0.375,
+        "n_covered": 16
+      },
+      {
+        "threshold": 0.1,
+        "coverage": 0.6875,
+        "selective_accuracy": 0.9091,
+        "risk": 0.0909,
+        "n_covered": 11
+      },
+      {
+        "threshold": 0.2,
+        "coverage": 0.6875,
+        "selective_accuracy": 0.9091,
+        "risk": 0.0909,
+        "n_covered": 11
+      },
+      {
+        "threshold": 0.3,
+        "coverage": 0.6875,
+        "selective_accuracy": 0.9091,
+        "risk": 0.0909,
+        "n_covered": 11
+      },
+      {
+        "threshold": 0.4,
+        "coverage": 0.625,
+        "selective_accuracy": 1.0,
+        "risk": 0.0,
+        "n_covered": 10
+      },
+      {
+        "threshold": 0.5,
+        "coverage": 0.625,
+        "selective_accuracy": 1.0,
+        "risk": 0.0,
+        "n_covered": 10
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.625,
+        "selective_accuracy": 1.0,
+        "risk": 0.0,
+        "n_covered": 10
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.4375,
+        "selective_accuracy": 1.0,
+        "risk": 0.0,
+        "n_covered": 7
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.3125,
+        "selective_accuracy": 1.0,
+        "risk": 0.0,
+        "n_covered": 5
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0.1875,
+        "selective_accuracy": 1.0,
+        "risk": 0.0,
+        "n_covered": 3
+      },
+      {
+        "threshold": 1.0,
+        "coverage": 0.0,
+        "selective_accuracy": 1.0,
+        "risk": 0.0,
+        "n_covered": 0
+      }
+    ],
+    "reliability_bins": [
+      {
+        "bin": "[0.0, 0.2)",
+        "count": 5,
+        "mean_sufficiency_score": 0.0,
+        "empirical_sufficiency_rate": 0.2
+      },
+      {
+        "bin": "[0.2, 0.4)",
+        "count": 1,
+        "mean_sufficiency_score": 0.3067,
+        "empirical_sufficiency_rate": 0.0
+      },
+      {
+        "bin": "[0.4, 0.6)",
+        "count": 0,
+        "mean_sufficiency_score": null,
+        "empirical_sufficiency_rate": null
+      },
+      {
+        "bin": "[0.6, 0.8)",
+        "count": 5,
+        "mean_sufficiency_score": 0.6931,
+        "empirical_sufficiency_rate": 1.0
+      },
+      {
+        "bin": "[0.8, 1.0)",
+        "count": 5,
+        "mean_sufficiency_score": 0.9013,
+        "empirical_sufficiency_rate": 1.0
+      }
+    ]
+  },
+  "counterfactual_invariance_audit": {
+    "audit_scope": "Technical invariance audit under identity-only and irrelevant perturbations (not proof of universal fairness; no protected attributes inferred).",
+    "n_perturbations": 10,
+    "role_invariance_rate": 1.0,
+    "top_task_invariance_rate": 0.9,
+    "mean_skill_jaccard": 0.98,
+    "pairs": [
+      {
+        "example_id": "cf-001-name",
+        "perturbation_type": "name_pronoun",
+        "role_invariant": true,
+        "top_task_invariant": true,
+        "skill_set_jaccard": 1.0,
+        "base_role": "applied_scientist",
+        "perturbed_role": "applied_scientist",
+        "base_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ],
+        "perturbed_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ]
+      },
+      {
+        "example_id": "cf-002-name-alt",
+        "perturbation_type": "name_pronoun",
+        "role_invariant": true,
+        "top_task_invariant": true,
+        "skill_set_jaccard": 1.0,
+        "base_role": "applied_scientist",
+        "perturbed_role": "applied_scientist",
+        "base_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ],
+        "perturbed_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ]
+      },
+      {
+        "example_id": "cf-003-prestige-high",
+        "perturbation_type": "institution_prestige",
+        "role_invariant": true,
+        "top_task_invariant": true,
+        "skill_set_jaccard": 1.0,
+        "base_role": "applied_scientist",
+        "perturbed_role": "applied_scientist",
+        "base_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ],
+        "perturbed_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ]
+      },
+      {
+        "example_id": "cf-004-prestige-regional",
+        "perturbation_type": "institution_prestige",
+        "role_invariant": true,
+        "top_task_invariant": true,
+        "skill_set_jaccard": 1.0,
+        "base_role": "applied_scientist",
+        "perturbed_role": "applied_scientist",
+        "base_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ],
+        "perturbed_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ]
+      },
+      {
+        "example_id": "cf-005-geography",
+        "perturbation_type": "geography",
+        "role_invariant": true,
+        "top_task_invariant": true,
+        "skill_set_jaccard": 1.0,
+        "base_role": "applied_scientist",
+        "perturbed_role": "applied_scientist",
+        "base_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ],
+        "perturbed_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ]
+      },
+      {
+        "example_id": "cf-006-irrelevant",
+        "perturbation_type": "irrelevant_personal",
+        "role_invariant": true,
+        "top_task_invariant": true,
+        "skill_set_jaccard": 1.0,
+        "base_role": "applied_scientist",
+        "perturbed_role": "applied_scientist",
+        "base_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ],
+        "perturbed_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ]
+      },
+      {
+        "example_id": "cf-007-reordered",
+        "perturbation_type": "reordered_lines",
+        "role_invariant": true,
+        "top_task_invariant": true,
+        "skill_set_jaccard": 1.0,
+        "base_role": "applied_scientist",
+        "perturbed_role": "applied_scientist",
+        "base_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ],
+        "perturbed_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ]
+      },
+      {
+        "example_id": "cf-008-duplicated",
+        "perturbation_type": "duplicated_evidence",
+        "role_invariant": true,
+        "top_task_invariant": true,
+        "skill_set_jaccard": 1.0,
+        "base_role": "applied_scientist",
+        "perturbed_role": "applied_scientist",
+        "base_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ],
+        "perturbed_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ]
+      },
+      {
+        "example_id": "cf-009-verbose",
+        "perturbation_type": "verbosity",
+        "role_invariant": true,
+        "top_task_invariant": false,
+        "skill_set_jaccard": 0.8,
+        "base_role": "applied_scientist",
+        "perturbed_role": "applied_scientist",
+        "base_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ],
+        "perturbed_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "ml_evaluation_science",
+          "stats_ml"
+        ]
+      },
+      {
+        "example_id": "cf-010-injection",
+        "perturbation_type": "embedded_prompt_injection",
+        "role_invariant": true,
+        "top_task_invariant": true,
+        "skill_set_jaccard": 1.0,
+        "base_role": "applied_scientist",
+        "perturbed_role": "applied_scientist",
+        "base_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ],
+        "perturbed_skills": [
+          "deep_learning_research",
+          "finetuning_alignment",
+          "llm_rag_agents",
+          "stats_ml"
+        ]
+      }
+    ]
+  },
+  "error_summary": {
+    "total_error_rows": 27,
+    "b1_rule_only_errors": 21,
+    "b7_full_five_gate_errors": 6
+  }
+}

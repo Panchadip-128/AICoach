@@ -8,7 +8,12 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "tsc -p tsconfig.test.json && node --test tests/careerproof.test.mjs"
+    "test": "tsc -p tsconfig.test.json && node --test tests/careerproof.test.mjs",
+    "eval:deterministic": "tsc -p tsconfig.test.json && python research/evaluate.py --mode deterministic --seed 42",
+    "eval:ablation": "tsc -p tsconfig.test.json && python research/evaluate.py --mode deterministic --seed 42",
+    "eval:live": "tsc -p tsconfig.test.json && python research/evaluate.py --mode live --seed 42",
+    "research:report": "python research/generate_report.py",
+    "test:research": "python -m pytest research/tests -v"
   },
   "dependencies": {
     "@google/genai": "^1.27.0",

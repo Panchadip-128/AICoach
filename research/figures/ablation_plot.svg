@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" height="320" style="font-family: ui-sans-serif, system-ui, sans-serif; background: #ffffff;">
+<text x="24" y="30" font-size="16" font-weight="700" fill="#0D241C">Leave-One-Gate-Out Ablation Study</text>
+<text x="24" y="48" font-size="11" fill="#4A6158">Impact of removing each deterministic verification gate on Micro-F1 and Unsupported-Claim Rate</text>
+<text x="24" y="90" font-size="12" font-weight="600" fill="#0D241C">B7 Full 5-Gate</text>
+<rect x="180" y="76" width="500" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="180" y="76" width="472" height="12" fill="#0D241C" rx="2"/>
+<text x="688" y="86" font-size="11" fill="#0D241C">F1 0.944</text>
+<rect x="180" y="91" width="500" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="180" y="91" width="1" height="9" fill="#EA580C" rx="2"/>
+<text x="688" y="99" font-size="10" fill="#9A3412">Unsup 0.000</text>
+<text x="24" y="128" font-size="12" font-weight="600" fill="#0D241C">Full - taxonomy</text>
+<rect x="180" y="114" width="500" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="180" y="114" width="466" height="12" fill="#2563EB" rx="2"/>
+<text x="688" y="124" font-size="11" fill="#0D241C">F1 0.931</text>
+<rect x="180" y="129" width="500" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="180" y="129" width="14" height="9" fill="#EA580C" rx="2"/>
+<text x="688" y="137" font-size="10" fill="#9A3412">Unsup 0.029</text>
+<text x="24" y="166" font-size="12" font-weight="600" fill="#0D241C">Full - line_bounds</text>
+<rect x="180" y="152" width="500" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="180" y="152" width="472" height="12" fill="#2563EB" rx="2"/>
+<text x="688" y="162" font-size="11" fill="#0D241C">F1 0.944</text>
+<rect x="180" y="167" width="500" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="180" y="167" width="1" height="9" fill="#EA580C" rx="2"/>
+<text x="688" y="175" font-size="10" fill="#9A3412">Unsup 0.000</text>
+<text x="24" y="204" font-size="12" font-weight="600" fill="#0D241C">Full - verbatim</text>
+<rect x="180" y="190" width="500" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="180" y="190" width="467" height="12" fill="#2563EB" rx="2"/>
+<text x="688" y="200" font-size="11" fill="#0D241C">F1 0.933</text>
+<rect x="180" y="205" width="500" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="180" y="205" width="27" height="9" fill="#EA580C" rx="2"/>
+<text x="688" y="213" font-size="10" fill="#9A3412">Unsup 0.054</text>
+<text x="24" y="242" font-size="12" font-weight="600" fill="#0D241C">Full - negation</text>
+<rect x="180" y="228" width="500" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="180" y="228" width="447" height="12" fill="#2563EB" rx="2"/>
+<text x="688" y="238" font-size="11" fill="#0D241C">F1 0.895</text>
+<rect x="180" y="243" width="500" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="180" y="243" width="53" height="9" fill="#EA580C" rx="2"/>
+<text x="688" y="251" font-size="10" fill="#9A3412">Unsup 0.105</text>
+<text x="24" y="280" font-size="12" font-weight="600" fill="#0D241C">Full - action_alignment</text>
+<rect x="180" y="266" width="500" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="180" y="266" width="435" height="12" fill="#2563EB" rx="2"/>
+<text x="688" y="276" font-size="11" fill="#0D241C">F1 0.871</text>
+<rect x="180" y="281" width="500" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="180" y="281" width="106" height="9" fill="#EA580C" rx="2"/>
+<text x="688" y="289" font-size="10" fill="#9A3412">Unsup 0.213</text>
+</svg>

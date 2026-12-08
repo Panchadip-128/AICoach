@@ -44,6 +44,7 @@ const PRIMARY_NAV = [
 ];
 
 const SECONDARY_NAV = [
+  { href: "/evaluation", label: "Evaluation", icon: FileCheck2 },
   { href: "/jobs", label: "Job Match & ATS", icon: Crosshair },
   { href: "/explore", label: "Career Explorer", icon: Compass },
   { href: "/onboarding", label: "Profile Setup", icon: UserPlus },

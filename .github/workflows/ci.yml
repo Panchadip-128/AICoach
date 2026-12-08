@@ -1,0 +1,52 @@
+name: CareerProof Scientific & Engineering CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Install Python test runner
+        run: pip install pytest==8.4.1
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Application & verifier unit tests (no live secrets required)
+        run: npm test
+
+      - name: Validate JSONL dataset schema, verbatim spans & anti-leakage
+        run: python research/validate_dataset.py
+
+      - name: Run deterministic research evaluation (B0-B7, ablations, calibration, counterfactuals)
+        run: npm run eval:deterministic
+
+      - name: Regenerate research figures & governance docs
+        run: npm run research:report
+
+      - name: Run Python research pipeline tests
+        run: npm run test:research
+
+      - name: Next.js production build
+        run: npm run build

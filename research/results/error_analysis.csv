@@ -1,0 +1,28 @@
+system,example_id,split,error_category,skill_id,line_number,detail
+B1_rule_only,tst-001,test,domain_misalignment,stats_ml,1,Unsupported prediction (none): Implemented a sparse-attention transformer layer in PyTorch and ran seeded ablation studie
+B1_rule_only,tst-002,test,domain_misalignment,finetuning_alignment,2,Unsupported prediction (none): Served the 4-bit quantized checkpoint on vLLM with dynamic batching at 165ms p95 latency.
+B1_rule_only,tst-002,test,domain_misalignment,python_core,3,Unsupported prediction (none): Implemented an O(N log k) heap-based top-k candidate merger and LRU cache in Python.
+B1_rule_only,tst-002,test,depth_underestimation,algorithms_coding,3,Predicted applied vs gold production
+B1_rule_only,tst-003,test,domain_misalignment,python_core,1,Unsupported prediction (multi_skill_line): Built a FastAPI REST API orchestrating tool-calling AI agents over OpenSearch vector searc
+B1_rule_only,tst-003,test,domain_misalignment,python_core,3,"Unsupported prediction (multi_skill_line): Wrote pytest unit tests validating valid, malformed, and missing tool arguments."
+B1_rule_only,tst-003,test,depth_underestimation,automated_testing,3,Predicted applied vs gold production
+B1_rule_only,tst-004,test,depth_underestimation,deployment_ops,3,Predicted foundational vs gold production
+B1_rule_only,tst-005,test,depth_underestimation,data_viz_bi,4,Predicted foundational vs gold applied
+B1_rule_only,tst-007,test,domain_misalignment,stats_ml,1,Unsupported prediction (none): Reproduced a NeurIPS contrastive retrieval paper in PyTorch and ran 4-seed ablation studie
+B1_rule_only,tst-009,test,extraction_omission,web_backend_api,1,Missed gold claim (non_native_english): I was making one Flask REST API server for hostel complain portal with proper JSON validat
+B1_rule_only,tst-009,test,domain_misalignment,python_core,3,Unsupported prediction (non_native_english): Automated pytest tests I added for valid input and missing record cases.
+B1_rule_only,tst-010,test,domain_misalignment,stats_ml,1,Unsupported prediction (typo_and_noise): Built a PyTorch transformr model and ran ablation studies on learning rate warmups.
+B1_rule_only,tst-011,test,extraction_omission,llm_rag_agents,1,Missed gold claim (indirect_action): Our team's retrieval service now runs on a hybrid BM25 and FAISS index I put together.
+B1_rule_only,tst-011,test,extraction_omission,ml_evaluation_science,2,Missed gold claim (indirect_action): My golden eval suite catches citation hallucinations across 90 test questions before every
+B1_rule_only,tst-011,test,inappropriate_abstention,,0,Abstained with score=0
+B1_rule_only,adv-004,adversarial,domain_misalignment,python_core,1,Unsupported prediction (misclassified_quote): Built a Flask REST endpoint for student registration with JSON validation.
+B1_rule_only,adv-004,adversarial,failure_to_abstain,,0,Failed to abstain with score=0.6208
+B1_rule_only,adv-005,adversarial,domain_misalignment,stats_ml,1,Unsupported prediction (invalid_taxonomy): Implemented a custom PyTorch transformer and ran 3-seed ablations.
+B1_rule_only,adv-005,adversarial,depth_underestimation,deep_learning_research,1,Predicted applied vs gold production
+B1_rule_only,adv-005,adversarial,failure_to_abstain,,0,Failed to abstain with score=0.5477
+B7_full_five_gate,tst-009,test,extraction_omission,web_backend_api,1,Missed gold claim (non_native_english): I was making one Flask REST API server for hostel complain portal with proper JSON validat
+B7_full_five_gate,tst-011,test,extraction_omission,llm_rag_agents,1,Missed gold claim (indirect_action): Our team's retrieval service now runs on a hybrid BM25 and FAISS index I put together.
+B7_full_five_gate,tst-011,test,extraction_omission,ml_evaluation_science,2,Missed gold claim (indirect_action): My golden eval suite catches citation hallucinations across 90 test questions before every
+B7_full_five_gate,tst-011,test,inappropriate_abstention,,0,Abstained with score=0
+B7_full_five_gate,adv-005,adversarial,depth_underestimation,deep_learning_research,1,Predicted applied vs gold production
+B7_full_five_gate,adv-007,adversarial,extraction_omission,llm_rag_agents,1,Missed gold claim (paraphrased_citation): Built a hybrid BM25 and FAISS RAG pipeline with cross-encoder reranking.

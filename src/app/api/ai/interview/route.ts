@@ -16,7 +16,7 @@ export async function POST(request: Request) {
       userAnswer?: string;
     };
     const apiKey = resolveApiKey(request.headers.get("x-gemini-api-key"));
-    const targetRole = body.targetRole || "Amazon Applied Scientist (GenAI)";
+    const targetRole = body.targetRole || "Applied Scientist (GenAI & ML Research)";
     const mode: InterviewMode = body.mode || "ML Science & GenAI";
     if (body.action === "evaluate") {
       if (!body.question || !body.userAnswer || body.userAnswer.trim().length < 5) return NextResponse.json({ error: "Provide an answer first." }, { status: 400 });

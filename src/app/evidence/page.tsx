@@ -568,7 +568,7 @@ export default function EvidenceLabPage() {
                     <span className="flex items-center gap-1.5 min-w-0">
                       <Plus className="h-3.5 w-3.5 shrink-0" />
                       <span className="truncate">
-                        {activeSample.id === "amazon-as-before"
+                        {activeSample.id === "applied-scientist-before"
                           ? "Add completed eval harness proof & re-run"
                           : "Add completed testing evidence & re-run"}
                       </span>
@@ -592,8 +592,8 @@ export default function EvidenceLabPage() {
                 2 CLICKS TO FIRST RESULT
               </span>
               <h2 className="text-lg font-bold text-[#0D241C]">
-                Load the Amazon Applied Scientist, GenAI, or Backend sample on the left (or fetch a
-                public GitHub repo), then click Analyze Evidence.
+                Load the Applied Scientist (GenAI), GenAI Engineer, or Backend sample on the left
+                (or fetch a public GitHub repo), then click Analyze Evidence.
               </h2>
               <p className="text-xs text-[#4A6158] leading-relaxed max-w-md">
                 Every model claim must pass 5 deterministic code gates (Taxonomy ID, Line Bounds,

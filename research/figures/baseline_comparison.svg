@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" width="820" height="400" style="font-family: ui-sans-serif, system-ui, sans-serif; background: #ffffff;">
+<text x="24" y="30" font-size="16" font-weight="700" fill="#0D241C">Baseline Comparison (Test + Adversarial · Deterministic Evaluation)</text>
+<text x="24" y="48" font-size="11" fill="#4A6158">Blue: Micro-F1 | Coral: Unsupported-Claim Rate (lower is better) | Source: research/results/metrics.json</text>
+<text x="24" y="89" font-size="12" font-weight="600" fill="#0D241C">B0 Majority</text>
+<rect x="165" y="76" width="520" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="165" y="76" width="2" height="12" fill="#0F766E" rx="2"/>
+<text x="693" y="86" font-size="11" fill="#0D241C">F1 0.000</text>
+<rect x="165" y="91" width="520" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="165" y="91" width="520" height="9" fill="#DC2626" rx="2"/>
+<text x="693" y="99" font-size="10" fill="#991B1B">Unsup 1.000</text>
+<text x="24" y="125" font-size="12" font-weight="600" fill="#0D241C">B1 Rule-Only</text>
+<rect x="165" y="112" width="520" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="165" y="112" width="439" height="12" fill="#0F766E" rx="2"/>
+<text x="693" y="122" font-size="11" fill="#0D241C">F1 0.843</text>
+<rect x="165" y="127" width="520" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="165" y="127" width="116" height="9" fill="#DC2626" rx="2"/>
+<text x="693" y="135" font-size="10" fill="#991B1B">Unsup 0.222</text>
+<text x="24" y="161" font-size="12" font-weight="600" fill="#0D241C">B2 LLM-Only</text>
+<rect x="165" y="148" width="520" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="165" y="148" width="387" height="12" fill="#0F766E" rx="2"/>
+<text x="693" y="158" font-size="11" fill="#0D241C">F1 0.745</text>
+<rect x="165" y="163" width="520" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="165" y="163" width="211" height="9" fill="#DC2626" rx="2"/>
+<text x="693" y="171" font-size="10" fill="#991B1B">Unsup 0.406</text>
+<text x="24" y="197" font-size="12" font-weight="600" fill="#0D241C">B3 +Tax/Line</text>
+<rect x="165" y="184" width="520" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="165" y="184" width="399" height="12" fill="#0F766E" rx="2"/>
+<text x="693" y="194" font-size="11" fill="#0D241C">F1 0.768</text>
+<rect x="165" y="199" width="520" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="165" y="199" width="196" height="9" fill="#DC2626" rx="2"/>
+<text x="693" y="207" font-size="10" fill="#991B1B">Unsup 0.377</text>
+<text x="24" y="233" font-size="12" font-weight="600" fill="#0D241C">B4 +Verbatim</text>
+<rect x="165" y="220" width="520" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="165" y="220" width="397" height="12" fill="#0F766E" rx="2"/>
+<text x="693" y="230" font-size="11" fill="#0D241C">F1 0.763</text>
+<rect x="165" y="235" width="520" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="165" y="235" width="194" height="9" fill="#DC2626" rx="2"/>
+<text x="693" y="243" font-size="10" fill="#991B1B">Unsup 0.373</text>
+<text x="24" y="269" font-size="12" font-weight="600" fill="#0D241C">B5 +Negation</text>
+<rect x="165" y="256" width="520" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="165" y="256" width="434" height="12" fill="#0F766E" rx="2"/>
+<text x="693" y="266" font-size="11" fill="#0D241C">F1 0.835</text>
+<rect x="165" y="271" width="520" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="165" y="271" width="147" height="9" fill="#DC2626" rx="2"/>
+<text x="693" y="279" font-size="10" fill="#991B1B">Unsup 0.283</text>
+<text x="24" y="305" font-size="12" font-weight="600" fill="#0D241C">B6 +Action</text>
+<rect x="165" y="292" width="520" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="165" y="292" width="444" height="12" fill="#0F766E" rx="2"/>
+<text x="693" y="302" font-size="11" fill="#0D241C">F1 0.854</text>
+<rect x="165" y="307" width="520" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="165" y="307" width="106" height="9" fill="#DC2626" rx="2"/>
+<text x="693" y="315" font-size="10" fill="#991B1B">Unsup 0.204</text>
+<text x="24" y="341" font-size="12" font-weight="600" fill="#0D241C">B7 Full 5-Gate</text>
+<rect x="165" y="328" width="520" height="12" fill="#F1F5F9" rx="2"/>
+<rect x="165" y="328" width="491" height="12" fill="#0F766E" rx="2"/>
+<text x="693" y="338" font-size="11" fill="#0D241C">F1 0.944</text>
+<rect x="165" y="343" width="520" height="9" fill="#FEF2F2" rx="2"/>
+<rect x="165" y="343" width="1" height="9" fill="#DC2626" rx="2"/>
+<text x="693" y="351" font-size="10" fill="#991B1B">Unsup 0.000</text>
+</svg>

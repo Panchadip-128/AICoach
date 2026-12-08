@@ -1,0 +1,6 @@
+ablation,description,micro_precision,micro_recall,micro_f1,unsupported_claim_rate,negation_leakage_rate,future_intent_leakage_rate,domain_misalignment_rate,delta_micro_f1
+full_minus_taxonomy,Leave-one-gate-out: Full minus G1 (taxonomy_id),0.9714,0.8947,0.9315,0.0286,0.0,0.0,0.0,-0.0129
+full_minus_line_bounds,Leave-one-gate-out: Full minus G2 (line_bounds),1.0,0.8947,0.9444,0.0,0.0,0.0,0.0,0.0
+full_minus_verbatim,Leave-one-gate-out: Full minus G3 (verbatim_substring),0.9459,0.9211,0.9333,0.0541,0.0,0.0,0.0,-0.0111
+full_minus_negation,Leave-one-gate-out: Full minus G4 (non_negated),0.8947,0.8947,0.8947,0.1053,0.6667,0.0,0.0,-0.0497
+full_minus_action_alignment,Leave-one-gate-out: Full minus G5 (action_aligned),0.7872,0.9737,0.8706,0.2128,0.0,0.3333,1.0,-0.0738
